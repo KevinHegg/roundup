@@ -145,5 +145,5 @@ function draw(prev=s,e={}){
 }
 function projectile(p,q,d,ms){
  const [x,y]=xy(p),[u,v]=xy(q);
- return stamp(p,'<g><animateTransform attributeName="transform" type="translate" from="0 0" to="'+(u-x)+' '+(v-y)+'" dur="'+ms+'ms" fill="freeze"/><animate attributeName="opacity" from="1" to="0.9" dur="'+ms+'ms" fill="freeze"/>'+group('',spin((d+3)%4,shrink(dart,.85)),'flight')+'</g>');
+ return stamp(p,'<g style="--flight:'+(ms+115)+'ms"><animateTransform attributeName="transform" type="translate" from="0 0" to="'+(u-x)+' '+(v-y)+'" dur="'+ms+'ms" fill="freeze"/><animate attributeName="opacity" from="1" to="0.9" dur="'+ms+'ms" fill="freeze"/>'+group('',spin((d+3)%4,shrink(dart,.85)),'flight')+'</g>');
 }

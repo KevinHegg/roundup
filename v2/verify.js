@@ -28,6 +28,10 @@ for(const [i,l] of levels.entries()){
  let placements=terrainChecks(l);
  const optimal=solve(l),walk=solve(l,{noDarts:true}),single=solve(l,{oneTrip:true});
  assert.ok(optimal.path&&walk.path&&single.path,l.name);
+ const immune=solve(l,{ignoreTailHits:true});
+ assert(immune.path);
+ let normalReplay;
+ try{normalReplay=replay(l,immune.path)}catch{normalReplay=false}
  const paths=[];
  for(const order of permutations(l.starts.map((_,i)=>i))){
   const test=solo=>{
@@ -41,9 +45,9 @@ for(const [i,l] of levels.entries()){
   paths.push({order:order.join(''),batch:test(false),separate:test(true)});
  }
  const worst=paths.reduce((a,b)=>a.batch.length>b.batch.length?a:b);
- const obj={level:i+1,name:l.name,optimal:{...optimal,...replay(l,optimal.path)},noShot:walk,oneTrip:single,
+ const obj={level:i+1,name:l.name,optimal:{...optimal,...replay(l,optimal.path)},noShot:walk,oneTrip:single,immune,normalReplay,
    barrelPositions:placements,permutations:paths.length,longestTested:worst,paths};
  results.push(obj);
- console.log(i+1,optimal.steps,walk.steps,single.steps,paths.length,worst.order,worst.batch.length);
+ console.log(i+1,optimal.steps,walk.steps,single.steps,paths.length,worst.order,worst.batch.length,immune.steps,!!normalReplay);
 }
 fs.writeFileSync('results.json',JSON.stringify(results,null,2)+'\n');

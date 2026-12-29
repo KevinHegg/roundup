@@ -15,7 +15,7 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px var(--in
 button:focus-visible{outline:3px solid #69f9e5;outline-offset:2px}
 button:disabled{opacity:.65;cursor:default}
 .primary,#levels,.selected{background:linear-gradient(#338d80,#17605e);color:#fff9dc;box-shadow:inset 0 2px #ffffff40,0 2px #0a4040,0 4px var(--ink)}
-main{width:min(98vw,620px,calc((var(--vh) - 178px)*.75));max-width:100%;min-width:min(288px,99vw);padding:5px 0 10px;display:grid;gap:8px}
+main{width:min(98vw,620px,calc((var(--vh) - 207px)*.75));max-width:100%;min-width:min(270px,99vw);padding:5px 0 10px;display:grid;gap:8px}
 header,.stats,footer,#queue,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}
 h1,h2,h3{font-family:Rockwell,Georgia,'DejaVu Serif',serif;font-weight:1000;line-height:1;margin:0}
 h1{font-size:clamp(22px,6.3vw,34px);letter-spacing:-.055em;transform:rotate(-3deg);color:#ffebad;-webkit-text-stroke:3.5px var(--ink);paint-order:stroke fill;text-shadow:0 3px #b74a2c,0 5px var(--ink);padding:0 4px 5px;text-transform:uppercase}
@@ -27,7 +27,7 @@ h1{font-size:clamp(22px,6.3vw,34px);letter-spacing:-.055em;transform:rotate(-3de
 #board{background:#a4572b;padding:6px;border:3px solid var(--ink);border-radius:16px;box-shadow:inset 0 2px #fbae6a,0 2px #713b28,0 5px var(--ink),0 9px 18px #59273348;overflow:hidden;position:relative}
 #field{width:100%;aspect-ratio:3/4;background:#f7c77f;outline:2px solid var(--edge);border-radius:7px;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
 #queue{position:absolute;right:9px;top:8px;height:25px;line-height:1;pointer-events:none;padding:0 7px;background:var(--ink);color:#ffecb1;border-radius:7px;font-size:14px;letter-spacing:.06em}
-#status{font-size:12px;color:#fff5ca;background:#4b2830f7;border-radius:10px;padding:3px 9px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;line-height:1.16}
+#status{font-size:12px;color:#fff5ca;background:#4b2830f7;border-radius:10px;padding:3px 9px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;line-height:1.16}
 footer button{height:44px;flex:1;font-size:13px}
 footer svg{width:21px}
 #aim{flex:1.42;background:linear-gradient(#f67747,#b83420);color:white;box-shadow:inset 0 2px #ffffff60,0 2px #892b21,0 4px var(--ink)}
@@ -54,20 +54,20 @@ dialog button{padding:7px 11px;flex:1}
 @keyframes toss{to{transform:translate(45px,-86px) rotate(-140deg);opacity:0}}
 @keyframes flee{to{transform:translateX(-900px)}}
 #actors .wobble,.ring,.poof,.squeeze,.stars,.flash,.drop,.cheer,.flight,.toss,.flee{transform-origin:center;transform-box:fill-box;animation:wobble .64s both}
-.ring{animation:shake .13s 4}.poof{animation:poof .25s}.squeeze{animation:squeeze .22s}.stars,.flash{animation:fade .55s both}.stars{paint-order:stroke;stroke:#623632;stroke-width:5px}.drop{animation:drop .29s both}.cheer{animation:cheer .6s both}.flight{animation:fade .35s both}.toss{animation:toss .45s both}.flee{animation:flee .5s both}
+.ring{animation:shake .13s 4}.poof{animation:poof .25s}.squeeze{animation:squeeze .22s}.stars,.flash{animation:fade .55s both}.stars{paint-order:stroke;stroke:#623632;stroke-width:5px}.drop{animation:drop .29s both}.cheer{animation:cheer .6s both}.flight{animation:fade var(--flight,.35s) both}.toss{animation:toss .45s both}.flee{animation:flee .5s both}
 @media(min-width:600px) and (min-height:750px){
- main{width:min(98vw,660px,calc((var(--vh) - 218px)*.75));gap:10px}
+ main{width:min(98vw,660px,calc((var(--vh) - 228px)*.75));gap:10px}
  #levels,#status,.stats,footer button{font-size:15px}
- #status{min-height:41px}
+ #status{min-height:46px}
 }
 @media(max-height:720px),(max-width:365px){
- main{gap:6px;padding:3px 0 8px;width:min(98vw,calc((var(--vh) - 164px)*.75))}
+ main{gap:6px;padding:3px 0 8px;width:min(98vw,calc((var(--vh) - 189px)*.75))}
  #board{padding:4px;border-width:2px}
  .stats{height:28px;font-size:11px;padding:2px 5px;gap:3px}
  .stats svg{width:20px}
  #levels{font-size:12px;padding:2px 4px}
  h1{font-size:20px}
- #status{font-size:11px;min-height:32px;padding:2px 4px}
+ #status{font-size:11px;min-height:43px;padding:2px 4px}
  footer button{height:40px;font-size:12px}
  footer svg{display:none}
  #sound svg,#aim svg{display:block;width:21px}

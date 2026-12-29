@@ -15,7 +15,7 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px var(--in
 button:focus-visible{outline:3px solid #69f9e5;outline-offset:2px}
 button:disabled{opacity:.65;cursor:default}
 .primary,#levels,.selected{background:linear-gradient(#338d80,#17605e);color:#fff9dc;box-shadow:inset 0 2px #ffffff40,0 2px #0a4040,0 4px var(--ink)}
-main{width:min(98vw,620px,calc((var(--vh) - 178px)*.75));max-width:100%;min-width:min(288px,99vw);padding:5px 0 10px;display:grid;gap:8px}
+main{width:min(98vw,620px,calc((var(--vh) - 207px)*.75));max-width:100%;min-width:min(270px,99vw);padding:5px 0 10px;display:grid;gap:8px}
 header,.stats,footer,#queue,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}
 h1,h2,h3{font-family:Rockwell,Georgia,'DejaVu Serif',serif;font-weight:1000;line-height:1;margin:0}
 h1{font-size:clamp(22px,6.3vw,34px);letter-spacing:-.055em;transform:rotate(-3deg);color:#ffebad;-webkit-text-stroke:3.5px var(--ink);paint-order:stroke fill;text-shadow:0 3px #b74a2c,0 5px var(--ink);padding:0 4px 5px;text-transform:uppercase}
@@ -27,7 +27,7 @@ h1{font-size:clamp(22px,6.3vw,34px);letter-spacing:-.055em;transform:rotate(-3de
 #board{background:#a4572b;padding:6px;border:3px solid var(--ink);border-radius:16px;box-shadow:inset 0 2px #fbae6a,0 2px #713b28,0 5px var(--ink),0 9px 18px #59273348;overflow:hidden;position:relative}
 #field{width:100%;aspect-ratio:3/4;background:#f7c77f;outline:2px solid var(--edge);border-radius:7px;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
 #queue{position:absolute;right:9px;top:8px;height:25px;line-height:1;pointer-events:none;padding:0 7px;background:var(--ink);color:#ffecb1;border-radius:7px;font-size:14px;letter-spacing:.06em}
-#status{font-size:12px;color:#fff5ca;background:#4b2830f7;border-radius:10px;padding:3px 9px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;line-height:1.16}
+#status{font-size:12px;color:#fff5ca;background:#4b2830f7;border-radius:10px;padding:3px 9px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;line-height:1.16}
 footer button{height:44px;flex:1;font-size:13px}
 footer svg{width:21px}
 #aim{flex:1.42;background:linear-gradient(#f67747,#b83420);color:white;box-shadow:inset 0 2px #ffffff60,0 2px #892b21,0 4px var(--ink)}
@@ -54,20 +54,20 @@ dialog button{padding:7px 11px;flex:1}
 @keyframes toss{to{transform:translate(45px,-86px) rotate(-140deg);opacity:0}}
 @keyframes flee{to{transform:translateX(-900px)}}
 #actors .wobble,.ring,.poof,.squeeze,.stars,.flash,.drop,.cheer,.flight,.toss,.flee{transform-origin:center;transform-box:fill-box;animation:wobble .64s both}
-.ring{animation:shake .13s 4}.poof{animation:poof .25s}.squeeze{animation:squeeze .22s}.stars,.flash{animation:fade .55s both}.stars{paint-order:stroke;stroke:#623632;stroke-width:5px}.drop{animation:drop .29s both}.cheer{animation:cheer .6s both}.flight{animation:fade .35s both}.toss{animation:toss .45s both}.flee{animation:flee .5s both}
+.ring{animation:shake .13s 4}.poof{animation:poof .25s}.squeeze{animation:squeeze .22s}.stars,.flash{animation:fade .55s both}.stars{paint-order:stroke;stroke:#623632;stroke-width:5px}.drop{animation:drop .29s both}.cheer{animation:cheer .6s both}.flight{animation:fade var(--flight,.35s) both}.toss{animation:toss .45s both}.flee{animation:flee .5s both}
 @media(min-width:600px) and (min-height:750px){
- main{width:min(98vw,660px,calc((var(--vh) - 218px)*.75));gap:10px}
+ main{width:min(98vw,660px,calc((var(--vh) - 228px)*.75));gap:10px}
  #levels,#status,.stats,footer button{font-size:15px}
- #status{min-height:41px}
+ #status{min-height:46px}
 }
 @media(max-height:720px),(max-width:365px){
- main{gap:6px;padding:3px 0 8px;width:min(98vw,calc((var(--vh) - 164px)*.75))}
+ main{gap:6px;padding:3px 0 8px;width:min(98vw,calc((var(--vh) - 189px)*.75))}
  #board{padding:4px;border-width:2px}
  .stats{height:28px;font-size:11px;padding:2px 5px;gap:3px}
  .stats svg{width:20px}
  #levels{font-size:12px;padding:2px 4px}
  h1{font-size:20px}
- #status{font-size:11px;min-height:32px;padding:2px 4px}
+ #status{font-size:11px;min-height:43px;padding:2px 4px}
  footer button{height:40px;font-size:12px}
  footer svg{display:none}
  #sound svg,#aim svg{display:block;width:21px}
@@ -141,7 +141,7 @@ town('First roundup','Walk onto sheep, then tap down the lane to the corral. Eve
 '.#..#..H.',
 '.D..#....',
 '...#..#..',
-'.H......#']),
+'.H......#'],{face:1}),
 town('Mud Street','Push a barrel one square to cover mud. Double back through your flock anytime.',0,[
 'H...#..H.',
 '..S...S..',
@@ -205,21 +205,21 @@ town('Timber Hollow','The wolf steps toward a sheep every other beat. A dart sen
 '....#....',
 '.#..#.##.',
 '...D#.S..',
-'.H.....#.',
+'.B.....#.',
 '...#.....'],{wolf:23,bridge:49,face:0}),
 town('Tumbleweed Row','Three dots trace the bounce. Tangled sheep stick for two steps. One dart stops the roll for five.',2,[
-'.H..C..H.',
+'.H.....H.',
 '...#.#...',
 '.S..#..S.',
 '..#...#..',
 '..H.#.H..',
 '#.......#',
-'.....#...',
+'.....#.C.',
 '.#..~..#.',
 '.S..O..S.',
 '..#...#..',
 '..H.D.H..',
-'.........'],{weed:46,drift:1}),
+'.........'],{weed:49,drift:1}),
 town('High Noon','Cross his gaze and he fires next beat. A hat shot clears his post for four steps.',1,[
 '..H...#..',
 '.S..#..C.',
@@ -241,11 +241,11 @@ town('Cloudburst','Two beats of thunder warn of lightning. Wet ground turns to m
 '.S.....S.',
 '..#...#..',
 '.###~###.',
-'..V...#..',
+'..V.S.#..',
 '...#.#...',
 '.#....#..',
-'..S.D..H.',
-'H...#....'],{storm:8,strikes:[40,67,15],rain:[39,68,24],valve:58,dryFor:6}),
+'....D..H.',
+'H...#....'],{storm:8,strikes:[54,11,34],rain:[39,68,24],valve:58,dryFor:6}),
 town('Rattlesnake Pass','Count down the chutes. A rock can hold brass for good. Watch the patrol on the way back.',2,[
 '..H.C.H..',
 '.......#.',
@@ -340,7 +340,7 @@ function weedPath(l,s,n=3){
 // sheep can be stalked but only a following sheep can be sent back.
 function wolfStep(l,s){
  if(s.wolf<0)return -1;
- const targets=s.tail.length?s.tail:l.starts.filter((_,i)=>loose(s,i));
+ const strays=l.starts.filter((_,i)=>loose(s,i)),targets=[...s.tail,...strays];
  // Keep two yards of space around lone strays so the wolf cannot camp
  // on the final pickup when a player has already used the dart.
  if(!s.tail.length){
@@ -353,7 +353,10 @@ function wolfStep(l,s){
  const queue=[s.wolf],first=new Int16Array(W*H).fill(-1);first[s.wolf]=s.wolf;
  for(let i=0;i<queue.length;i++){
   let p=queue[i];
-  if(targets.includes(p))return first[p];
+  if(targets.includes(p)){
+   if(!s.tail.includes(p)&&dist(s.wolf,p)<=2)return s.wolf;
+   return first[p];
+  }
   for(let q of grid[p])if(q>=0&&first[q]<0&&!solid(l,s,q)&&!mud(l,s,q)&&q!==l.home){
    first[q]=p===s.wolf?q:first[p];queue.push(q);
   }
@@ -362,7 +365,8 @@ function wolfStep(l,s){
 }
 const stormInfo=(l,s)=>l.storm?{in:l.storm-s.t%l.storm,p:l.strikes[Math.floor(s.t/l.storm)%l.strikes.length],rain:l.rain[s.rain]}:null;
 const rockInfo=(l,s)=>l.rocks&&s.fallen<l.rocks.length?{in:l.rockEvery-s.t%l.rockEvery,p:l.rocks[s.fallen]}:null;
-function turn(l,old,a){
+// The solver can isolate the cost of hazards touching followers.
+function turn(l,old,a,ignoreTailHits=false){
  if(won(l,old)||!Number.isInteger(a)||a<0||a>7)return null;
  const d=a%4,shoot=a>=4;
  if(shoot?(!old.darts||d===(old.face+2)%4):block(l,old,d))return null;
@@ -391,19 +395,19 @@ function turn(l,old,a){
  const collect=strayAt(l,old,s.dog);
  if(collect>=0){s.ids.push(collect);s.stuck.push(0);e.collect=collect}
  for(let i=0;i<s.ids.length;i++)s.tail.push(old.stuck[i]?old.tail[i]:i===0?from:old.tail[i-1]);
- const scatter=(i,why)=>{
-  if(i<0)return;
+ const scatter=(i,why,head=false)=>{
+  if(i<0||ignoreTailHits&&!head)return;
   e.back.push({id:s.ids[i],p:s.tail[i],why});
   s.ids.splice(i,1);s.tail.splice(i,1);s.stuck.splice(i,1);
  };
  function touch(p,why,swap=-1){
   let dogHit=s.dog===p||s.dog===swap&&from===p;
   let struck=false;
-  for(let i=s.tail.length-1;i>=0;i--){
+  if(!ignoreTailHits)for(let i=s.tail.length-1;i>=0;i--){
    const j=old.ids.indexOf(s.ids[i]);
    if(s.tail[i]===p||(swap>=0&&s.tail[i]===swap&&old.tail[j]===p)){scatter(i,why);struck=true}
   }
-  if(dogHit){e.startle=why;if(!struck&&s.ids.length)scatter(0,why)}
+  if(dogHit){e.startle=why;if(!struck&&s.ids.length)scatter(0,why,true)}
  }
  if(l.period>1){
   s.phase=(s.phase+1)%l.period;
@@ -420,7 +424,7 @@ function turn(l,old,a){
  if(s.weed>=0){
   if(!s.rest){
    if(!(s.t%2)){const next=weedPath(l,old,1)[0];s.weed=next.p;s.drift=next.d}
-   s.tail.forEach((p,i)=>{
+   if(!ignoreTailHits)s.tail.forEach((p,i)=>{
     if(!old.stuck[i]&&(p===s.weed||p===old.weed&&s.weed!==old.weed||old.tail[i]===s.weed&&s.weed!==old.weed)){s.stuck[i]=2;e.tangle=true}
    });
   }else if(old.rest&&e.hit?.kind!=='weed')s.rest--;
@@ -687,7 +691,7 @@ function draw(prev=s,e={}){
 }
 function projectile(p,q,d,ms){
  const [x,y]=xy(p),[u,v]=xy(q);
- return stamp(p,'<g><animateTransform attributeName="transform" type="translate" from="0 0" to="'+(u-x)+' '+(v-y)+'" dur="'+ms+'ms" fill="freeze"/><animate attributeName="opacity" from="1" to="0.9" dur="'+ms+'ms" fill="freeze"/>'+group('',spin((d+3)%4,shrink(dart,.85)),'flight')+'</g>');
+ return stamp(p,'<g style="--flight:'+(ms+115)+'ms"><animateTransform attributeName="transform" type="translate" from="0 0" to="'+(u-x)+' '+(v-y)+'" dur="'+ms+'ms" fill="freeze"/><animate attributeName="opacity" from="1" to="0.9" dur="'+ms+'ms" fill="freeze"/>'+group('',spin((d+3)%4,shrink(dart,.85)),'flight')+'</g>');
 }
 
 // Short procedural effects only. One master gain also mutes delayed cues.
@@ -787,7 +791,7 @@ function status(){
  let text=aiming&&!message?'Tap one of the three lanes to fire. Tap the dog to cancel.':
   message||feedbackLine();
  if(pending)text='Queued '+queue.length+'   '+pending.slice(0,21)+(queue.length>11?' …':'');
- else if(auto&&!aiming&&!message)text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
+ else if(auto&&!aiming&&!message&&!s.draw&&!(stormInfo(l,s)?.in<=2||rockInfo(l,s)?.in<=2))text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
  const bar=$('#status');if(bar.textContent!==text)bar.textContent=text;
 }
 function notice(t='',ms=1600){
@@ -914,14 +918,14 @@ function pump(){
 }
 function commit({s:next,e}){
  const old=s,token=version;historyList.push(old);s=next;
- if(auto?.goal===s.dog||e.deposit?.length||e.back.length||e.startle||s.draw||e.tangle||won(l,s))stopAuto();
+ if(auto?.goal===s.dog||!auto?.hold&&(e.back.length||e.startle||s.draw||e.tangle)||won(l,s))stopAuto();
  draw(old,e);hud();feedback(l,old,s,e);
  if(testMode)document.dispatchEvent(new CustomEvent('roundup-step',{detail:letters[e.a]}));
  if(e.back.length)notice('Startled! '+e.back.length+' sheep ran back.',1450);
  else if(e.deposit?.length)notice(e.deposit.length+' delivered · '+(l.starts.length-countBits(s.home))+' left');
  else if(e.hit?.kind==='barrel'&&old.barrel===s.barrel)notice('The barrel needs an empty square.');
  else if(old.barrel!==s.barrel)notice(covered(l,s)?'Mud covered. Walk across the boards.':'Barrel rolled one square.');
- else if(e.squeeze&&!e.collect&&!auto&&!s.draw)notice('The flock squeezes past.',600);
+ else if(e.squeeze&&e.collect==null&&!auto&&!s.draw)notice('The flock squeezes past.',600);
  const duration=e.hit?265:165;
  clockTimer=setTimeout(()=>{
   if(token!==version)return;
@@ -957,9 +961,10 @@ document.addEventListener('keyup',e=>{if(heldKey===e.key.toLowerCase())stopAuto(
 field.onpointerdown=e=>{
  if(e.button!==0||!e.isPrimary||modal.open)return;
  unlock();
- if(auto){stopAuto();ptr=null;notice('Stopped',420);return}
+ const stopped=!!auto;
+ if(stopped){stopAuto();notice('Stopped',420)}
  field.setPointerCapture(e.pointerId);
- ptr={x:e.clientX,y:e.clientY,id:e.pointerId};
+ ptr={stopped,x:e.clientX,y:e.clientY,id:e.pointerId};
 };
 function swipeDir(e,p){
  const dx=e.clientX-p.x,dy=e.clientY-p.y;
@@ -978,6 +983,7 @@ field.onpointerup=e=>{
  if(p.moved){if(auto?.hold)stopAuto();return}
  const d=swipeDir(e,p);
  if(d!=null){enqueue({d});return}
+ if(p.stopped)return;
  const b=field.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*900,y=(e.clientY-b.top)/b.height*1200;
  if(x>=0&&y>=0&&x<900&&y<1200)enqueue({p:atCell(x/100|0,y/100|0),x,y});
 };

@@ -34,13 +34,20 @@ async function test(all){
   const routes=await (await fetch('./results.json?test='+Date.now())).json();
   if(!get('#sound').matches('[aria-pressed=false]'))click('#sound');
   
-  await select(0);
+  if(get('dialog').open)click('#buttons button');
+  click('#retry');await select(0);
   let walked='';page().addEventListener('roundup-step',e=>walked+=e.detail);
   const fast='DRUL'.repeat(10);
   await burst(fast);
   check(get('#status').textContent.includes('Queued'),'missing buffer');
   await until(()=>get('#steps').textContent==='40 steps');await pause(260);
   check(walked===fast,'move order '+walked);log('Rapid walk · 40 / 40 steps in exact order');
+  click('#retry');walked='';
+  page().dispatchEvent(new KeyboardEvent('keydown',{key:'w',bubbles:true,cancelable:true}));
+  await until(()=>walked.length===3);
+  page().dispatchEvent(new KeyboardEvent('keyup',{key:'w',bubbles:true,cancelable:true}));
+  await pause(600);check(walked==='UUU','hold release '+walked);
+  log('Hold and release stopped at step three');
   await select(2);
   await burst(' RUZDU');
   await until(()=>get('#steps').textContent==='3 steps');await pause(420);

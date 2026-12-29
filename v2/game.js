@@ -77,7 +77,7 @@ function weedPath(l,s,n=3){
 // sheep can be stalked but only a following sheep can be sent back.
 function wolfStep(l,s){
  if(s.wolf<0)return -1;
- const targets=s.tail.length?s.tail:l.starts.filter((_,i)=>loose(s,i));
+ const strays=l.starts.filter((_,i)=>loose(s,i)),targets=[...s.tail,...strays];
  // Keep two yards of space around lone strays so the wolf cannot camp
  // on the final pickup when a player has already used the dart.
  if(!s.tail.length){
@@ -90,7 +90,10 @@ function wolfStep(l,s){
  const queue=[s.wolf],first=new Int16Array(W*H).fill(-1);first[s.wolf]=s.wolf;
  for(let i=0;i<queue.length;i++){
   let p=queue[i];
-  if(targets.includes(p))return first[p];
+  if(targets.includes(p)){
+   if(!s.tail.includes(p)&&dist(s.wolf,p)<=2)return s.wolf;
+   return first[p];
+  }
   for(let q of grid[p])if(q>=0&&first[q]<0&&!solid(l,s,q)&&!mud(l,s,q)&&q!==l.home){
    first[q]=p===s.wolf?q:first[p];queue.push(q);
   }
@@ -99,7 +102,8 @@ function wolfStep(l,s){
 }
 const stormInfo=(l,s)=>l.storm?{in:l.storm-s.t%l.storm,p:l.strikes[Math.floor(s.t/l.storm)%l.strikes.length],rain:l.rain[s.rain]}:null;
 const rockInfo=(l,s)=>l.rocks&&s.fallen<l.rocks.length?{in:l.rockEvery-s.t%l.rockEvery,p:l.rocks[s.fallen]}:null;
-function turn(l,old,a){
+// The solver can isolate the cost of hazards touching followers.
+function turn(l,old,a,ignoreTailHits=false){
  if(won(l,old)||!Number.isInteger(a)||a<0||a>7)return null;
  const d=a%4,shoot=a>=4;
  if(shoot?(!old.darts||d===(old.face+2)%4):block(l,old,d))return null;
@@ -128,19 +132,19 @@ function turn(l,old,a){
  const collect=strayAt(l,old,s.dog);
  if(collect>=0){s.ids.push(collect);s.stuck.push(0);e.collect=collect}
  for(let i=0;i<s.ids.length;i++)s.tail.push(old.stuck[i]?old.tail[i]:i===0?from:old.tail[i-1]);
- const scatter=(i,why)=>{
-  if(i<0)return;
+ const scatter=(i,why,head=false)=>{
+  if(i<0||ignoreTailHits&&!head)return;
   e.back.push({id:s.ids[i],p:s.tail[i],why});
   s.ids.splice(i,1);s.tail.splice(i,1);s.stuck.splice(i,1);
  };
  function touch(p,why,swap=-1){
   let dogHit=s.dog===p||s.dog===swap&&from===p;
   let struck=false;
-  for(let i=s.tail.length-1;i>=0;i--){
+  if(!ignoreTailHits)for(let i=s.tail.length-1;i>=0;i--){
    const j=old.ids.indexOf(s.ids[i]);
    if(s.tail[i]===p||(swap>=0&&s.tail[i]===swap&&old.tail[j]===p)){scatter(i,why);struck=true}
   }
-  if(dogHit){e.startle=why;if(!struck&&s.ids.length)scatter(0,why)}
+  if(dogHit){e.startle=why;if(!struck&&s.ids.length)scatter(0,why,true)}
  }
  if(l.period>1){
   s.phase=(s.phase+1)%l.period;
@@ -157,7 +161,7 @@ function turn(l,old,a){
  if(s.weed>=0){
   if(!s.rest){
    if(!(s.t%2)){const next=weedPath(l,old,1)[0];s.weed=next.p;s.drift=next.d}
-   s.tail.forEach((p,i)=>{
+   if(!ignoreTailHits)s.tail.forEach((p,i)=>{
     if(!old.stuck[i]&&(p===s.weed||p===old.weed&&s.weed!==old.weed||old.tail[i]===s.weed&&s.weed!==old.weed)){s.stuck[i]=2;e.tangle=true}
    });
   }else if(old.rest&&e.hit?.kind!=='weed')s.rest--;

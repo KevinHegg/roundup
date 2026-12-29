@@ -37,7 +37,7 @@ function status(){
  let text=aiming&&!message?'Tap one of the three lanes to fire. Tap the dog to cancel.':
   message||feedbackLine();
  if(pending)text='Queued '+queue.length+'   '+pending.slice(0,21)+(queue.length>11?' …':'');
- else if(auto&&!aiming&&!message)text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
+ else if(auto&&!aiming&&!message&&!s.draw&&!(stormInfo(l,s)?.in<=2||rockInfo(l,s)?.in<=2))text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
  const bar=$('#status');if(bar.textContent!==text)bar.textContent=text;
 }
 function notice(t='',ms=1600){
@@ -164,14 +164,14 @@ function pump(){
 }
 function commit({s:next,e}){
  const old=s,token=version;historyList.push(old);s=next;
- if(auto?.goal===s.dog||e.deposit?.length||e.back.length||e.startle||s.draw||e.tangle||won(l,s))stopAuto();
+ if(auto?.goal===s.dog||!auto?.hold&&(e.back.length||e.startle||s.draw||e.tangle)||won(l,s))stopAuto();
  draw(old,e);hud();feedback(l,old,s,e);
  if(testMode)document.dispatchEvent(new CustomEvent('roundup-step',{detail:letters[e.a]}));
  if(e.back.length)notice('Startled! '+e.back.length+' sheep ran back.',1450);
  else if(e.deposit?.length)notice(e.deposit.length+' delivered · '+(l.starts.length-countBits(s.home))+' left');
  else if(e.hit?.kind==='barrel'&&old.barrel===s.barrel)notice('The barrel needs an empty square.');
  else if(old.barrel!==s.barrel)notice(covered(l,s)?'Mud covered. Walk across the boards.':'Barrel rolled one square.');
- else if(e.squeeze&&!e.collect&&!auto&&!s.draw)notice('The flock squeezes past.',600);
+ else if(e.squeeze&&e.collect==null&&!auto&&!s.draw)notice('The flock squeezes past.',600);
  const duration=e.hit?265:165;
  clockTimer=setTimeout(()=>{
   if(token!==version)return;
@@ -207,9 +207,10 @@ document.addEventListener('keyup',e=>{if(heldKey===e.key.toLowerCase())stopAuto(
 field.onpointerdown=e=>{
  if(e.button!==0||!e.isPrimary||modal.open)return;
  unlock();
- if(auto){stopAuto();ptr=null;notice('Stopped',420);return}
+ const stopped=!!auto;
+ if(stopped){stopAuto();notice('Stopped',420)}
  field.setPointerCapture(e.pointerId);
- ptr={x:e.clientX,y:e.clientY,id:e.pointerId};
+ ptr={stopped,x:e.clientX,y:e.clientY,id:e.pointerId};
 };
 function swipeDir(e,p){
  const dx=e.clientX-p.x,dy=e.clientY-p.y;
@@ -228,6 +229,7 @@ field.onpointerup=e=>{
  if(p.moved){if(auto?.hold)stopAuto();return}
  const d=swipeDir(e,p);
  if(d!=null){enqueue({d});return}
+ if(p.stopped)return;
  const b=field.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*900,y=(e.clientY-b.top)/b.height*1200;
  if(x>=0&&y>=0&&x<900&&y<1200)enqueue({p:atCell(x/100|0,y/100|0),x,y});
 };

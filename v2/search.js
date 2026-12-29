@@ -45,7 +45,7 @@ class Heap{
   d[i]=end;return top;
  }
 }
-function solve(l,{start=initial(l),order,solo=false,noDarts=false,oneTrip=false,limit=400000,prefer=1}={}){
+function solve(l,{start=initial(l),ignoreTailHits=false,order,solo=false,noDarts=false,oneTrip=false,limit=400000,prefer=1}={}){
  const heap=new Heap(),best=new Map(),bound=bounds(l);
  const add=(s,path,index)=>{
   let k=key(l,s)+String.fromCharCode(index),g=path.length;
@@ -75,7 +75,7 @@ function solve(l,{start=initial(l),order,solo=false,noDarts=false,oneTrip=false,
   if(won(l,s))return {steps:g,trips:s.trips,path,nodes};
   if(++nodes>limit)return {limit,nodes};
   for(let a=0;a<(noDarts||!s.darts?4:8);a++){
-   const r=turn(l,s,a);if(!r||oneTrip&&r.s.trips&&!won(l,r.s)||order&&r.e.back.length)continue;
+   const r=turn(l,s,a,ignoreTailHits);if(!r||oneTrip&&r.s.trips&&!won(l,r.s)||order&&r.e.back.length)continue;
    let j=index;
    if(order&&r.e.collect!=null){
     const id=r.e.collect;
