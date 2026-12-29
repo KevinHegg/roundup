@@ -171,6 +171,16 @@ nav button.done::after{top:-4px;right:1px;transform:none;pointer-events:none}
  #pad span svg{width:32px}
  .stats b{height:24px}
 }
+@media(orientation:portrait) and (max-height:600px){
+ main{padding:3px 0 10px;min-width:0;width:min(94%,calc(123svh - 411px))}
+ aside{gap:3px 7px;padding:9px 11px 13px}
+ #hint{font-size:11px}
+ #pad{grid-template-rows:repeat(3,35px)}
+ .stats b{height:24px}
+ #pad span,#pad span svg{width:30px;height:30px}
+ #gun button,.reset button{height:38px}
+ #train{font-size:12px}
+}
 </style>
 </head>
 <body>

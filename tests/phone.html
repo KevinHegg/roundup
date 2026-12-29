@@ -8,12 +8,18 @@ iframe{display:block;border:none;outline:1px solid #999}
 section{display:flex;gap:16px;align-items:start;flex-wrap:wrap}
 </style>
 <section>
-<div>390 × 844<iframe title="Phone" width="390" height="844" src="../"></iframe></div>
-<div>375 × 667<iframe title="Compact phone" width="375" height="667" src="../"></iframe></div>
-<div>430 × 932<iframe title="Large phone" width="430" height="932" src="../"></iframe></div>
-<div>844 × 390<iframe title="Landscape phone" width="844" height="390" src="../"></iframe></div>
-<div>320 × 568<iframe title="Short phone" width="320" height="568" src="../"></iframe></div>
-<div>667 × 375<iframe title="Compact landscape" width="667" height="375" src="../"></iframe></div>
-<div>390 × 700<iframe title="Browser bars" width="390" height="700" src="../"></iframe></div>
+<div>390 × 844<iframe title="Phone" width="390" height="844"></iframe></div>
+<div>375 × 667<iframe title="Compact phone" width="375" height="667"></iframe></div>
+<div>430 × 932<iframe title="Large phone" width="430" height="932"></iframe></div>
+<div>844 × 390<iframe title="Landscape phone" width="844" height="390"></iframe></div>
+<div>320 × 568<iframe title="Short phone" width="320" height="568"></iframe></div>
+<div>667 × 375<iframe title="Compact landscape" width="667" height="375"></iframe></div>
+<div>390 × 700<iframe title="Browser bars" width="390" height="700"></iframe></div>
 </section>
 </html>
+
+<script>
+// Fetch the same fresh build for every size, even after a Pages redeploy.
+const gameUrl = '../index.html?layout-test=' + Date.now()
+for (const frame of document.querySelectorAll('iframe')) frame.src = gameUrl
+</script>
