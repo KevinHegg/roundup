@@ -1,0 +1,50 @@
+const levels=[
+level('First roundup','Walk onto each sheep, then lead the flock to the striped corral.',0,[
+'..#...#..',
+'.S..#..C.',
+'..#...#..',
+'H.#.S.#.H',
+'..###....',
+'.D...S.#.',
+'...#.....']),
+level('Crooked Creek','Your flock follows your footsteps. Leave room to turn around.',0,[
+'.S##...##',
+'.S...#..C',
+'..##S###.',
+'..H#...#.',
+'.S...#S..',
+'.###.###.',
+'...D.....']),
+level('Two ways in','A hoof on the brass plate holds the gate. A dart can flip its latch.',1,[
+'..#...###',
+'.S..#..#C',
+'..#.#S##G',
+'H.#S#....',
+'..#......',
+'OD..S#.=!',
+'...#..#..']),
+level('Barrel Junction','A barrel can cover mud. The rail bell advances the train one beat.',2,[
+'..#...|#.',
+'.S..#.|#C',
+'..##.#|#.',
+'H..DO~|..',
+'..#..#|#.',
+'.S..T#|#.',
+'..#B.#|#.'],{period:7,phase:4,shift:1}),
+level('Coyote Bend','Three already follow you. Watch the patrol and keep the whole flock clear.',1,[
+'####H###H',
+'#..S.#..C',
+'#.##.#.#H',
+'#D~~....#',
+'#.##.##.#',
+'#D~~....#',
+'#.H###H##'],{startTail:[37,46,55],patrol:[[4,3],[5,3],[6,3],[7,3],[7,4],[7,5],[6,5],[5,5],[4,5],[4,4]],offset:2}),
+level('The last whistle','One dart. Three targets. Lead all four sheep across the tracks and through the gate.',1,[
+'.....#|##',
+'.S.T.#|#C',
+'..#..#|#G',
+'!..DO_|..',
+'..#..#|#.',
+'.S.SS#|=.',
+'.....#|..'],{period:7,phase:0,shift:-1})
+];

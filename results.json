@@ -1,0 +1,199 @@
+[
+  {
+    "level": 1,
+    "name": "First roundup",
+    "darts": 0,
+    "best": 18,
+    "unarmed": 18,
+    "shortest": [
+      "none"
+    ],
+    "relaxed": 18,
+    "states": 1202,
+    "observedShots": [],
+    "winningRoutes": {
+      "none": "UUUURRDRDRDDRURUUU"
+    }
+  },
+  {
+    "level": 2,
+    "name": "Crooked Creek",
+    "darts": 0,
+    "best": 26,
+    "unarmed": 26,
+    "shortest": [
+      "none"
+    ],
+    "relaxed": 24,
+    "states": 3399,
+    "observedShots": [],
+    "winningRoutes": {
+      "none": "RUULLLUUUULDRRRRDDRRDRRUUU"
+    }
+  },
+  {
+    "level": 3,
+    "name": "Two ways in",
+    "darts": 1,
+    "best": 28,
+    "unarmed": 31,
+    "shortest": [
+      "switch",
+      "plate"
+    ],
+    "relaxed": 22,
+    "states": 28815,
+    "observedShots": [
+      "sheep",
+      "wall",
+      "barrel",
+      "plate",
+      "switch"
+    ],
+    "winningRoutes": {
+      "switch": "UUUURRDDDRDLUUUUURRDDDRRRdUU",
+      "plate": "UUUURRDDDRDLUUUUURRDDDRRdRUU",
+      "none": "UUUURRDDDRDLUUUUURRDDDRDDRUURUU",
+      "sheep": "UUUURRURRDDuUULLDDDDDRURRDRUURUU",
+      "wall": "UUUURRURRDDrUULLDDDDDRURRDRUURUU",
+      "barrel": "UUUURRDDDRDLlUUUUURRDDDRDDRUURUU"
+    }
+  },
+  {
+    "level": 4,
+    "name": "Barrel Junction",
+    "darts": 2,
+    "best": 21,
+    "unarmed": 25,
+    "shortest": [
+      "barrel / rail bell",
+      "rail bell / barrel"
+    ],
+    "relaxed": 20,
+    "states": 112646,
+    "observedShots": [
+      "wall",
+      "barrel",
+      "bell",
+      "wall / wall",
+      "wall / barrel",
+      "wall / bell",
+      "barrel / wall",
+      "barrel / barrel",
+      "barrel / bell",
+      "bell / wall",
+      "bell / barrel",
+      "bell / bell",
+      "rail bell",
+      "sheep",
+      "barrel / rail bell",
+      "wall / rail bell",
+      "rail bell / barrel",
+      "rail bell / wall",
+      "rail bell / rail bell",
+      "wall / sheep",
+      "rail bell / bell",
+      "rail bell / sheep",
+      "bell / rail bell",
+      "bell / sheep",
+      "sheep / wall",
+      "sheep / rail bell",
+      "sheep / bell",
+      "sheep / sheep",
+      "sheep / barrel",
+      "barrel / sheep"
+    ],
+    "winningRoutes": {
+      "barrel / rail bell": "LLUUDDDDRRUUrRdRRRRUU",
+      "rail bell / barrel": "LLUUDDDDRRrUUrRRRRRUU",
+      "barrel": "DULLUUDDDDRRUUrRRRRRUU",
+      "wall / barrel": "DUDDLLUUUUuDDRRrRRRRRUU",
+      "sheep / barrel": "DUDDLLUUUUdDDRRrRRRRRUU",
+      "barrel / wall": "DUDDLLUUrUUuDDRRRRRRRUU",
+      "barrel / sheep": "DUDDLLUUrUUdDDRRRRRRRUU",
+      "barrel / barrel": "DULLUUDDDDRRUUrRrRRRRUU",
+      "bell / barrel": "DULLUUDDDDRRdUUrRRRRRUU",
+      "barrel / bell": "DULLUUDDrDDRRdUURRRRRUU",
+      "sheep / rail bell": "DDLLurUUUURRURRDRDDRRUU",
+      "wall / rail bell": "DDLLdrUUUURRURRDRDDRRUU",
+      "rail bell / sheep": "DDLrLUUUURRURRDuRDDRRUU",
+      "rail bell / wall": "DDLrLUUUURRURRDrRDDRRUU",
+      "rail bell / rail bell": "DDLrrLUUUURRURRRDDDRRUU",
+      "rail bell / bell": "DDrdLLUUUURRURRDRDDRRUU",
+      "bell / rail bell": "DDdLrLUUUURRURRDRDDRRUU",
+      "sheep": "DUDDLLUUUURRURRDuRDDRRUU",
+      "wall": "DUDDLLUUUURRURRDrRDDRRUU",
+      "rail bell": "DUDDLrLUUUURRURRRDDDRRUU",
+      "bell": "DUDDdLLUUUURRURRDRDDRRUU",
+      "none": "DUDUDDLLUUUURRURRRDDDRRUU",
+      "sheep / wall": "DUDDLLUUUURRURRDuRDDRRUuU",
+      "sheep / sheep": "DUDDLLUUUURRURRDuRDDRRUdU",
+      "wall / wall": "DUDDLLUUUURRURRDrRDDRRUuU",
+      "wall / sheep": "DUDDLLUUUURRURRDrRDDRRUdU",
+      "wall / bell": "DUDDudLLUUUURRURRRDDDRRUU",
+      "bell / wall": "DUDDdLLUUUURRURRDRDDRRUuU",
+      "bell / sheep": "DUDDdLLUUUURRURRDRDDRRUdU",
+      "bell / bell": "DUDDddLLUUUURRURRRDDDRRUU",
+      "sheep / bell": "DUDDldLLUUUURRURRRDDDRRUU"
+    }
+  },
+  {
+    "level": 5,
+    "name": "Coyote Bend",
+    "darts": 1,
+    "best": 20,
+    "unarmed": null,
+    "shortest": [
+      "coyote"
+    ],
+    "relaxed": 13,
+    "states": 136,
+    "observedShots": [
+      "wall",
+      "coyote",
+      "sheep"
+    ],
+    "winningRoutes": {
+      "coyote": "UURRRDDdDDRRRUULUURR"
+    },
+    "bonks": [
+      {
+        "moves": "",
+        "shot": "r",
+        "solution": null
+      },
+      {
+        "moves": "UURRRD",
+        "shot": "d",
+        "solution": "DDDRRRUULUURR"
+      },
+      {
+        "moves": "UURRRDD",
+        "shot": "d",
+        "solution": "DDRRRUULUURR"
+      }
+    ]
+  },
+  {
+    "level": 6,
+    "name": "The last whistle",
+    "darts": 1,
+    "best": 36,
+    "unarmed": null,
+    "shortest": [
+      "barrel"
+    ],
+    "relaxed": 24,
+    "states": 189941,
+    "observedShots": [
+      "rail bell",
+      "barrel",
+      "sheep",
+      "switch",
+      "wall"
+    ],
+    "winningRoutes": {
+      "barrel": "URUUDULLDLDDrDDRRRUURRRRDDDLLURRUUUU"
+    }
+  }
+]
