@@ -42,12 +42,12 @@ async function test(all){
   check(get('#status').textContent.includes('Queued'),'missing buffer');
   await until(()=>get('#steps').textContent==='40 steps');await pause(260);
   check(walked===fast,'move order '+walked);log('Rapid walk · 40 / 40 steps in exact order');
-  click('#retry');walked='';
+  click('#retry');await burst('L');walked='';
   page().dispatchEvent(new KeyboardEvent('keydown',{key:'w',bubbles:true,cancelable:true}));
-  await until(()=>walked.length===3);
+  await until(()=>walked.length===2);
   page().dispatchEvent(new KeyboardEvent('keyup',{key:'w',bubbles:true,cancelable:true}));
-  await pause(600);check(walked==='UUU','hold release '+walked);
-  log('Hold and release stopped at step three');
+  await pause(600);check(walked==='UU','hold release '+walked);
+  log('Hold and release stopped after two held steps');
   await select(2);
   await burst(' RUZDU');
   await until(()=>get('#steps').textContent==='3 steps');await pause(420);

@@ -1,36 +1,51 @@
 # Roundup
 
-[Play Roundup](https://kevinhegg.github.io/roundup/)
+[Play the ten towns](https://kevinhegg.github.io/roundup/) · [Original six levels](https://kevinhegg.github.io/roundup/v1/)
 
-Open index.html in a browser. It includes all game code, art and audio effects and works offline. Choose a level with the numbered buttons. Tap directions, swipe on the board or use arrow keys. Aim with A, select a direction and press Space to fire. Z undoes a turn and R restarts. The question mark opens the rules.
+Guide a sheepdog through a Western town. Pick up strays by walking onto them. Enter the striped corral to deliver every free follower. They stay there while you go back for the rest. Walking through your own flock is legal. A tangled sheep stays outside until it can rejoin you.
 
-Walk onto each stray to grow the line. The last sheep can vacate a cell as the dog enters it. Reach the corral with the flock intact. Firing records the dog's current square again in the trail, so the front sheep bunches up with the dog for one turn. Each following turn moves that overlap down the line. Only firing and legal moves advance time. Aiming, cancelling and blocked movement are free.
+Tap in a straight lane to walk. Tap again to stop. Swipe for one step or hold the swipe to keep moving. On a keyboard use arrows or WASD. Press Space or tap Aim, then choose one of the three marked lanes. The dog faces the way it last moved. Shots and steps each advance the world one beat. Undo with Z and restart with R.
 
-The dart resolves first. The followers then advance, the patrol moves in its current direction and the train ticks. Rail bells adjust its phase before the tick. A body on the brass plate holds the gate open independently of its latch. The gate checks the dog on entry. The flock follows it through. A covered gap or mud square becomes walkable.
+A barrel rolls one square when pushed or hit with a suction dart. Once it fills mud it stays put. A brass plate holds a gate open while occupied. A dart flips the latch. Rubber darts can also reverse a patrol, ring a bell, knock down a sign, open a valve, pause a tumbleweed, chase off a wolf or knock a hat off. Previews show movement and timing. The display below the board reports what happened.
 
-## Solver findings
+Each step costs one point from 1,000. Each extra trip costs five. The level menu records the highest scoring run for each town on this device.
 
-All costs below count steps. A dash in the no-shot column means the search exhausted the reachable states without a win.
+## Search results
 
-| Level | Darts | Best | No shot | Relaxed tail | Fastest target choices |
-| --- | ---: | ---: | ---: | ---: | --- |
-| 1 · First roundup | 0 | 18 | 18 | 18 | None |
-| 2 · Crooked Creek | 0 | 26 | 26 | 24 | None |
-| 3 · Two ways in | 1 | 28 | 31 | 22 | Switch or plate |
-| 4 · Barrel Junction | 2 | 21 | 25 | 20 | Barrel and rail bell in either order |
-| 5 · Coyote Bend | 1 | 20 | — | 13 | Coyote |
-| 6 · The last whistle | 1 | 36 | — | 24 | Barrel |
+Each row gives minimum steps. The last column lists the shot used in one fastest run. Other fastest routes may exist.
 
-**Tail planning.** The relaxed search lets the dog pass through its line and ignores hazards for followers. It preserves collection, plate weight, the dog's hazards and the cost of firing. Every dart level gets shorter under this change. The smallest difference is one step on Level 4. Level 3's remote latch bypasses the need to hold the gate with a sheep, but the line still constrains the approach. Level 6 still requires a sheep holding the plate. This measures routing constraints, not how difficult a puzzle feels to a player.
+| Town | Best | One trip | No shots | No shots, one trip | Protected followers | Shot in sample run |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 · First roundup | 26 | 26 | 26 | 26 | 26 | — |
+| 2 · Mud Street | 27 | 27 | 27 | 27 | 27 | — |
+| 3 · Two ways in | 28 | 28 | 31 | 31 | 28 | Plate |
+| 4 · Barrel Junction | 33 | 33 | 34 | 34 | 32 | Rail bell |
+| 5 · Coyote Bend | 29 | 29 | 34 | 34 | 29 | Coyote |
+| 6 · Timber Hollow | 33 | 33 | 38 | 42 | 33 | Sign |
+| 7 · Tumbleweed Row | 32 | 32 | 33 | 33 | 31 | Tumbleweed |
+| 8 · High Noon | 36 | 36 | 39 | 39 | 35 | Hat |
+| 9 · Cloudburst | 27 | 27 | 32 | 32 | 27 | Valve |
+| 10 · Rattlesnake Pass | 32 | 32 | 32 | 32 | 32 | — |
 
-**Dominance.** No single target works as an optimal choice across the dart levels. The barrel is the strongest repeat choice. It features in every fastest route on 4 and 6, while shooting it on 3 costs at least four more steps than the best route. On 5, an immediate shot at the coyote leaves no solution. Two later timings succeed. On 6, of the switch, rail bell and barrel, only the barrel can yield a win. Firing right from the start works. The rest of the solution still requires gathering four sheep, clearing the train and routing the tail onto the plate.
+**Batch delivery.** All ten fastest routes take one trip. Delivering separately can save steps after a missed shot on Level 6. Every level has a no-shot solution. V2 trades V1's mandatory dart spends for recoverable detours. No single target is always best. Level 3 still rewards sending the last sheep onto the plate if you save your dart.
+
+**How much does the tail matter?** The protected run ignores hazards hitting followers while keeping dog encounters, plate weight and clocks. This saves one step each in 4, 7 and 8. Replaying those sample routes under normal rules also fails in 9 and 10, where a different route ties the optimum. The shortest route in 3 can bypass the tail puzzle by shooting brass. Towns 1, 2, 5 and 6 lean heavily on route choice. You can double back freely. The strongest remaining Snake-like decisions are about clearing a hazard with the last sheep.
 
 ## Reproduce the checks
 
-Use Node.js 20 or later. No packages are needed.
+From v2/ with Node and Python 3 installed, run the following commands.
 
-- Run `node verify.js` to extract the rules from the playable HTML, run impact tests, search each board, replay one shortest win for every winning shot sequence and regenerate results.json. Uppercase U, R, D and L are moves. Lowercase letters are shots in the same directions.
-- Run `node run-controls.js` to exercise the game's button handlers using a small stand-in for the page. It replays six fastest routes and the two optional no-shot routes, checks undo, and exports six initial board SVGs. This test does not measure browser layout, sound or animation timing.
-- Run `python3 bundle.py` after changing index.in, art.js, ui.js, levels.js, game.js or darts.js to refresh the single-file game.
+```sh
+node verify.js
+node behavior.js
+python3 build.py --live
+node render-test.js
+```
 
-The breadth-first search explores four moves plus four shots while ammunition remains. Its state includes dog position, ordered followers including duplicates, remaining strays, barrel, gate latch, patrol position and direction, train phase and ammunition. To compare target choices, the full search also separates ordered lists of impacts. It stops expanding wins and losses and uses no depth limit. The no-shot and relaxed searches run separately. The results list a representative shortest route per winning impact sequence, not every movement permutation.
+Both index.html files are standalone copies of the same game. Build without --live to update only v2/index.html. The original project is preserved under v1/.
+
+The solver uses A* with a lower bound from relaxed distances through the remaining pickup locations and the corral. It allows for displacement by falling rocks. Time, facing, darts, gates, terrain, hazard state and the ordered trail are part of the search. The game and solver share the turn function.
+
+[Recorded routes](v2/results.json) use uppercase URDL for steps and lowercase urdl for shots. Sheep IDs start at zero in reading order. Weighted search also tests each of 204 pickup orders twice without shots or lost sheep. One pass allows any batch size. The other delivers one sheep per trip. These 408 routes demonstrate feasibility for every order. Their lengths need not be optimal. The terrain check also tests floor connectivity after permanent changes across barrel positions. This does not prove recovery from every possible intermediate state.
+
+[Browser replay](https://kevinhegg.github.io/roundup/v2/playtest.html) sends rapid keyboard events through the game at a 390 × 844 viewport, checks the exact sequence of committed turns and plays the ten minimum routes. Keep that tab in front while it runs. [Layout checks](https://kevinhegg.github.io/roundup/v2/phones.html) show nine viewport sizes.

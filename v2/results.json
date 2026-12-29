@@ -30,6 +30,12 @@
       "path": "RUURRLLLUUUUUURRDDRRDRRUUU",
       "nodes": 26
     },
+    "noShotSingle": {
+      "steps": 26,
+      "trips": 1,
+      "path": "RUURRLLLUUUUUURRDDRRDRRUUU",
+      "nodes": 26
+    },
     "immune": {
       "steps": 26,
       "trips": 1,
@@ -115,6 +121,12 @@
       "nodes": 27
     },
     "oneTrip": {
+      "steps": 27,
+      "trips": 1,
+      "path": "RUUUUULLLLDDDDDDDDLRURRDRRR",
+      "nodes": 27
+    },
+    "noShotSingle": {
       "steps": 27,
       "trips": 1,
       "path": "RUUUUULLLLDDDDDDDDLRURRDRRR",
@@ -302,6 +314,12 @@
       "path": "UUUUURRRURRRRDDDDDLLLDLlDDDD",
       "nodes": 40
     },
+    "noShotSingle": {
+      "steps": 31,
+      "trips": 1,
+      "path": "UUUUURRRURRRRDDDDDLLLLLDLRRDDDD",
+      "nodes": 254
+    },
     "immune": {
       "steps": 28,
       "trips": 1,
@@ -395,6 +413,12 @@
       "trips": 1,
       "path": "RRRRULLLULUUULUUUURRDdRRDDRRRUUUL",
       "nodes": 45
+    },
+    "noShotSingle": {
+      "steps": 34,
+      "trips": 1,
+      "path": "RRRRULLLULUUULUUUURRDURRDDDRRRUUUL",
+      "nodes": 46
     },
     "immune": {
       "steps": 32,
@@ -566,6 +590,12 @@
       "trips": 1,
       "path": "URUURrRRRRDUUUURUULLLLLLLRRRU",
       "nodes": 32
+    },
+    "noShotSingle": {
+      "steps": 34,
+      "trips": 1,
+      "path": "URUUUURRRRRDDDULUURURUULLLLLLLRRRU",
+      "nodes": 143
     },
     "immune": {
       "steps": 29,
@@ -752,6 +782,12 @@
       "path": "DRRURLUURUlUUDLLLLLUURUULRRURRDRR",
       "nodes": 99
     },
+    "noShotSingle": {
+      "steps": 42,
+      "trips": 1,
+      "path": "DRRURLUUUURUDDLDDDDLLUUUUULLUURUULRRURRDRR",
+      "nodes": 5204
+    },
     "immune": {
       "steps": 33,
       "trips": 1,
@@ -937,6 +973,12 @@
       "path": "UURRRLLLLLLRUUULUUURRDdRRURRDDDD",
       "nodes": 98
     },
+    "noShotSingle": {
+      "steps": 33,
+      "trips": 1,
+      "path": "UURRRLLLLLLRUUULUUURRDRRURRDDUDDD",
+      "nodes": 63
+    },
     "immune": {
       "steps": 31,
       "trips": 1,
@@ -1107,6 +1149,12 @@
       "trips": 1,
       "path": "URUURRuRRRDUURUULULUULULLDLLRRURRDRR",
       "nodes": 38
+    },
+    "noShotSingle": {
+      "steps": 39,
+      "trips": 1,
+      "path": "URUULULUUUUURRRURRDRDDRDRDDDDLUURUUUUUL",
+      "nodes": 194
     },
     "immune": {
       "steps": 35,
@@ -1279,6 +1327,12 @@
       "path": "UUUlUUULLLURRUURDRRDDRRUUUL",
       "nodes": 62
     },
+    "noShotSingle": {
+      "steps": 32,
+      "trips": 1,
+      "path": "UUUDDLLULULUUURUUURRRDRRDRDURUUL",
+      "nodes": 106
+    },
     "immune": {
       "steps": 27,
       "trips": 1,
@@ -1447,6 +1501,12 @@
       "trips": 1,
       "path": "ULLLRRRRRRLUUUULUURRLLLLLLRRRUUU",
       "nodes": 781
+    },
+    "noShotSingle": {
+      "steps": 32,
+      "trips": 1,
+      "path": "ULLLRRRRRRLUUUULUURRLLLLLLRRRUUU",
+      "nodes": 183
     },
     "immune": {
       "steps": 32,
