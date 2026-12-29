@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Roundup · phone checks</title>
+<style>body{margin:4px;background:#27222a;color:white;font:13px system-ui}section{display:flex;gap:8px;flex-wrap:wrap}iframe{display:block;border:0;outline:1px solid grey}</style>
+<section></section>
+<script>
+const tag=Date.now()
+for(const [w,h] of [[390,844],[375,667],[430,932],[844,390],[320,568],[667,375],[390,700],[393,740],[768,1024]]){
+ const size=w+'×'+h
+ document.querySelector('section').insertAdjacentHTML('beforeend','<div>'+size+'<iframe title="'+size+'" width="'+w+'" height="'+h+'" src="./index.html?layout='+tag+'"></iframe></div>')
+}
+</script>

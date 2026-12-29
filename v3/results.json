@@ -1,0 +1,1895 @@
+[
+  {
+    "par": {
+      "steps": 30,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "1",
+    "name": "First roundup",
+    "optimal": {
+      "steps": 26,
+      "trips": 1,
+      "path": "RUURRLLLUUUUUURRDDRRDRRUUU",
+      "nodes": 26,
+      "picks": [
+        2,
+        0,
+        1
+      ],
+      "hits": [],
+      "deposits": [
+        3
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 26,
+      "trips": 1,
+      "path": "RUURRLLLUUUUUURRDDRRDRRUUU",
+      "nodes": 26
+    },
+    "oneTrip": {
+      "steps": 26,
+      "trips": 1,
+      "path": "RUURRLLLUUUUUURRDDRRDRRUUU",
+      "nodes": 26
+    },
+    "noShotSingle": {
+      "steps": 26,
+      "trips": 1,
+      "path": "RUURRLLLUUUUUURRDDRRDRRUUU",
+      "nodes": 26
+    },
+    "immune": {
+      "steps": 26,
+      "trips": 1,
+      "path": "RUURRLLLUUUUUURRDDRRDRRUUU",
+      "nodes": 26
+    },
+    "normalReplay": {
+      "picks": [
+        2,
+        0,
+        1
+      ],
+      "hits": [],
+      "deposits": [
+        3
+      ],
+      "back": 0
+    },
+    "barrelPositions": 1,
+    "permutations": 6,
+    "longestTested": {
+      "order": "102",
+      "batch": "RUULUUURRURRDRRLLULLUULLDDDDDDRRRRUUUUUURR",
+      "separate": "RUULUUURRURRDRRUUULLULLDLLRRURRDRRDDDLLDDDLRUUUUUURR"
+    },
+    "paths": [
+      {
+        "order": "012",
+        "batch": "RUULUUUUUURRDDRRDRRLLDDDLRUUUUUURR",
+        "separate": "RUULUUUUUURRURRDRRDDDUUUDDDLLDDDLRUUUUUURR"
+      },
+      {
+        "order": "021",
+        "batch": "RUULUUUUUUDDDDDDRRRRUUURRUUU",
+        "separate": "RUULUUUUUURRURRDRRLLDDDDDDLRUUUUUURRDDDUUU"
+      },
+      {
+        "order": "102",
+        "batch": "RUULUUURRURRDRRLLULLUULLDDDDDDRRRRUUUUUURR",
+        "separate": "RUULUUURRURRDRRUUULLULLDLLRRURRDRRDDDLLDDDLRUUUUUURR"
+      },
+      {
+        "order": "120",
+        "batch": "RUULUUURRURRDRRLLDDDLLLLUUUUUURRURRDRR",
+        "separate": "RUULUUURRURRDRRUUUDDDLLDDDLRUUUUUURRLLULLDLLRRURRDRR"
+      },
+      {
+        "order": "201",
+        "batch": "RUURRLLLUUUUUURRDDRRDRRUUU",
+        "separate": "RUURRRUUUUUURRLLULLDLLRRURRDRRDDDUUU"
+      },
+      {
+        "order": "210",
+        "batch": "RUURRRUUURRLLULLUULLRRURRDRR",
+        "separate": "RUURRRUUUUUURRDDDUUULLULLDLLRRURRDRR"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 31,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "2",
+    "name": "Mud Street",
+    "optimal": {
+      "steps": 27,
+      "trips": 1,
+      "path": "RUUUUULLLLDDDDDDDDLRURRDRRR",
+      "nodes": 27,
+      "picks": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "hits": [],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 27,
+      "trips": 1,
+      "path": "RUUUUULLLLDDDDDDDDLRURRDRRR",
+      "nodes": 27
+    },
+    "oneTrip": {
+      "steps": 27,
+      "trips": 1,
+      "path": "RUUUUULLLLDDDDDDDDLRURRDRRR",
+      "nodes": 27
+    },
+    "noShotSingle": {
+      "steps": 27,
+      "trips": 1,
+      "path": "RUUUUULLLLDDDDDDDDLRURRDRRR",
+      "nodes": 27
+    },
+    "immune": {
+      "steps": 27,
+      "trips": 1,
+      "path": "RUUUUULLLLDDDDDDDDLRURRDRRR",
+      "nodes": 27
+    },
+    "normalReplay": {
+      "picks": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "hits": [],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "barrelPositions": 23,
+    "permutations": 24,
+    "longestTested": {
+      "order": "0312",
+      "batch": "LDDLLULLUURUURUUDDDDLLDDDDRRURRUURRUUUUUDDDDDLLDDLLUURRDDDRRR",
+      "separate": "LDDLLULLUURUURUUDDDDLLDDRRDRRDRRRLLLULLDLRURRDRRRLUUUUUUUUDDDDDDDDRLLLULLUURRDDDRRR"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "LDDLLULLUURUURUURRRRDDDDDLLDDLLUUDDDLRURRDRRR",
+        "separate": "LDDLLULLUURUURUUDDDDLLDDRRDRRDRRRLUUUUUUUUDDDDDDDDRLLLULLUURRDDDRRRLLLULLDLRURRDRRR"
+      },
+      {
+        "order": "0132",
+        "batch": "LDDLLULLUURUURUURRRRDDDDDLLDDLLDLRUUURRDDDRRR",
+        "separate": "LDDLLULLUURUURUUDDDDLLDDRRDRRDRRRLUUUUUUUUDDDDDDDDRLLLULLDLRURRDRRRLLLULLUURRDDDRRR"
+      },
+      {
+        "order": "0213",
+        "batch": "LDDLLULLUURUURUUDDDDDUUUUURRRRDDDDDLLDDLLDLRURRDRRR",
+        "separate": "LDDLLULLUURUURUUDDDDLLDDRRDRRDRRRLLLULLUURRDDDRRRLUUUUUUUUDDDDDDDDRLLLULLDLRURRDRRR"
+      },
+      {
+        "order": "0231",
+        "batch": "LDDLLULLUURUURUUDDDDDDDDLRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLULLUURUURUUDDDDLLDDRRDRRDRRRLLLULLUURRDDDRRRLLLULLDLRURRDRRRLUUUUUUUUDDDDDDDDR"
+      },
+      {
+        "order": "0312",
+        "batch": "LDDLLULLUURUURUUDDDDLLDDDDRRURRUURRUUUUUDDDDDLLDDLLUURRDDDRRR",
+        "separate": "LDDLLULLUURUURUUDDDDLLDDRRDRRDRRRLLLULLDLRURRDRRRLUUUUUUUUDDDDDDDDRLLLULLUURRDDDRRR"
+      },
+      {
+        "order": "0321",
+        "batch": "LDDLLULLUURUURUUDDDDLLDDDDRRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLULLUURUURUUDDDDLLDDRRDRRDRRRLLLULLDLRURRDRRRLLLULLUURRDDDRRRLUUUUUUUUDDDDDDDDR"
+      },
+      {
+        "order": "1023",
+        "batch": "RUUUUULLLLDDDDDDDDLRURRDRRR",
+        "separate": "RUUUUUDDDDDDDDRLUUUUUUUULLLLRRRRDDDDDDDDRLLLUUULLRRRRDDDRLLLULLDLRURRDRRR"
+      },
+      {
+        "order": "1032",
+        "batch": "RUUUUULLLLDDDDLLDDDDRRUUURRDDDRRR",
+        "separate": "RUUUUUDDDDDDDDRLUUUUUUUULLLLRRRRDDDDDDDDRLLLULLDLRURRDRRRLLLUUULLRRRRDDDR"
+      },
+      {
+        "order": "1203",
+        "batch": "RUUUUUDDDDDLLDDLLUUUUUUUDDDDDDDDLRURRDRRR",
+        "separate": "RUUUUUDDDDDDDDRLLLUUULLRRRRDDDRLUUUUUUUULLLLRRRRDDDDDDDDRLLLULLDLRURRDRRR"
+      },
+      {
+        "order": "1230",
+        "batch": "RUUUUUDDDDDLLDDLLUUDDDLRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "RUUUUUDDDDDDDDRLLLUUULLRRRRDDDRLLLULLDLRURRDRRRLUUUUUUUULLLLRRRRDDDDDDDDR"
+      },
+      {
+        "order": "1302",
+        "batch": "RUUUUUDDDDDLLDDLLDLRUULLUURUURUUDDDDDRRDDDRRR",
+        "separate": "RUUUUUDDDDDDDDRLLLULLDLRURRDRRRLUUUUUUUULLLLRRRRDDDDDDDDRLLLUUULLRRRRDDDR"
+      },
+      {
+        "order": "1320",
+        "batch": "RUUUUUDDDDDLLDDLLDLRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "RUUUUUDDDDDDDDRLLLULLDLRURRDRRRLLLUUULLRRRRDDDRLUUUUUUUULLLLRRRRDDDDDDDDR"
+      },
+      {
+        "order": "2013",
+        "batch": "LDDLLUUUUUUURRRRDDDDDLLDDLLDLRURRDRRR",
+        "separate": "LDDLLUURRDDDRRRLLLUUULLUUUUUDDDDDRRDDDRRRLUUUUUUUUDDDDDDDDRLLLULLDLRURRDRRR"
+      },
+      {
+        "order": "2031",
+        "batch": "LDDLLUUUUUUUDDDDDDDDLRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLUURRDDDRRRLLLUUULLUUUUUDDDDDRRDDDRRRLLLULLDLRURRDRRRLUUUUUUUUDDDDDDDDR"
+      },
+      {
+        "order": "2103",
+        "batch": "LDDLLUUUUULLUURURRDRRRLLLLDDDDDDDDLRURRDRRR",
+        "separate": "LDDLLUURRDDDRRRLUUUUUUUUDDDDDDDDRLUUUUUUUULLLLRRRRDDDDDDDDRLLLULLDLRURRDRRR"
+      },
+      {
+        "order": "2130",
+        "batch": "LDDLLUUUUULLUURURRDRRRDDDDDLLDDLLDLRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLUURRDDDRRRLUUUUUUUUDDDDDDDDRLLLULLDLRURRDRRRLUUUUUUUULLLLRRRRDDDDDDDDR"
+      },
+      {
+        "order": "2301",
+        "batch": "LDDLLUUDDDLRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLUURRDDDRRRLLLULLDLRURRDRRRLLLUUULLUUUUUDDDDDRRDDDRRRLUUUUUUUUDDDDDDDDR"
+      },
+      {
+        "order": "2310",
+        "batch": "LDDLLUUDDDLRURRUURRUUUUULLLLRRRRDDDDDDDDR",
+        "separate": "LDDLLUURRDDDRRRLLLULLDLRURRDRRRLUUUUUUUUDDDDDDDDRLUUUUUUUULLLLRRRRDDDDDDDDR"
+      },
+      {
+        "order": "3012",
+        "batch": "LDDLLDLRUULLUURUURUURRRRDDDDDLLDDLLUURRDDDRRR",
+        "separate": "LDDLLDLRURRDRRRLLLULLULLUURUURUUDDDDLLDDRRDRRDRRRLUUUUUUUUDDDDDDDDRLLLULLUURRDDDRRR"
+      },
+      {
+        "order": "3021",
+        "batch": "LDDLLDLRUULLUURUURUUDDDDDUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLDLRURRDRRRLLLULLULLUURUURUUDDDDLLDDRRDRRDRRRLLLULLUURRDDDRRRLUUUUUUUUDDDDDDDDR"
+      },
+      {
+        "order": "3102",
+        "batch": "LDDLLDLRURRUURRUUUUULLLLDDDDDRRDDDRRR",
+        "separate": "LDDLLDLRURRDRRRLUUUUUUUUDDDDDDDDRLUUUUUUUULLLLRRRRDDDDDDDDRLLLULLUURRDDDRRR"
+      },
+      {
+        "order": "3120",
+        "batch": "LDDLLDLRURRUURRUUUUUDDDDDLLDDLLUUUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLDLRURRDRRRLUUUUUUUUDDDDDDDDRLLLULLUURRDDDRRRLUUUUUUUULLLLRRRRDDDDDDDDR"
+      },
+      {
+        "order": "3201",
+        "batch": "LDDLLDLRUUUUUUUURRRRDDDDDDDDR",
+        "separate": "LDDLLDLRURRDRRRLLLULLUURRDDDRRRLLLUUULLUUUUUDDDDDRRDDDRRRLUUUUUUUUDDDDDDDDR"
+      },
+      {
+        "order": "3210",
+        "batch": "LDDLLDLRUUUUULULUURURRDRRRLLLLRRRRDDDDDDDDR",
+        "separate": "LDDLLDLRURRDRRRLLLULLUURRDDDRRRLUUUUUUUUDDDDDDDDRLUUUUUUUULLLLRRRRDDDDDDDDR"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 32,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "3",
+    "name": "Two ways in",
+    "optimal": {
+      "steps": 28,
+      "trips": 1,
+      "path": "UUUUURRRURRRRDDDDDLDLLLlDDDD",
+      "nodes": 50,
+      "picks": [
+        0,
+        1,
+        2
+      ],
+      "hits": [
+        "plate"
+      ],
+      "deposits": [
+        3
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 31,
+      "trips": 1,
+      "path": "UUUUURRRURRRRDDDDDLLLLDLLRRDDDD",
+      "nodes": 304
+    },
+    "oneTrip": {
+      "steps": 28,
+      "trips": 1,
+      "path": "UUUUURRRURRRRDDDDDLDLLLlDDDD",
+      "nodes": 50
+    },
+    "noShotSingle": {
+      "steps": 31,
+      "trips": 1,
+      "path": "UUUUURRRURRRRDDDDDLLLLDLLRRDDDD",
+      "nodes": 304
+    },
+    "immune": {
+      "steps": 28,
+      "trips": 1,
+      "path": "UUUUURRRURRRRDDDDDLDLLLlDDDD",
+      "nodes": 50
+    },
+    "normalReplay": {
+      "picks": [
+        0,
+        1,
+        2
+      ],
+      "hits": [
+        "plate"
+      ],
+      "deposits": [
+        3
+      ],
+      "back": 0
+    },
+    "barrelPositions": 1,
+    "permutations": 6,
+    "longestTested": {
+      "order": "201",
+      "batch": "RRURRRRLLUULUULLLRRRURRRRDDDDDLLLLDLLRRDDDD",
+      "separate": "RRURRRRDLLLLLLLDDDRDRDRRUDLLULULUUUURUUUUDDDDDDLDDRDRDRRUDLLULULUUUURURRURRRUURRDDDDDLLLLLLLDLDDRDRDRRU"
+    },
+    "paths": [
+      {
+        "order": "012",
+        "batch": "UUUUURRRURRRRDDDDDLDLLLLLRRDDDD",
+        "separate": "UUUUUDDDDDDLDDRDRDRRUDLLULULUUUURURRURRRUURRDDDDDLLLLLLLLDDDRDRDRRUDLLULULUUURRRURRRRDLLLLLLLDDDRDRDRRU"
+      },
+      {
+        "order": "021",
+        "batch": "UUUUURRRDDRDDRRRUUUUDDDDLLLLLDLRRDDDD",
+        "separate": "UUUUUDDDDDDLDDRDRDRRUDLLULULUUURRRURRRRDLLLLLLDLDDRDRDRRUDLLULULUUUURURRURRRUURRDDDDDLLLLLLLLDDDRDRDRRU"
+      },
+      {
+        "order": "102",
+        "batch": "UURRURRRUURRULLLLDLLLRRRDDRDDRRDLLLLLRRDDDD",
+        "separate": "UURRURRRUURRDDDDDLLLLLLLLDDDRDRDRRUDLLULULUUUURUUUUDDDDDDLDDRDRDRRUDLLULULUUURRRURRRRDLLLLLLLDDDRDRDRRU"
+      },
+      {
+        "order": "120",
+        "batch": "UURRURRRUURRDDDDLLLUULUULLLDDDRRDDLRRDDDD",
+        "separate": "UURRURRRUURRDDDDDLLLLLLLLDDDRDRDRRUDLLULULUUURRRURRRRDLLLLLLLDDDRDRDRRUDLLULULUUUURUUUUDDDDDLDDDRDRDRRU"
+      },
+      {
+        "order": "201",
+        "batch": "RRURRRRLLUULUULLLRRRURRRRDDDDDLLLLDLLRRDDDD",
+        "separate": "RRURRRRDLLLLLLLDDDRDRDRRUDLLULULUUUURUUUUDDDDDDLDDRDRDRRUDLLULULUUUURURRURRRUURRDDDDDLLLLLLLDLDDRDRDRRU"
+      },
+      {
+        "order": "210",
+        "batch": "RRURRRRRUUUUULLLLDLLLDDDRRDDLRRDDDD",
+        "separate": "RRURRRRDLLLLLLLDDDRDRDRRUDLLULULUUUURURRURRRUURRDDDDDLLLLLLLDLDDRDRDRRUDLLULULUUUURUUUUDDDDDDLDDRDRDRRU"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 36,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "4",
+    "name": "Barrel Junction",
+    "optimal": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRRULLLULUUULUUUURRDDRRDRRRUUUL",
+      "nodes": 36,
+      "picks": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "hits": [],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRRULLLULUUULUUUURRDDRRDRRRUUUL",
+      "nodes": 36
+    },
+    "oneTrip": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRRULLLULUUULUUUURRDDRRDRRRUUUL",
+      "nodes": 36
+    },
+    "noShotSingle": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRRULLLULUUULUUUURRDDRRDRRRUUUL",
+      "nodes": 36
+    },
+    "immune": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRRULLLULUUULUUUURRRRDDDRRRUUUL",
+      "nodes": 35
+    },
+    "normalReplay": false,
+    "barrelPositions": 11,
+    "permutations": 24,
+    "longestTested": {
+      "order": "0312",
+      "batch": "RUUUUUUUUULLRRRRDDDDDDDDRDULUUUUURRDDDLLLLDLUUURRRUUURRU",
+      "separate": "RUUUUUUUUULLRRRRDRRURDDDDDDDDDLLULUUUUUUURRURDDDLRUUULDLLDDDDDDLLLUUURUUURRRRU"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "RUUUUUUUUULLRRRRDDDRRDDDLLLLDUDLRRRDDURDULUUUUUUURRU",
+        "separate": "RUUUUUUUUULLRRRRDRRURDDDLRUUULDLLDDDDDDLLLUUURUUURRRRURDDDDDDDDDLLULUUUUUUURRU"
+      },
+      {
+        "order": "0132",
+        "batch": "RUUUUUUUUULLRRRRDDDRRRDDDDDDLLULLLULUUURRRUUURRU",
+        "separate": "RUUUUUUUUULLRRRRDRRURDDDLRUUULRDDDDDDDDDLLULUUUUUUURRUDLLDDDDDDLLLUUURUUURRRRU"
+      },
+      {
+        "order": "0213",
+        "batch": "RUUUUUUUUULLDDDDRDDDUUURURRRRRDDDDDDLLULUUUUUUURRU",
+        "separate": "RUUUUUUUUULLRRRRDRRUDLLDDDDDLLDLUUURUUURRRRURDDDLRUUULRDDDDDDDDDLLULUUUUUUURRU"
+      },
+      {
+        "order": "0231",
+        "batch": "RUUUUUUUUULLDDDDRDDDRDRRRDULUUUUURRRUUUL",
+        "separate": "RUUUUUUUUULLRRRRDRRUDLLDDDDDLLDLUUURUUURRRRURDDDDDDDDDLLULUUUUUUURRURDDDLRUUUL"
+      },
+      {
+        "order": "0312",
+        "batch": "RUUUUUUUUULLRRRRDDDDDDDDRDULUUUUURRDDDLLLLDLUUURRRUUURRU",
+        "separate": "RUUUUUUUUULLRRRRDRRURDDDDDDDDDLLULUUUUUUURRURDDDLRUUULDLLDDDDDDLLLUUURUUURRRRU"
+      },
+      {
+        "order": "0321",
+        "batch": "RUUUUUUUUULLRRRRDDDDDDDDRDULUUDLLLUUURURRRRRUUUL",
+        "separate": "RUUUUUUUUULLRRRRDRRURDDDDDDDDDLLULUUUUUUURRUDLLDDDDDLLDLUUURUUURRRRURDDDLRUUUL"
+      },
+      {
+        "order": "1023",
+        "batch": "RUUUUUURRRRLLUUULLLLDDDDRDDDRDRRRDULUUUUUUURRU",
+        "separate": "RUUUUUURRRRRUUULDLLULLLLRRRRDRRUDLLDDDDDDLLLUUURUUURRRRURDDDDDDDDDLLULUUUUUUURRU"
+      },
+      {
+        "order": "1032",
+        "batch": "RUUUUUURRRRLLUUULLLLRRRRDDDDDDDDRDULUUDLLLUUURUURRURRU",
+        "separate": "RUUUUUURRRRRUUULDLLULLLLRRRRDRRURDDDDDDDDDLLULUUUUUUURRUDLLDDDDDDLLLUUURUUURRRRU"
+      },
+      {
+        "order": "1203",
+        "batch": "RUUUUUURRRRDDDLLDLLLUUULUUUURRRRDDDDDDDDRDULUUUUUUURRU",
+        "separate": "RUUUUUURRRRRUUULDLLDDDDDDLLLUUURUUURRRRUDLLULLLLRRRRDRRURDDDDDDDDDLLULUUUUUUURRU"
+      },
+      {
+        "order": "1230",
+        "batch": "RUUUUUURRRRDDDLLDLLLRDRRRDULUUUUULLUUULLRRDDUDURRRRU",
+        "separate": "RUUUUUURRRRRUUULDLLDDDDDDLLLUUURUUURRRRURDDDDDDDDDLLULUUUUUUURRUDLLULLLLRRRRDRRU"
+      },
+      {
+        "order": "1302",
+        "batch": "RUUUUUURRRRRDDDDDDLLULUUUUUUUULLLLDDDDRDDDUUURUURRURRU",
+        "separate": "RUUUUUURRRRRUUULRDDDDDDDDDLLULUUUUUUURRUDLLULLLLRRRRDRRUDLLDDDDDDLLLUUURUUURRRRU"
+      },
+      {
+        "order": "1320",
+        "batch": "RUUUUUURRRRRDDDDDDLLULULLLUUULUUUURRDURRDRRU",
+        "separate": "RUUUUUURRRRRUUULRDDDDDDDDDLLULUUUUUUURRUDLLDDDDDDLLLUUURUUURRRRUDLLULLLLRRRRDRRU"
+      },
+      {
+        "order": "2013",
+        "batch": "RUULUUULUUUURRRRDDDRRRDDDDDDLLULUUUUUUURRU",
+        "separate": "RUULUUURUUURRRRUDLLULLLLRRRRDRRURDDDLRUUULRDDDDDDDDDLLULUUUUUUURRU"
+      },
+      {
+        "order": "2031",
+        "batch": "RUULUUULUUUURRRRDDDDDDDDRDULUUUUURRRUUUL",
+        "separate": "RUULUUURUUURRRRUDLLULLLLRRRRDRRURDDDDDDDDDLLULUUUUUUURRURDDDLRUUUL"
+      },
+      {
+        "order": "2103",
+        "batch": "RUULUUURURRRRLLUUULLLRLLRRDDDDRRDDDDRDULUUUUUUURRU",
+        "separate": "RUULUUURUUURRRRURDDDLRUUULDLLULLLLRRDURRDRRURDDDDDDDDDLLULUUUUUUURRU"
+      },
+      {
+        "order": "2130",
+        "batch": "RUULUUURURRRRRDDDDDDLLULUUUUUUUULLLLRRRRDRRU",
+        "separate": "RUULUUURUUURRRRURDDDLRUUULRDDDDDDDDDLLULUUUUUUURRUDLLULLLLRRDURRDRRU"
+      },
+      {
+        "order": "2301",
+        "batch": "RUULRDRRRDULUUUUUULLUULLRRDDDURRDRRRUUUL",
+        "separate": "RUULUUURUUURRRRURDDDDDDDDDLLULUUUUUUURRUDLLULLLLRRRRDRRURDDDLRUUUL"
+      },
+      {
+        "order": "2310",
+        "batch": "RUULRDRRRDULUUUUURRLLUUULLLLRRRRDRRU",
+        "separate": "RUULUUURUUURRRRURDDDDDDDDDLLULUUUUUUURRURDDDLRUUULDLLULLLLRRDURRDRRU"
+      },
+      {
+        "order": "3012",
+        "batch": "RRRRULUUUUUUUULLLLRRDDRRDRRDDDLLLULLDUDDUUURUUURRRRU",
+        "separate": "RRRRULUUUUUUURRUDLLULLLLRRRRDRRURDDDLRUUULDLLDDDDLLLDDUUURURRUURRU"
+      },
+      {
+        "order": "3021",
+        "batch": "RRRRULUUUUUUUULLLLDDDDRDDDUUURURRRRRUUUL",
+        "separate": "RRRRULUUUUUUURRUDLLULLLLRRRRDRRUDLLDDDDLLLDDUUURUUURRRRURDDDLRUUUL"
+      },
+      {
+        "order": "3102",
+        "batch": "RRRRULUUUUURRLLUUULLLRLLDDDDRDDDUUURUUURRRRU",
+        "separate": "RRRRULUUUUUUURRURDDDLRUUULDLLULLLLRRDURRDRRUDLLDDDDLLLDDUUURUUURRRRU"
+      },
+      {
+        "order": "3120",
+        "batch": "RRRRULUUUUURRDDLLLLLDDUUULUUUURRRRDRRU",
+        "separate": "RRRRULUUUUUUURRURDDDLRUUULDLLDDDDLLLDDUUURURRUURRUDLLULLLLRRDURRDRRU"
+      },
+      {
+        "order": "3201",
+        "batch": "RRRRULLLULUUULUUUURRDDRRDRRRUUUL",
+        "separate": "RRRRULUUUUUUURRUDLLDDDDLLLDDUUURUUURRRRUDLLULLLLRRRRDRRURDDDLRUUUL"
+      },
+      {
+        "order": "3210",
+        "batch": "RRRRULLLULUUURURRRRLLUUULLLLRRRRDRRU",
+        "separate": "RRRRULUUUUUUURRUDLLDDDDLLLDDUUURUUURRRRURDDDLRUUULDLLULLLLRRDURRDRRU"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 32,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "5",
+    "name": "Coyote Bend",
+    "optimal": {
+      "steps": 29,
+      "trips": 1,
+      "path": "URUURRRRrRDUUUURUULLLLLLLRRRU",
+      "nodes": 31,
+      "picks": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "hits": [
+        "coyote"
+      ],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 32,
+      "trips": 1,
+      "path": "URUURRUURRRDDDUUUURUULLLLLLLRRRU",
+      "nodes": 79
+    },
+    "oneTrip": {
+      "steps": 29,
+      "trips": 1,
+      "path": "URUURRRRrRDUUUURUULLLLLLLRRRU",
+      "nodes": 31
+    },
+    "noShotSingle": {
+      "steps": 32,
+      "trips": 1,
+      "path": "URUURRUURRRDDDUUUURUULLLLLLLRRRU",
+      "nodes": 79
+    },
+    "immune": {
+      "steps": 28,
+      "trips": 1,
+      "path": "URUURRRRDRUUUURUULLLLLLLRRRU",
+      "nodes": 28
+    },
+    "normalReplay": false,
+    "barrelPositions": 1,
+    "permutations": 24,
+    "longestTested": {
+      "order": "1302",
+      "batch": "RRRUUUUUURUURRRDDDLDDDLRUUULLUUULLLLRRDDDLDUDDRRUDUUUUUU",
+      "separate": "RRRUUUUUURUURRLLLUDRDDDRRDDDUUULLUUULUDLLLRRRUDLDDDLDDUURUUURU"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "ULUURUUULUURRRRRRRLLDDDLLLDUDDRRRRDRLRLRUUULLUUULU",
+        "separate": "ULUURUUULUURRRRUDRRRLLLUDLDDDLDDUURUUURUDRDDDRRDDDUULULUUULU"
+      },
+      {
+        "order": "0132",
+        "batch": "ULUURUUULUURRRRRRRRDDDLDDDULLLLLUURUUURU",
+        "separate": "ULUURUUULUURRRRUDRRRLLLUDRDDDRRDDDUULULUUULUDLDDDUDLDDUURUUURU"
+      },
+      {
+        "order": "0213",
+        "batch": "ULUURUUULUURRRDDUDDLDDUURUUURRRRRDDDUDLDDDUUULLUUULU",
+        "separate": "ULUURUUULUURRRRUDLDDDLDDUURUUURUDRRRLLLUDRDDDRRDDDUULULUUULU"
+      },
+      {
+        "order": "0231",
+        "batch": "ULUURUUULUURRRDDUDDLDDRRUURRRDDDDUULUURURUULLLLU",
+        "separate": "ULUURUUULUURRRRUDLDDDLDDUURUUURUDRDDDRRDDDUUULLUUULUDRRRLLLU"
+      },
+      {
+        "order": "0312",
+        "batch": "ULUURUUULUURRRRRDDUDDRRDDDUUUURUULLLDDDLLLDUDDRRUDUUUUUU",
+        "separate": "ULUURUUULUURRRRUDRDDDRRDDDUUULLUUULUDRRRLLLUDLDDDUDLDDUURUUURU"
+      },
+      {
+        "order": "0321",
+        "batch": "ULUURUUULUURRRRRDDUDDRRDDDULLLLLUURUUURRRRLLLU",
+        "separate": "ULUURUUULUURRRRUDRDDDRRDDDUUULLUUULUDLDDDLDUDDRRUDUUURUULUDRRRLLLU"
+      },
+      {
+        "order": "1023",
+        "batch": "RRRUUUUUURUURRLLLLLLRRDDDLDUDDRRRRDRLRLDUUUULUUULU",
+        "separate": "RRRUUUUUURUURRLLLUDLLLRRRUDLDDDLDDUURUUURUDRDDDRRDDDULUULUUULU"
+      },
+      {
+        "order": "1032",
+        "batch": "RRRUUUUUURUURRLLLLLLRRRRDDDRRDDDULLLLLUURUUURU",
+        "separate": "RRRUUUUUURUURRLLLUDLLLRRRUDRDDDRRDDDULUULUUULUDLDDDLDDUURUUURU"
+      },
+      {
+        "order": "1203",
+        "batch": "RRRUUUUUURUURRLLDDLDDDLLUURUUULLRRRRDDDRRDDDULLLUDUUUUUU",
+        "separate": "RRRUUUUUURUURRLLLUDLDDDLDDUURUUURUDLLLRRRUDRDDDRRDDDULUULUUULU"
+      },
+      {
+        "order": "1230",
+        "batch": "RRRUUUUUURUURRLLDDLDDDLLUURRRRRDDDULUULUUULLLLRRRU",
+        "separate": "RRRUUUUUURUURRLLLUDLDDDLDDUURUUURUDRDDDRRDDDUUULLUUULUDLLLRRRU"
+      },
+      {
+        "order": "1302",
+        "batch": "RRRUUUUUURUURRRDDDLDDDLRUUULLUUULLLLRRDDDLDUDDRRUDUUUUUU",
+        "separate": "RRRUUUUUURUURRLLLUDRDDDRRDDDUUULLUUULUDLLLRRRUDLDDDLDDUURUUURU"
+      },
+      {
+        "order": "1320",
+        "batch": "RRRUUUUUURUURRRDDDLDDDLRULLLLLULUULUURRRRU",
+        "separate": "RRRUUUUUURUURRLLLUDRDDDRRDDDUUULLUUULUDLDDDLDDRRUDUUURUULUDLLLRRRU"
+      },
+      {
+        "order": "2013",
+        "batch": "URUUUURUUULLRRRRRRRDDDLDDDUUULLUUULU",
+        "separate": "URUUUURUUURUDLLLRRRUDRRRLLLUDRDDDRRDDDLRUUULLUUULU"
+      },
+      {
+        "order": "2031",
+        "batch": "URUUUURUUULLRRRRDDUDDRRDDDUUUURUULLLLU",
+        "separate": "URUUUURUUURUDLLLRRRUDRDDDRRDDDULLLUUURUULUDRRRLLLU"
+      },
+      {
+        "order": "2103",
+        "batch": "URUUUURUUURRRRLLLLLLRRRRDDDRRDDDULLLUUUUUU",
+        "separate": "URUUUURUUURUDRRRLLLUDLLLRRRUDRDDDRRDDDLRUUULLUUULU"
+      },
+      {
+        "order": "2130",
+        "batch": "URUUUURUUURRRRRDDDLDDLDDURUUULLUUULLLLRRRU",
+        "separate": "URUUUURUUURUDRRRLLLUDRDDDRRDDDULLLUUURUULUDLLLRRRU"
+      },
+      {
+        "order": "2301",
+        "batch": "URUURRDDDRRUURULLLUUUUULLLRRRRRRLLLU",
+        "separate": "URUUUURUUURUDRDDDRRDDDLRUUULLUUULUDLLLRRRUDRRRLLLU"
+      },
+      {
+        "order": "2310",
+        "batch": "URUURRDDDRRUURUUUURUULLLLLLLRRRU",
+        "separate": "URUUUURUUURUDRDDDRRDDDLRUUULLUUULUDRRRLLLUDLLLRRRU"
+      },
+      {
+        "order": "3012",
+        "batch": "RRRRRUURUUULLUUULLLLRRRRRRLLDDLLRLDLDDUURUUURU",
+        "separate": "RRRRRUURUUULLUUULUDLLLRRRUDRRRLLLUDLDDDLDDUURUUURU"
+      },
+      {
+        "order": "3021",
+        "batch": "RRRRRUURUUULLUUULLLLRRDDDLDUDDRRUDUUUUURRRLLLU",
+        "separate": "RRRRRUURUUULLUUULUDLLLRRRUDLDDDLDDUURUUURUDRRRLLLU"
+      },
+      {
+        "order": "3102",
+        "batch": "RRRRRUURUUUURUULLLLLLLRRDDDLDDRRUDUUUUUU",
+        "separate": "RRRRRUURUUULLUUULUDRRRLLLUDLLLRRRUDLDDDLDDUURUUURU"
+      },
+      {
+        "order": "3120",
+        "batch": "RRRRRUURUUUURUULLLDDDLLLDUDUDDULUULUURRRRU",
+        "separate": "RRRRRUURUUULLUUULUDRRRLLLUDLDDDLDDUURUUURUDLLLRRRU"
+      },
+      {
+        "order": "3201",
+        "batch": "RRRRRUURULLLLLULUULUURRRRRRRLLLU",
+        "separate": "RRRRRUURUUULLUUULUDLDDDLDDUURUUURUDLLLRRRUDRRRLLLU"
+      },
+      {
+        "order": "3210",
+        "batch": "RRRRRUURULLLLLRRUDUUUUURRRLLLLLLRRRU",
+        "separate": "RRRRRUURUUULLUUULUDLDDDLDDUURUUURUDRRRLLLUDLLLRRRU"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 40,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "6",
+    "name": "Timber Hollow",
+    "optimal": {
+      "steps": 37,
+      "trips": 1,
+      "path": "DRRURLDLLUUUUULLUURUULRRURRDDdDRDURUU",
+      "nodes": 807,
+      "picks": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "hits": [
+        "wolf"
+      ],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 38,
+      "trips": 2,
+      "path": "DRRURLDLLUUUUULLUURUULRRURRDRRDDDLRUUU",
+      "nodes": 468
+    },
+    "oneTrip": {
+      "steps": 37,
+      "trips": 1,
+      "path": "DRRURLDLLUUUUULLUURUULRRURRDDdDRDURUU",
+      "nodes": 807
+    },
+    "noShotSingle": {
+      "steps": 42,
+      "trips": 1,
+      "path": "DRRUUUURUUDDDLDDRLDLLUUUUULLUURUULRRURRDRR",
+      "nodes": 5277
+    },
+    "immune": {
+      "steps": 37,
+      "trips": 1,
+      "path": "DRRURLDLLUUUUULLUURUULRRURRDDdDRDURUU",
+      "nodes": 892
+    },
+    "normalReplay": {
+      "picks": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "hits": [
+        "wolf"
+      ],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "barrelPositions": 1,
+    "permutations": 24,
+    "longestTested": {
+      "order": "0312",
+      "batch": "UUUUUUUULLRRDDDDDDDDDRRURLUUUURULUUUULLDDDLLDLRDUULRLUURRRURRDRR",
+      "separate": "UUUUUUUULLRRURRDRRDDDDRDDDDLLRRUUUULUUUULLDDRDURUULLULLDDDDDLLRRUULUURURRDRR"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "UUUUUUUULLRRURRDRRDDDLLUUUULLDDDDDLLRRDDDDDRRURRRUUUULUUUU",
+        "separate": "UUUUUUUULLRRURRDRRDDDLRUUULLULLDDDDDLLRRUUUUURRDRRDDDDLDDLDDRLUUUUUUUURR"
+      },
+      {
+        "order": "0132",
+        "batch": "UUUUUUUULLRRURRDRRDDDLDDDLDDRLDLLUUUUULLRRUUUUURRDRR",
+        "separate": "UUUUUUUULLRRURRDRRDDDLRUUUDDLDDDDLDDRLUUUUUUUURRLLULLDDDDDLLRRUUUUURRDRR"
+      },
+      {
+        "order": "0213",
+        "batch": "UUUUUUUULLRDDLDDRRUUUUURRDRRDDDLDDDLDDRRRUUUULUUUU",
+        "separate": "UUUUUUUULLRRURRDRRLLULLDDDDDLLRRUUUUURRDRRDDDLRUUUDDLDDDDLDDRLUUUUUUUURR"
+      },
+      {
+        "order": "0231",
+        "batch": "UUUUUUUULLRDDLDDRRDDDDDRRURLUUURURUUURUDDLDDULULUURR",
+        "separate": "UUUUUUUULLRRURRDRRLLULLDDDDDLLRRUUUUURRDRRDDDDRDDDDLLRRUUUULUUUULLDDRDURUU"
+      },
+      {
+        "order": "0312",
+        "batch": "UUUUUUUULLRRDDDDDDDDDRRURLUUUURULUUUULLDDDLLDLRDUULRLUURRRURRDRR",
+        "separate": "UUUUUUUULLRRURRDRRDDDDRDDDDLLRRUUUULUUUULLDDRDURUULLULLDDDDDLLRRUULUURURRDRR"
+      },
+      {
+        "order": "0321",
+        "batch": "UUUUUUUULLRRDDDDDDDDDRRURLDLLUUUUULLUURURUURRDRRDDDLRUUU",
+        "separate": "UUUUUUUULLRRURRDRRDDDDRDDDDLLRRUUUULUUUULLULLDDDDDLLRRUUUUURRDRRLLDDRDURUU"
+      },
+      {
+        "order": "1023",
+        "batch": "DRRUUUUUURLUUUULLDLLRDDLDDRRDDDDDRRURRRUUUULUUUU",
+        "separate": "DRRUUUUUURRUUULLULLDLLRRURRDRRLLULLDDDDDLLRRUUUUURRDRRDDDDLDDLDDRLUUUUUUUURR"
+      },
+      {
+        "order": "1032",
+        "batch": "DRRUUUUUURLUUUULLDLLRRDDDDDDDDDRRRULDLLUUULLULURRRUUUUURRDRR",
+        "separate": "DRRUUUUUURRUUULLULLDLLRRURRDRRDDDDLDDLDDRLUUUUUUUURRLLULLDDDDDLLRRUUUUURRDRR"
+      },
+      {
+        "order": "1203",
+        "batch": "DRRUUUUUURLUUUULLDDDDDLLUURUULLDDRDDRRDDDDDRRURRRUUUULUUUU",
+        "separate": "DRRUUUUUURRUUULLULLDDDDDLLRRUUUUURRDRRLLULLDLLRRURRDRRDDDDLDDLDDRLUUUUUUUURR"
+      },
+      {
+        "order": "1230",
+        "batch": "DRRUUUUUURLUUUULLDDDDDLLRRDDDDDRRRULDLLUUUUUUULLLUURRRURRDRR",
+        "separate": "DRRUUUUUURRUUULLULLDDDDDLLRRUUUUURRDRRDDDDLDDLDDRLUUUUUUUURRLLULLDLLRRURLDLRDLURURRDRR"
+      },
+      {
+        "order": "1302",
+        "batch": "DRRUUUUUURDDDLDDRLDLLUUUUUUUUULLRDDLDDUURUURURRDRR",
+        "separate": "DRRUUUUUURRUUUDDLDDDDLDDRLUUUUUUUURRLLULLDLLRRURRLLRLDLRLDURURRDRRLLULLDLDDLDDUURUURURRDRR"
+      },
+      {
+        "order": "1320",
+        "batch": "DRRUUUUUURDDDLDDRLDLLUUUUULLUURUULRRURRDRR",
+        "separate": "DRRUUUUUURRUUUDDLDDDDLDDRLUUUUUUUURRLLULLDDDDDLLRRUUUUDUDLURURRDDDRRUDURULLLULLDLLRRDLURURRDRR"
+      },
+      {
+        "order": "2013",
+        "batch": "UUUULLUURUULRRURRDRRDDDLDDDLDDRRRUUUULUUUU",
+        "separate": "UUUULLRRUUUUURRDRRLLULLDLLRRURRDRRDDDLRUUUDDLDDDDLDDRLUUUUUUUURR"
+      },
+      {
+        "order": "2031",
+        "batch": "UUUULLUURUULRRDDDDDDDDDRRURLUUURURUURUUDDLDDULULUURR",
+        "separate": "UUUULLRRUUUUURRDRRLLULLDLLRRURRDRRDDDDRDDDDLLRRUUUULUUUULLDDRDURUU"
+      },
+      {
+        "order": "2103",
+        "batch": "UUUULLRRUUUUURRDRRDDDLLUUUULLDLLRRDDDDDDDDDRRURRRUUUULUUUU",
+        "separate": "UUUULLRRUUUUURRDRRDDDLRUUULLULLDLLRRURRDRRDDDDLDDLDDRLUUUUUUUURR"
+      },
+      {
+        "order": "2130",
+        "batch": "UUUULLRRUUUUURRDRRDDDLDDDLDDRLDLLUUUUUUUUULLRRURRDRR",
+        "separate": "UUUULLRRUUUUURRDRRDDDLRUUUDDLDDDDLDDRLUUUUUUUURRLLULLDLLRRURRLLRLDDULDURURRDRR"
+      },
+      {
+        "order": "2301",
+        "batch": "UUUULLRRDDDDDRRURLDLLUUUUUUUUULLRRURRDRRDDDLRUUU",
+        "separate": "UUUULLRRUUUUURRDRRDDDDRDDDDLLRRUUUULUUUULLULLDLLRRURRDRRLLDDRDURUU"
+      },
+      {
+        "order": "2310",
+        "batch": "UUUULLRRDDDDDRRURLUUUURULUUURRLLULLDLLRRDULDURURRDRR",
+        "separate": "UUUULLRRUUUUURRDRRDDDDRDDDDLLRRUUUULUUUULLDDRDURUULLULLDLLRRUDLRLDURURRDRR"
+      },
+      {
+        "order": "3012",
+        "batch": "DRRURLDLLUUUUUUUUULLRRURRDRRDDDLLUUUULLDDDDDLLUURLRUURURRDRR",
+        "separate": "DRRURRRUUUULUUUULLULLDLLRRURRDRRLLDDRDURUULLULLDDDDDLLRRUULUURURRDRR"
+      },
+      {
+        "order": "3021",
+        "batch": "DRRURLDLLUUUUUUUUULLRDDLDDUURRUUURRDRRDDDLRUUU",
+        "separate": "DRRURRRUUUULUUUULLULLDLLRRURRDRRLLULLDDDDDLLRRUUUUURRDRRLLDDRDURUU"
+      },
+      {
+        "order": "3102",
+        "batch": "DRRURLUUUURULDUUUUULLDLLRDDLDDUULUURRRURRDRR",
+        "separate": "DRRURRRUUUULUUUULLDDRDURUULLULLDLLRRUDDUDLURURRDRRLLULLDLDDLDDUURUURURRDRR"
+      },
+      {
+        "order": "3120",
+        "batch": "DRRURLUUUUURRUUULLULLDDDDDLLUURUULRDDRUUURRDRR",
+        "separate": "DRRURRRUUUULUUUULLDDRDURUULLULLDDDDDLLUURUURURRDDDRRUDUDUULLULLDLLRRDLURURRDRR"
+      },
+      {
+        "order": "3201",
+        "batch": "DRRURLDLLUUUUULLUURUULRRURRDRRDDDLRUUU",
+        "separate": "DRRURRRUUUULUUUULLULLDDDDDLLRRUUUUURRDRRLLULLDLLRRURRDRRLLDDRDURUU"
+      },
+      {
+        "order": "3210",
+        "batch": "DRRURLDLLUUUUULLUURURUURRDRRDDDLLUUUULLDLLRDUDUDDRUUURRDRR",
+        "separate": "DRRURRRUUUULUUUULLULLDDDDDLLRRUUUUURRDRRLLDDRDURUULLULLDLLRRUDDUDLURURRDRR"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 35,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "7",
+    "name": "Tumbleweed Row",
+    "optimal": {
+      "steps": 32,
+      "trips": 1,
+      "path": "UURRRLLLLLLRUUULUUURRDdRRURRDDDD",
+      "nodes": 98,
+      "picks": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "hits": [
+        "weed"
+      ],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 33,
+      "trips": 1,
+      "path": "UURRRLLLLLLRUUULUUURRDRRURRDDUDDD",
+      "nodes": 72
+    },
+    "oneTrip": {
+      "steps": 32,
+      "trips": 1,
+      "path": "UURRRLLLLLLRUUULUUURRDdRRURRDDDD",
+      "nodes": 94
+    },
+    "noShotSingle": {
+      "steps": 33,
+      "trips": 1,
+      "path": "UURRRLLLLLLRUUULUUURRDRRURRDDUDDD",
+      "nodes": 63
+    },
+    "immune": {
+      "steps": 31,
+      "trips": 1,
+      "path": "UURRRLLLLLLRUUULUUURRDRRURRDDDD",
+      "nodes": 31
+    },
+    "normalReplay": false,
+    "barrelPositions": 44,
+    "permutations": 24,
+    "longestTested": {
+      "order": "1230",
+      "batch": "UUUUURUUURRDDDDLDDLLLLLRRRRRRLULLULLLUUUDUURRDDDDRDRRUR",
+      "separate": "UUUUURUUURRDDDDLDDLLLLLRURRRRURRDDLRUULULLUULLULLRRDDDRDDRRUR"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "UUUUULUUULLRRDRRURRDDDDLDDLLLLLRRRRRRRUUL",
+        "separate": "UUUUULUUULLRRDRRDDRRDUUUUDDDDLDDLLLLLRURRRRURRDDLRUUL"
+      },
+      {
+        "order": "0132",
+        "batch": "UUUUULUUULLRRDRRURRDDDDRDDLLLLLLLRURRRRUR",
+        "separate": "UUUUULUUULLRRDRRDDRRDUUUUDDDDRDDLRUULLDDLLLLLRURRRRUR"
+      },
+      {
+        "order": "0213",
+        "batch": "UUUUULUUULLDDDDRDDLRUUURUURRURRDDDDRDDLRUUL",
+        "separate": "UUUUULUUULLRRDRRDDRRDLDDLLLLLRURRRRURUUUUDDDDRDDLRUUL"
+      },
+      {
+        "order": "0231",
+        "batch": "UUUUULUUULLDDDDRDDLRRRRRRRUULUUUUDDDD",
+        "separate": "UUUUULUUULLRRDRRDDRRDLDDLLLLLRURRRRURRDDLRUULUUUUDDDD"
+      },
+      {
+        "order": "0312",
+        "batch": "UUUUULUUULLRRDRRDDRDDDRRUULUUUUDDDDLDDLLLLLRURRRRUR",
+        "separate": "UUUUULUUULLRRDRRDDRRDRDDLRUULUUUUDDDDLDDLLLLLRURRRRUR"
+      },
+      {
+        "order": "0321",
+        "batch": "UUUUULUUULLRRDRRDDRDDDRLLLLLLRURRRRUURUUUDDDD",
+        "separate": "UUUUULUUULLRRDRRDDRRDRDDLRUULLDDLLLLLRURRRRURUUUUDDDD"
+      },
+      {
+        "order": "1023",
+        "batch": "UUUUURUUURRLLDLLULLDDDRDDDLRRRRRRRUUL",
+        "separate": "UUUUURUUURRDDDDULLUULLULLRRDDDRDDRRURLDDLLLLLRURRRRURRDDLRUUL"
+      },
+      {
+        "order": "1032",
+        "batch": "UUUUURUUURRLLDLLULLRRDDDDRDRRDRLLLLLLRURRRRUR",
+        "separate": "UUUUURUUURRDDDDULLUULLULLRRDDDRDDRRURRDDLRUULLDDLLLLLRURRRRUR"
+      },
+      {
+        "order": "1203",
+        "batch": "UUUUURUUURRDDDDLDDLLLLLRUUULUUURRDRRDDRDDDRRUUL",
+        "separate": "UUUUURUUURRDDDDLDDLLLLLRURRRRURULLUULLULLRRDRRURRDDDDRDDLRUUL"
+      },
+      {
+        "order": "1230",
+        "batch": "UUUUURUUURRDDDDLDDLLLLLRRRRRRLULLULLLUUUDUURRDDDDRDRRUR",
+        "separate": "UUUUURUUURRDDDDLDDLLLLLRURRRRURRDDLRUULULLUULLULLRRDDDRDDRRUR"
+      },
+      {
+        "order": "1302",
+        "batch": "UUUUURUUURRDDDDRDDLLULLULUUUULLDDDRDDDLRURRRRUR",
+        "separate": "UUUUURUUURRDDDDRDDLRUULULLUULLULLRRDRRDDRRDLDDLLLLLRURRRRUR"
+      },
+      {
+        "order": "1320",
+        "batch": "UUUUURUUURRDDDDRDDLLLLLLLRUUULUUURRDRRDDRRD",
+        "separate": "UUUUURUUURRDDDDRDDLRUULLDDLLLLLRURRRRURULLUULLULLRRDDDRDDRRUR"
+      },
+      {
+        "order": "2013",
+        "batch": "UULLLRUUULUUURRDRRURRDDDDRDDLRUUL",
+        "separate": "UULLLRURRRRURULLUULLULLRRDDDRDDRRURUUUUDDDDRDDLRUUL"
+      },
+      {
+        "order": "2031",
+        "batch": "UULLLRUUULUUURRDRRDDRDDDRRUULUUUUDDDD",
+        "separate": "UULLLRURRRRURULLUULLULLRRDDDRDDRRURRDDLRUULUUUUDDDD"
+      },
+      {
+        "order": "2103",
+        "batch": "UULLLRUUURUURRURRLLDLLULLRRDDDRDDRRDRRUUL",
+        "separate": "UULLLRURRRRURUUUUDDDDULLUULLULLRRDRRDDRRDRDDLRUUL"
+      },
+      {
+        "order": "2130",
+        "batch": "UULLLRUUURUURRURRDDDDRDDLLULLUULUUULLRRDRRDDRRD",
+        "separate": "UULLLRURRRRURUUUUDDDDRDDLRUULULLUULLULLRRDRRDDRRD"
+      },
+      {
+        "order": "2301",
+        "batch": "UULLLRRRRRRLUUULUULLULLRRDRRURRDDDD",
+        "separate": "UULLLRURRRRURRDDLRUULULLUULLULLRRDRRDDRRDUUUUDDDD"
+      },
+      {
+        "order": "2310",
+        "batch": "UULLLRRRRRRRUULUUUULLDLLULLRRDRRDUDDRRD",
+        "separate": "UULLLRURRRRURRDDLRUULUUUUDDDDULLUULLULLRRDRRDDRRD"
+      },
+      {
+        "order": "3012",
+        "batch": "UURRRLULLULLULUUURRDRRURRDDDDLDDLLLLLRURRRRUR",
+        "separate": "UURRRRUULULLUULLULLRRDDDDRDRRURUUUUDDDDLDDLLLLLRURRRRUR"
+      },
+      {
+        "order": "3021",
+        "batch": "UURRRLULLULLULUUUDDDDRDDLRUUURUURRURRDDDD",
+        "separate": "UURRRRUULULLUULLULLRRDDDDRDRRURLDDLLLLLRURRRRURUUUUDDUDDD"
+      },
+      {
+        "order": "3102",
+        "batch": "UURRRRUULUUUULLDLLULLDDDRDDDLRURRRRUR",
+        "separate": "UURRRRUULUUUUDDDDULLUULLULLRRDRRDUDDRRDLDDLLLLLRURRRRUR"
+      },
+      {
+        "order": "3120",
+        "batch": "UURRRRUULUUUUDDDDLDDLLLLLRUUULUUURRDRRDDRRD",
+        "separate": "UURRRRUULUUUUDDDDLDDLLLLLRURRRRURULLUULLULLRRDDDDRDRRUR"
+      },
+      {
+        "order": "3201",
+        "batch": "UURRRLLLLLLRUURUUUULLRRDRRURRDDDD",
+        "separate": "UURRRRUULLDDLLLLLRURRRRURULLUULLULLRRDRRDDRRDUUUUDDDD"
+      },
+      {
+        "order": "3210",
+        "batch": "UURRRLLLLLLRUURUUURRURRLLDLLULLRRDRRDDRRD",
+        "separate": "UURRRRUULLDDLLLLLRURRRRURUUUUDDDDULLUULLULLRRDDDDRDRRUR"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 40,
+      "trips": 1
+    },
+    "choices": {
+      "hat": {
+        "steps": 38,
+        "trips": 1,
+        "path": "URUULRUUUULUUDDRDDDRDRuRRRDUURUULURUUL",
+        "nodes": 159
+      },
+      "switch": {
+        "steps": 40,
+        "trips": 1,
+        "path": "URUULULUUUUURRRURRDRDDRDRDDDDLRUUlUUUUUL",
+        "nodes": 1001
+      },
+      "barrel": {
+        "steps": 40,
+        "trips": 1,
+        "path": "ULUUUUUUUURDDLDDDRDURRDRuRRRDUURUULURUUL",
+        "nodes": 1110
+      }
+    },
+    "level": "8",
+    "name": "High Noon",
+    "optimal": {
+      "steps": 38,
+      "trips": 1,
+      "path": "URUULRUUUULUUDDRDDDRDRuRRRDUURUULURUUL",
+      "nodes": 159,
+      "picks": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "hits": [
+        "hat"
+      ],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 39,
+      "trips": 1,
+      "path": "ULUUUUUUUURDDLDDDRDURRDRRRRDUURUULURUUL",
+      "nodes": 253
+    },
+    "oneTrip": {
+      "steps": 38,
+      "trips": 1,
+      "path": "URUULRUUUULUUDDRDDDRDRuRRRDUURUULURUUL",
+      "nodes": 159
+    },
+    "noShotSingle": {
+      "steps": 39,
+      "trips": 1,
+      "path": "ULUUUUUUUURDDLDDDRDURRDRRRRDUURUULURUUL",
+      "nodes": 253
+    },
+    "immune": {
+      "steps": 37,
+      "trips": 1,
+      "path": "URUUUUUULUUDDRDDDDLRRRRRRDUURUULURUUL",
+      "nodes": 37
+    },
+    "normalReplay": false,
+    "barrelPositions": 59,
+    "permutations": 24,
+    "longestTested": {
+      "order": "3012",
+      "batch": "RRRRURRUUURUUUUULLLULLDLLRRURRDRDDRDRDDDLDDLLDLLUUULLURRDRRURRRUUUUUL",
+      "separate": "RRRRURRUUURUUUUULLLULLDLLRRURRDRRRDDDLURUULLDDDRRDDDLLLLLLLURRDRRURRRUUUUUL"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "URUUUUUULUURRURRDRDDRDRDDDLLLDDDLLUUULLRDRDDRRURRUUURUUUUUL",
+        "separate": "URUUUUUULUURRURRDRRRDDDLURUULLDDDRRDDDLLLLLLLURUUURUUURRDRRRDDDDDDDLUURUUUUUL"
+      },
+      {
+        "order": "0132",
+        "batch": "URUUUUUULUURRURRDRDDRDRDDLDDDLLDLLUUULLURUUURUUURRDRR",
+        "separate": "URUUUUUULUURRURRDRRRDDDLURUULRDDDDDDDLUURUUUUULLDDDRRDDDLLLLLLLURUUURUUURRDRR"
+      },
+      {
+        "order": "0213",
+        "batch": "URUUUUUULUUDDRDDDDLRDRDDRRUUUURRRUULRDDDDLUURUUUUUL",
+        "separate": "URUUUUUULUURRURRDRRLLULLDDDDLDDDLURUUURUUURRDRRRDDDLURUULRDDDDDDDLUURUUUUUL"
+      },
+      {
+        "order": "0231",
+        "batch": "URUUUUUULUUDDRDDDDLRDRDDRRURRUUURUULURUUL",
+        "separate": "URUUUUUULUURRURRDRRLLULLDDDDLDDDLURUUURUUURRDRRRDDDDDDDLUURUUUUULRDDDLURUUL"
+      },
+      {
+        "order": "0312",
+        "batch": "URUUUUUULUUDDRDDDRDDDDRRURRUUURUULRDDDDLDLLDLLUUULLURUUURUUURRDRR",
+        "separate": "URUUUUUULUURRURRDRRRDDDDDDDLUURUUUUULRDDDLURUULLDDDRRDDDLLLLLLLURUUURUUURRDRR"
+      },
+      {
+        "order": "0321",
+        "batch": "URUUUUUULUUDDRDDDRDDDDRRURRUDLLDLLUUULLRDRDDRRUUUURRRUULURUUL",
+        "separate": "URUUUUUULUURRURRDRRRDDDDDDDLUURUUUUULLLULLDDDDLDDDLURUUURUUURRDRRRDDDLURUUL"
+      },
+      {
+        "order": "1023",
+        "batch": "URUUURRRRRRUULULUULULLDLLDDRDDDDLRDRDDRRURRUUURUUUUUL",
+        "separate": "URUUURRRRRRUULURUULLLULLDLLRRURRDRRLDDDRRDDDLLLLLLLURUUURUUURRDRRRDDDDDDDLUURUUUUUL"
+      },
+      {
+        "order": "1032",
+        "batch": "URUUURRRRRRUULULUULULLDLLDDRDDDRDDDDRRURRUDLLDLLUUULLRUUUURUUURRDRR",
+        "separate": "URUUURRRRRRUULURUULLLULLDLLRRURRDRRRDDDDDDDLUURUUUUULLDDDRRDDDLLLLLLLURUUURUUURRDRR"
+      },
+      {
+        "order": "1203",
+        "batch": "URUUURRRRRRUULRDDDLLLDDDLLUUULLURUUULUUDDRDDDDRDDDRRURRUUURUUUUUL",
+        "separate": "URUUURRRRRRUULURUULLDDDRRDDDLLLLLLLURUUURUUURRDRRLLULLDLLRRURRDRRRDDDDDDDLUURUUUUUL"
+      },
+      {
+        "order": "1230",
+        "batch": "URUUURRRRRRUULRDDDLLLDDDLLUUULLRRDDDRRURRURUUUUUUULLLULLDLLRRURRDRR",
+        "separate": "URUUURRRRRRUULURUULLDDDRRDDDLLLLLLLURUUURUUURRDRRRDDDDDDDLUURUUUUULLLULLDLLRRURRDRR"
+      },
+      {
+        "order": "1302",
+        "batch": "URUUURRRRRRUULRDDDDLDLLDLLUUUULUUULUUDDRDDDDLRUUUURUUURRDRR",
+        "separate": "URUUURRRRRRUULURUULRDDDDDDDLUURUUUUULLLULLDLLRRURRDRRLDDDRRDDDLLLLLLLURUUURUUURRDRR"
+      },
+      {
+        "order": "1320",
+        "batch": "URUUURRRRRRUULRDDDDLDLLDLLUUULLURUUULUURRURRDRR",
+        "separate": "URUUURRRRRRUULURUULRDDDDDDDLUURUUUUULLDDDRRDDDLLLLLLLURUUURUUURRDRRLLULLDLLRRURRDRR"
+      },
+      {
+        "order": "2013",
+        "batch": "URUULULUUUUURRRURRDRDDRDRDDDDLUURUUUUUL",
+        "separate": "URUULURRDRRURRRUUUUULLLULLDLLRRURRDRRRDDDLURUULRDDDDDDDLUURUUUUUL"
+      },
+      {
+        "order": "2031",
+        "batch": "URUULULUUUUURDDLDDDRRRDRRRRDUURUULURUUL",
+        "separate": "URUULURRDRRURRRUUUUULLLULLDLLRRURRDRRRDDDDDDDLUURUUUUULRDDDLURUUL"
+      },
+      {
+        "order": "2103",
+        "batch": "URUULURRDRRURRRUULULUULULLDLLRRURRDRDDDRRDDDDLUURUUUUUL",
+        "separate": "URUULURRDRRURRRUUUUULRDDDLURUULLLULLDLLRRURRDRRRDDDDDDDLUURUUUUUL"
+      },
+      {
+        "order": "2130",
+        "batch": "URUULURRDRRURRRUULRDDDDLULLLLULLLUUUUURRRURRDRR",
+        "separate": "URUULURRDRRURRRUUUUULRDDDLURUULRDDDDDDDLUURUUUUULLLULLDLLRRURRDRR"
+      },
+      {
+        "order": "2301",
+        "batch": "URUULURRDRRRRDULLLLULLLUUUUURRRURRDRDDRDURUUL",
+        "separate": "URUULURRDRRURRRUUUUULRDDDDDDDLUURUUUUULLLULLDLLRRURRDRRRDDDLURUUL"
+      },
+      {
+        "order": "2310",
+        "batch": "URUULURRDRRRRDUURUULULUULULLDLLRRURRDRR",
+        "separate": "URUULURRDRRURRRUUUUULRDDDDDDDLUURUUUUULRDDDLURUULLLULLDLLRRURRDRR"
+      },
+      {
+        "order": "3012",
+        "batch": "RRRRURRUUURUUUUULLLULLDLLRRURRDRDDRDRDDDLDDLLDLLUUULLURRDRRURRRUUUUUL",
+        "separate": "RRRRURRUUURUUUUULLLULLDLLRRURRDRRRDDDLURUULLDDDRRDDDLLLLLLLURRDRRURRRUUUUUL"
+      },
+      {
+        "order": "3021",
+        "batch": "RRRRURRUUURUUUUULLLULLDLLDDLDDDRDURRDRRURRRUULURUUL",
+        "separate": "RRRRURRUUURUUUUULLLULLDLLRRURRDRRLLULLDDDLLLDDDRDURRDRRURRRUUUUULRDDDLURUUL"
+      },
+      {
+        "order": "3102",
+        "batch": "RRRRURRUUURUULULUULULLDLLDDLDDDRDURRDRRURRRUUUUUL",
+        "separate": "RRRRURRUUURUUUUULRDDDLURUULLLULLDLLRRURRDRRLDDDRRDDDLLLLLLLURRDRRURRRUUUUUL"
+      },
+      {
+        "order": "3120",
+        "batch": "RRRRURRUUURUULRDDDDLDLLDLLUUULLULUUUUURRRURRDRR",
+        "separate": "RRRRURRUUURUUUUULRDDDLURUULLDDDRRDDDLLLLLLLURRDRRURRRUUUUULLLULLDLLRRURRDRR"
+      },
+      {
+        "order": "3201",
+        "batch": "RRRRURRUDLLDLLUUULLULUUUUURRRURRDRDDRDURUUL",
+        "separate": "RRRRURRUUURUUUUULLLULLDDDLLLDDDRDURRDRRURRRUUUUULLLULLDLLRRURRDRRRDDDLURUUL"
+      },
+      {
+        "order": "3210",
+        "batch": "RRRRURRUDLLDLLUUULLURRDRRURRRUULULUULULLDLLRRURRDRR",
+        "separate": "RRRRURRUUURUUUUULLLULLDDDLLLDDDRDURRDRRURRRUUUUULRDDDLURUULLLULLDLLRRURRDRR"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 29,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "9",
+    "name": "Cloudburst",
+    "optimal": {
+      "steps": 27,
+      "trips": 1,
+      "path": "UUUlUULULLURRUURDRRDDRRUUUL",
+      "nodes": 66,
+      "picks": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "hits": [
+        "valve"
+      ],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 28,
+      "trips": 1,
+      "path": "UUULLLLUUURURRUURDRRDDRURUUL",
+      "nodes": 38
+    },
+    "oneTrip": {
+      "steps": 27,
+      "trips": 1,
+      "path": "UUUlUULULLURRUURDRRDDRRUUUL",
+      "nodes": 66
+    },
+    "noShotSingle": {
+      "steps": 28,
+      "trips": 1,
+      "path": "UUULLLLUUURURRUURDRRDDRURUUL",
+      "nodes": 38
+    },
+    "immune": {
+      "steps": 27,
+      "trips": 1,
+      "path": "UUUlUUULLLUUURRRDRRDRDURUUL",
+      "nodes": 52
+    },
+    "normalReplay": false,
+    "barrelPositions": 1,
+    "permutations": 24,
+    "longestTested": {
+      "order": "0321",
+      "batch": "ULLUULLUUUURRRUUDDLLLDDDDRRRRLLLLUUUURRRURRDRDRLLUULLDLDLURRURRDRRRUUL",
+      "separate": "ULLUULLUUUURRRUURDRRURLDLLLDLLLDDDDRRRRLLLLUUUURRRURRDRRRUULRDDDLURUULRDDLLLULLDLDLURRURRDRRRUUL"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "ULLUULLUUUURRRUUDDLDLRURURRDRRDDRDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL",
+        "separate": "ULLUULLUUUURRRUURDRRURLDLLLDLDLURRURRDRRRUULRDDDLURUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL"
+      },
+      {
+        "order": "0132",
+        "batch": "ULLUULLUUUURRRUUDDLLDDLDDRRRRLLLLUUURRURURRDRDRURUUL",
+        "separate": "ULLUULLUUUURRRUURDRRURLDLLLDLDLURRURRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUULRDDDLURUUL"
+      },
+      {
+        "order": "0213",
+        "batch": "ULLUULLUUUURRRUURDRRDDRLLUULLDLDLLDDDRRRRLLLLUUUURRRURRDRRRUUL",
+        "separate": "ULLUULLUUUURRRUURDRRURRDDDLURUULRDDLLLULLDLDLURRURRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL"
+      },
+      {
+        "order": "0231",
+        "batch": "ULLUULLUUUURRRUURDRRDDRLLUULLDLLLDDDDRRRRLLLLUUURURRURRDRRRUUL",
+        "separate": "ULLUULLUUUURRRUURDRRURRDDDLURUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUULRDDLLLULLDLDLURRURRDRRRUUL"
+      },
+      {
+        "order": "0312",
+        "batch": "ULLUULLUUUURRRUUDDLLLDDDDRRRRLLLLUURUURRURRDRDRURUUL",
+        "separate": "ULLUULLUUUURRRUURDRRURLDLLLDLLLDDDDRRRRLLLLUUUURRRURRDRRRUULRDDLLLULLDLDLURRURRDRRRUULRDDDLURUUL"
+      },
+      {
+        "order": "0321",
+        "batch": "ULLUULLUUUURRRUUDDLLLDDDDRRRRLLLLUUUURRRURRDRDRLLUULLDLDLURRURRDRRRUUL",
+        "separate": "ULLUULLUUUURRRUURDRRURLDLLLDLLLDDDDRRRRLLLLUUUURRRURRDRRRUULRDDDLURUULRDDLLLULLDLDLURRURRDRRRUUL"
+      },
+      {
+        "order": "1023",
+        "batch": "ULLUULLUUURURRUURDRRDDRDRDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL",
+        "separate": "ULLUULLUUURURRURRRURLDLLULRDRDRRRUULRDDDLURUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL"
+      },
+      {
+        "order": "1032",
+        "batch": "ULLUULLUUURURRUUDDLLDDLDDRRRRLLLLUUURURRURRDRDRURUUL",
+        "separate": "ULLUULLUUURURRURRRURLDLLULRDRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUULRDDDLURUUL"
+      },
+      {
+        "order": "1203",
+        "batch": "ULLUULLUUURRURURRRDRDLUULLULDDLDLLDDDRRRRLLLLUUUURRRURRDRRRUUL",
+        "separate": "ULLUULLUUURURRURRRURRDDDLURUULRDDLLLULULRDRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL"
+      },
+      {
+        "order": "1230",
+        "batch": "ULLUULLUUURRURURRRDRDLUULLLDLLDLDDDRRRRLLLLUUUURUURRRDRDRRRUUL",
+        "separate": "ULLUULLUUURURRURRRURRDDDLURUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUULRDDLLLULULRDRDRRRUUL"
+      },
+      {
+        "order": "1302",
+        "batch": "ULLUULLUUURDLDDRRRRLLLLUUUURUURRRDRDRRDURUUL",
+        "separate": "ULLUULLUUURURRURRRURLDLLLDLDLLDDDRRRRLLLLUUUURRRURRDRRRUULRDDLLLULULRDRDRRRUULRDDDLURUUL"
+      },
+      {
+        "order": "1320",
+        "batch": "ULLUULLUUURDLDDRRRRLLLLUUURRURURRDRRDULLULULRDRDRRRUUL",
+        "separate": "ULLUULLUUURURRURRRURLDLLLDLDLLDDDRRRRLLLLUUUURRRURRDRRRUULRDDDLURUULRDDLLLULULRDRDRRRUUL"
+      },
+      {
+        "order": "2013",
+        "batch": "RDRRRUUUUUUULULULLULDDLLDLDDDRRRRLLLLUUUURRRURRDRRRUUL",
+        "separate": "RDRRRUUUUUUULURUULLDLLULRDRDRRRUULRDDLLLULLDLDLURRURRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL"
+      },
+      {
+        "order": "2031",
+        "batch": "RDRRRUUUUUUULULULLULLLDDLDDDDRRRRLLLLUUURURRURRDRRRUUL",
+        "separate": "RDRRRUUUUUUULURUULLDLLULRDRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUULRDDLLLULLDLDLURRURRDRRRUUL"
+      },
+      {
+        "order": "2103",
+        "batch": "RDRRRUUUUUUULLLUULLDLDLUUURRDDLDLDLDDRRRRLLLLUUUURRRURRDRRRUUL",
+        "separate": "RDRRRUUUUUUULURUULLDLLLDLDLURRURRDRRRUULRDDLLLULULRDRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUUL"
+      },
+      {
+        "order": "2130",
+        "batch": "RDRRRUUUUUUULLLUULLDLLDDLDDRRRRLLLLUUUURUURRRDRDRRRUUL",
+        "separate": "RDRRRUUUUUUULURUULLDLLLDLDLURRURRDRRRUULRDDDDDDDDDDLLULULUULLLLUUUURRRURRDRRRUULRDDLLLULULRDRDRRRUUL"
+      },
+      {
+        "order": "2301",
+        "batch": "RDRRRUUUUUUULLLUULLDLLLDDDDRRRRLLLLUUUURUURRDDLDLURRURRDRRRUUL",
+        "separate": "RDRRRUUUUUUULURUULLDLLLDLLLDDDDRRRRLLLLUUUURRRURRDRRRUULRDDLLLULULRDRDRRRUULRDDLLLULLDLDLURRURRDRRRUUL"
+      },
+      {
+        "order": "2310",
+        "batch": "RDRRRUUUUUUULLLUULLDLLLDDDDRRRRLLLLUUURUUURRRDRDRRRUUL",
+        "separate": "RDRRRUUUUUUULURUULLDLLLDLLLDDDDRRRRLLLLUUUURRRURRDRRRUULRDDLLLULLDLDLURRURRDRRRUULRDDLLLULULRDRDRRRUUL"
+      },
+      {
+        "order": "3012",
+        "batch": "UUULLLLUUUURRRUUDDLDLRURURRDRRDURUUL",
+        "separate": "UUULLLLUUUURRRURRRURLDLLULRDRDRRRUULRDDLLLULLDLDLURRURRDRRRUULRDDDLURUUL"
+      },
+      {
+        "order": "3021",
+        "batch": "UUULLLLUUUURRRUURDRRDDRULLULLDLDLURRURRDRRRUUL",
+        "separate": "UUULLLLUUUURRRURRRURLDLLULRDRDRRRUULRDDDLURUULRDDLLLULLDLDLURRURRDRRRUUL"
+      },
+      {
+        "order": "3102",
+        "batch": "UUULLLLUUURURRUURDRRDDRURUUL",
+        "separate": "UUULLLLUUUURRRURRRURLDLLLDLDLURRURRDRRRUULRDDLLLULULRDRDRRRUULRDDDLURUUL"
+      },
+      {
+        "order": "3120",
+        "batch": "UUULLLLUUURRURURRRDRDLUULLULRDRDRRRUUL",
+        "separate": "UUULLLLUUUURRRURRRURLDLLLDLDLURRURRDRRRUULRDDDLURUULRDDLLLULULRDRDRRRUUL"
+      },
+      {
+        "order": "3201",
+        "batch": "UUULLLLUUUURRRURRRDRDLUULLULDDLDLURRURRDRRRUUL",
+        "separate": "UUULLLLUUUURRRURRRURRDDDLURUULRDDLLLULULRDRDRRRUULRDDLLLULLDLDLURRURRDRRRUUL"
+      },
+      {
+        "order": "3210",
+        "batch": "UUULLLLUUUURRRURRRDRDLULULLDLDLUUURRRDRDRRRUUL",
+        "separate": "UUULLLLUUUURRRURRRURRDDDLURUULRDDLLLULLDLDLURRURRDRRRUULRDDLLLULULRDRDRRRUUL"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 34,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "9½",
+    "name": "Brass Canyon",
+    "optimal": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRLLLLLLLUUUUURRRDRRUURRDULLUUU",
+      "nodes": 439,
+      "picks": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "hits": [],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRLLLLLLLUUUUURRRDRRUURRDULLUUU",
+      "nodes": 267
+    },
+    "oneTrip": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRLLLLLLLUUUUURRRDRRUURRDULLUUU",
+      "nodes": 439
+    },
+    "noShotSingle": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRLLLLLLLUUUUURRRDRRUURRDULLUUU",
+      "nodes": 267
+    },
+    "immune": {
+      "steps": 32,
+      "trips": 1,
+      "path": "RRRLLLLLLLUUUUURRRDRRUURRDULLUUU",
+      "nodes": 439
+    },
+    "normalReplay": {
+      "picks": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "hits": [],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "barrelPositions": 1,
+    "permutations": 24,
+    "longestTested": {
+      "order": "0312",
+      "batch": "UULUUULLRRDRRDDDDRRRUUUUULDDDLLDDLLLLRRUURRUUUUUUU",
+      "separate": "UULUUULLURRUURURDDDDDDDDDRRLLUUUUUUUUUDDDRRDULLUUUDDDDDDDDDLLLLRRUURRUUUUUUU"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "UULUUULLRRDRRUURRDDDDLLDDLLLLRRRRRRLLUUUUUUUUU",
+        "separate": "UULUUULLURRUURURDDDRRDULLUUUDDDDDDDDDLLLLRRUURRUUUUUUUDDDDDDDDDRRLLUUUUUUUUU"
+      },
+      {
+        "order": "0132",
+        "batch": "UULUUULLRRDRRUURRDRDDDDDLLLLLLLRRUURRUUUUUUU",
+        "separate": "UULUUULLURRUURURDDDRRDULLUUUDDDDDDDDDRRLLUUUUUUUUUDDDDDDDDDLLLLRRUURRUUUUUUU"
+      },
+      {
+        "order": "0213",
+        "batch": "UULUUULLDDDLDDRRRUURRRRUUURDDDDDLLLUUUUUUUUU",
+        "separate": "UULUUULLURRUURURDDDDDDDDDLLLLRRUURRUUUUUUUDDDRRDULLUUUDDDDDDDDDRRLLUUUUUUUUU"
+      },
+      {
+        "order": "0231",
+        "batch": "UULUUULLDDDLDDRRRRRRRRUUUUULULLUUU",
+        "separate": "UULUUULLURRUURURDDDDDDDDDLLLLRRUURRUUUUUUUDDDDDDDDDRRLLUUUUUUUUUDDDRRDULLUUU"
+      },
+      {
+        "order": "0312",
+        "batch": "UULUUULLRRDRRDDDDRRRUUUUULDDDLLDDLLLLRRUURRUUUUUUU",
+        "separate": "UULUUULLURRUURURDDDDDDDDDRRLLUUUUUUUUUDDDRRDULLUUUDDDDDDDDDLLLLRRUURRUUUUUUU"
+      },
+      {
+        "order": "0321",
+        "batch": "UULUUULLRRDRRDDDDRRLLLLLLRRUURRRRUUUULLUUU",
+        "separate": "UULUUULLURRUURURDDDDDDDDDRRLLUUUUUUUUUDDDDDDDDDLLLLRRUURRUUUUUUUDDDRRDULLUUU"
+      },
+      {
+        "order": "1023",
+        "batch": "UURUUURRLLDLLULLDDDLDDRRRRRRRLLUUUUUUUUU",
+        "separate": "UURUUURRULLDUUUUDLLDDDLLURRUURURDDDDDDDDDLLLLRRUURRUUUUUUUDDDDDDDDDRRLLUUUUUUUUU"
+      },
+      {
+        "order": "1032",
+        "batch": "UURUUURRLLDLLULLRRDRRDDDDRRLLLLLLRRUURRUUUUUUU",
+        "separate": "UURUUURRULLDUUUUDLLDDDLLURRUURURDDDDDDDDDRRLLUUUUUUUUUDDDDDDDDDLLLLRRUURRUUUUUUU"
+      },
+      {
+        "order": "1203",
+        "batch": "UURUUURRDDDLLDDLLLLLUUUUURDDDRRRRDDRRLLUUUUUUUUU",
+        "separate": "UURUUURRULLDUUUUDDDDDDDDDLLLLRRUURRUUUUUUUDLLDDDLLURRUURURDDDDDDDDDRRLLUUUUUUUUU"
+      },
+      {
+        "order": "1230",
+        "batch": "UURUUURRDDDLLDDLLLLRRRRRRLLUULLLLUUUURRUURUR",
+        "separate": "UURUUURRULLDUUUUDDDDDDDDDLLLLRRUURRUUUUUUUDDDDDDDDDRRLLUUUUUUUUUDLLDDDLLURRUURUR"
+      },
+      {
+        "order": "1302",
+        "batch": "UURUUURRRDDDDDLLLUULLLLUUUDDDLDDRRRUURRUUUUUUU",
+        "separate": "UURUUURRULLDUUUUDDDDDDDDDRRLLUUUUUUUUUDLLDDDLLURRUURURDDDDDDDDDLLLLRRUURRUUUUUUU"
+      },
+      {
+        "order": "1320",
+        "batch": "UURUUURRRDDDDDLLLLLLLLUUUUURURRUURUR",
+        "separate": "UURUUURRULLDUUUUDDDDDDDDDRRLLUUUUUUUUUDDDDDDDDDLLLLRRUURRUUUUUUUDLLDDDLLURRUURUR"
+      },
+      {
+        "order": "2013",
+        "batch": "LLLLUUUUURRRDRRUURRDRDDDDDLLLUUUUUUUUU",
+        "separate": "LLLRRUUUUUUUURURDLLDDDLLURRUURURDDDRRDULLUUUDDDDDDDDDRRLLUUUUUUUUU"
+      },
+      {
+        "order": "2031",
+        "batch": "LLLLUUUUURRRDRRDDDDRRRUUUUULULLUUU",
+        "separate": "LLLRRUUUUUUUURURDLLDDDLLURRUURURDDDDDDDDDRRLLUUUUUUUUUDDDRRDULLUUU"
+      },
+      {
+        "order": "2103",
+        "batch": "LLLRRUURRRRUUUULLDDLLULUDLDDDRRRRDDRRLLUUUUUUUUU",
+        "separate": "LLLRRUUUUUUUURURDDDRRDULLUUUDLLDDDLLURRUURURDDDDDDDDDRRLLUUUUUUUUU"
+      },
+      {
+        "order": "2130",
+        "batch": "LLLRRUURRRRUUURDDDDDLLLUULLLLUUUURRUURUR",
+        "separate": "LLLRRUUUUUUUURURDDDRRDULLUUUDDDDDDDDDRRLLUUUUUUUUUDLLDDDLLURRUURUR"
+      },
+      {
+        "order": "2301",
+        "batch": "LLLRRRRRRLLUUUULLULLURRUURRDDRRDULLUUU",
+        "separate": "LLLRRUUUUUUUURURDDDDDDDDDRRLLUUUUUUUUUDLLDDDLLURRUURURDDDRRDULLUUU"
+      },
+      {
+        "order": "2310",
+        "batch": "LLLRRRRRRRUUUUULULLUULLDDDLLURRUURUR",
+        "separate": "LLLRRUUUUUUUURURDDDDDDDDDRRLLUUUUUUUUUDDDRRDULLUUUDLLDDDLLURRUURUR"
+      },
+      {
+        "order": "3012",
+        "batch": "RRRLLUUUULLULLRRDRRUURRDDDDLLDDLLLLRRUURRUUUUUUU",
+        "separate": "RRRLLUUUUUURLUUUDLLDDDLLURRUURURDDDRRDULLUUUDDDDDDDDDLLLLRRUURRUUUUUUU"
+      },
+      {
+        "order": "3021",
+        "batch": "RRRLLUUUULLULLDDDLDDRRRUURRRRUUUULLUUU",
+        "separate": "RRRLLUUUUUURLUUUDLLDDDLLURRUURURDDDDDDDDDLLLLRRUURRUUUUUUUDDDRRDULLUUU"
+      },
+      {
+        "order": "3102",
+        "batch": "RRRRUUUUULULLDDLLULLDDDLDDRRRUURRUUUUUUU",
+        "separate": "RRRLLUUUUUURLUUUDDDRRDULLUUUDLLDDDLLURRUURURDDDDDDDDDLLLLRRUURRUUUUUUU"
+      },
+      {
+        "order": "3120",
+        "batch": "RRRRUUUUULDDDLLDDLLLLLUUUUURURRUURUR",
+        "separate": "RRRLLUUUUUURLUUUDDDRRDULLUUUDDDDDDDDDLLLLRRUURRUUUUUUUDLLDDDLLURRUURUR"
+      },
+      {
+        "order": "3201",
+        "batch": "RRRLLLLLLLUUUUURRRDRRUURRDULLUUU",
+        "separate": "RRRLLUUUUUURLUUUDDDDDDDDDLLLLRRUURRUUUUUUUDLLDDDLLURRUURURDDDRRDULLUUU"
+      },
+      {
+        "order": "3210",
+        "batch": "RRRLLLLLLRRUURRRRUUUULLUULLDDDLLURRUURUR",
+        "separate": "RRRLLUUUUUURLUUUDDDDDDDDDLLLLRRUURRUUUUUUUDDDRRDULLUUUDLLDDDLLURRUURUR"
+      }
+    ]
+  },
+  {
+    "par": {
+      "steps": 35,
+      "trips": 1
+    },
+    "choices": null,
+    "level": "10",
+    "name": "Rattlesnake Pass",
+    "optimal": {
+      "steps": 33,
+      "trips": 1,
+      "path": "URRRLLLLLLRUUULURRRrRRRDUUULLLUUU",
+      "nodes": 2686,
+      "picks": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "hits": [
+        "coyote"
+      ],
+      "deposits": [
+        4
+      ],
+      "back": 0
+    },
+    "noShot": {
+      "steps": 34,
+      "trips": 1,
+      "path": "URRRLUURULULLLLDLRDDDLRUUUURUURUUU",
+      "nodes": 2561
+    },
+    "oneTrip": {
+      "steps": 33,
+      "trips": 1,
+      "path": "URRRLLLLLLRUUULURRRrRRRDUUULLLUUU",
+      "nodes": 2686
+    },
+    "noShotSingle": {
+      "steps": 34,
+      "trips": 1,
+      "path": "URRRLUURULULLLLDLRDDDLRUUUURUURUUU",
+      "nodes": 2561
+    },
+    "immune": {
+      "steps": 32,
+      "trips": 1,
+      "path": "URUURURDLDDRLLLLLLRUUULRURUURUUU",
+      "nodes": 1021
+    },
+    "normalReplay": false,
+    "barrelPositions": 1,
+    "permutations": 24,
+    "longestTested": {
+      "order": "3012",
+      "batch": "URRRLLLLULUULURRRRUURRDDDDLDDLLLLLRUUUDUURUDUURUUU",
+      "separate": "URRRLUUUULULDUUUUUDUDDDLDDLDLUUURRRUUUDDDRRRDDDULLUULUUUDDDLDDLDDDDLRUUUURUDUURUUU"
+    },
+    "paths": [
+      {
+        "order": "0123",
+        "batch": "ULUUULLRURRRRRDDLDDLLLLLRRRRRRLUURUUUULLLUUU",
+        "separate": "ULUUULLRURURLRUUUUDUDDDRRRDDDULLUULUUUDDDLDDLDDDDLRUUUDUURUDUURUUUDDDRDDRRDDLDDRLUURUUUULLLUUU"
+      },
+      {
+        "order": "0132",
+        "batch": "ULUUULLRURRRRRDDLDDRLLLLLLRUUUURUURUUU",
+        "separate": "ULUUULLRURURLRUUUUDUDDDRRRDDDULLUULUUUDDDRDDRRDDLDDRLUURUULLUDUULUUUDDDLDDLDDDDLRUUUULUURRRUUU"
+      },
+      {
+        "order": "0213",
+        "batch": "ULUUULLRDDDLRRRRUURURDLDDRLLLLUULUULUURRRUUU",
+        "separate": "ULUUULLRURURLRUUUUDUDDDLDDLDDDDLRUUUULUURRRUUUDDDRRRDDDULLLLUURUUUDDDRDDRRDDLDDRLUURUUUULLLUUU"
+      },
+      {
+        "order": "0231",
+        "batch": "ULUUULLRDDDLRRRRRRLUUURULLLLUURUUU",
+        "separate": "ULUUULLRURURLRUUUUDUDDDLDDLDDDDLRUUUULUURRRUUUDDDLDDLDDRDDRRRRLLLLUULULRURUDUURUUUDDDRRRDDDULLUULUUU"
+      },
+      {
+        "order": "0312",
+        "batch": "ULUUULLRDRDDRRRRLUUURDLDDLLLLLRUUUULUURRRUUU",
+        "separate": "ULUUULLRURURLRUUUUDUDDDRDDRDDDDRLLLLUULUURUDUURUUUDDDRRRDDDULLUULUUUDDDLDDLDDDDLRUUUULUURRRUUU"
+      },
+      {
+        "order": "0321",
+        "batch": "ULUUULLRDRDDRRRRLLLLLLRRRRUURRURUUULLLLUUU",
+        "separate": "ULUUULLRURURLRUUUUDUDDDRDDRDDDDRLLLLUULUURUDUURUUUDDDLDDLDDDDLRUUUURUURUUUDDDRRRDDRDLUUULLLUUU"
+      },
+      {
+        "order": "1023",
+        "batch": "URUURURULLLLLDLRDDDLRRRRRRLLLLUULUULUURRRUUU",
+        "separate": "URUURURULLULRLUUUUDUDDDLDDLDLUUURRRUUUDDDLDDLDDDDLRUUULRURUDUURUUUDDDRDDRRDDLDDRLUURUUUULLLUUU"
+      },
+      {
+        "order": "1032",
+        "batch": "URUURURULLLLLDLRDRDDRRRRLLLLLLRUUUULUURRRUUU",
+        "separate": "URUURURULLULRLUUUUDUDDDLDDLDLUUURRRUUUDDDRDDRRDDLDDRLUURUULLUDUULUUUDDDLDDLDDDDLRUUUULUURRRUUU"
+      },
+      {
+        "order": "1203",
+        "batch": "URUURURDLDDLLLLLRUUULRDRDDRRRRLUURUUUULLLUUU",
+        "separate": "URUURURULLULRLUUUUDUDDDLDDLDDDDLRUUUULUURRRUUUDDDLDDLDLRURUDUURUUUDDDRDDRRDDLDDRLUURUUUULLLUUU"
+      },
+      {
+        "order": "1230",
+        "batch": "URUURURDLDDLLLLLRRRRRRLLLLUULULUUURRRUUU",
+        "separate": "URUURURULLULRLUUUUDUDDDLDDLDDDDLRUUUULUURRRUUUDDDRDDUDRRDDLDDRLUURUUUULLLUUUDDDLDDLDLUUURRRUUU"
+      },
+      {
+        "order": "1302",
+        "batch": "URUURURDLDDRLLLLUULULRDDDLRUUUURUURUUU",
+        "separate": "URUURURULLULRLUUUUDUDDDRDDRDDDDRLUURUUUULLLUUUDDDLDDLDLRURUDUURUUUDDDLDDLDDDDLRUUUURUURUUU"
+      },
+      {
+        "order": "1320",
+        "batch": "URUURURDLDDRLLLLLLRUUULRURUDUURUUU",
+        "separate": "URUURURULLULRLUUUUDUDDDRDDRDDDDRLUURUUUULLLUUUDDDLDDLDDDDLRUUUURUURUUUDDDLDDLDLUUURRRUUU"
+      },
+      {
+        "order": "2013",
+        "batch": "ULLLRUUULURRRRRDRDLDDRLUURUULLUULUUU",
+        "separate": "ULLLRUUUURURLRUUUUDUDDDLDDLDLUUURRRUUUDDDRRRDDDULLUULUUUDDDRDDRRDDLDDRLUURUULLUULUUU"
+      },
+      {
+        "order": "2031",
+        "batch": "ULLLRUUULRDRDDRRRRLUUURULLLLUURUUU",
+        "separate": "ULLLRUUUURURLRUUUUDUDDDLDDLDLUUURRRUUUDDDLDDLDDRDDRRRRLLLLUULUURUURUUUDDDRRRDDDULLUULUUU"
+      },
+      {
+        "order": "2103",
+        "batch": "ULLLRRRRUURURULLLLLDLRDRDDRRRRLUURUUUULLLUUU",
+        "separate": "ULLLRUUUURURLRUUUUDUDDDRRRDDDULLUULUUUDDDLDDLDLUUURRRUUUDDDRDDRRDDLDDRLUURUULLUULUUU"
+      },
+      {
+        "order": "2130",
+        "batch": "ULLLRRRRUURURDLDDRLLLLUULULUUURRRUUU",
+        "separate": "ULLLRUUUURURLRUUUUDUDDDRRRDDDULLUULUUUDDDRDDRRDDLDDRLUURUULLUDUULUUUDDDLDDLDLUUURRRUUU"
+      },
+      {
+        "order": "2301",
+        "batch": "ULLLRRRRRRLLLLUULULDRRDDRRUURRURUUULLLLUUU",
+        "separate": "ULLLRUUUURURLRUUUUDUDDDRDDRDDDDRLLLLUULUURUDUURUUUDDDLDDLDLUUURRRUUUDDDRRRDDDULLUULUUU"
+      },
+      {
+        "order": "2310",
+        "batch": "ULLLRRRRRRLUUURLDDUUULLLLDLUUURRRUUU",
+        "separate": "ULLLRUUUURURLRUUUUDUDDDRDDRDDDDRLLLLUULUURUDUURUUUDDDRRRDDDULLUULUUUDDDLDDLDLUUURRRUUU"
+      },
+      {
+        "order": "3012",
+        "batch": "URRRLLLLULUULURRRRUURRDDDDLDDLLLLLRUUUDUURUDUURUUU",
+        "separate": "URRRLUUUULULDUUUUUDUDDDLDDLDLUUURRRUUUDDDRRRDDDULLUULUUUDDDLDDLDDDDLRUUUURUDUURUUU"
+      },
+      {
+        "order": "3021",
+        "batch": "URRRLLLLULUULRDDDLRRRRUURRUULLUULUUU",
+        "separate": "URRRLUUUULULDUUUUUDUDDDLDDLDLUUURRRUUUDDDLDDLDDDDLRUUUDUURUDUURUUUDDDRRRDDDULLUULUUU"
+      },
+      {
+        "order": "3102",
+        "batch": "URRRLUUURULLLLLDLRDDDLRUUUURUURUUU",
+        "separate": "URRRLUUUULULDUUUUUDUDDDRRRDDDULLUULUUUDDDLDDLDLUUURRRUUUDDDLDDLDDDDLRUUUURUDUURUUU"
+      },
+      {
+        "order": "3120",
+        "batch": "URRRLUUURDLDDLLLLLRUUULRURUDUURUUU",
+        "separate": "URRRLUUUULULDUUUUUDUDDDRRRDDDULLUULUUUDDDLDDLDDDDLRUUUDUURUDUURUUUDDDLDDLDLUUURRRUUU"
+      },
+      {
+        "order": "3201",
+        "batch": "URRRLLLLLLRUUULRDDDRRRUURRUULLUULUUU",
+        "separate": "URRRLUUUULULDUUUUUDUDDDLDDLDDDDLRUUUULUURRRUUUDDDLDDLDLRURUDUURUUUDDDRRRDDDULLUULUUU"
+      },
+      {
+        "order": "3210",
+        "batch": "URRRLLLLLLRRRRUURURULLLLLDLUUURRRUUU",
+        "separate": "URRRLUUUULULDUUUUUDUDDDLDDLDDDDLRUUUULUURRRUUUDDDRRRDDDULLLLUURUUUDDDLDDLDLUUURRRUUU"
+      }
+    ]
+  }
+]

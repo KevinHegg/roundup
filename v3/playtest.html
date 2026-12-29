@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Roundup · browser playtest</title>
+<style>body{background:#24212e;color:#fff;font:15px system-ui;display:flex;gap:20px}iframe{border:0;width:390px;height:844px}pre{font:14px monospace}</style>
+<iframe title="Test game"></iframe>
+<article><h2>Live browser checks</h2><p>Rapid key bursts at 12 ms intervals, touch gestures and delivery. Each route runs through the actual input queue.</p>
+<button id="run">Run every town</button> <button id="burst">Input test</button>
+<pre></pre></article>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('pre');
+const pause=t=>new Promise(r=>setTimeout(r,t));
+const log=t=>out.textContent+=t+'\n';
+const check=(v,reason)=>{if(!v)throw Error(reason)};
+const page=()=>frame.contentDocument;
+const get=q=>page().querySelector(q);
+const click=q=>get(q).click();
+async function until(fn,ms=22000){
+ const start=performance.now();
+ while(!fn()){if(performance.now()-start>ms)throw Error('timeout at '+get('#levels')?.textContent+' '+get('#steps')?.textContent+' '+get('#status')?.textContent);await pause(40)}
+}
+async function burst(moves){
+ for(const c of moves){
+  const key={U:'ArrowUp',R:'d',D:'ArrowDown',L:'a',Z:'z',' ':' '}[c];
+  for(const type of ['keydown','keyup'])page().dispatchEvent(new KeyboardEvent(type,{key,bubbles:true,cancelable:true}));
+  await pause(12);
+ }
+}
+async function select(i){
+ click('#levels');await until(()=>get('#towns'));click('#towns button:nth-child('+(i+1)+')');click('#retry');await pause(60)
+}
+const steps=()=>parseInt(get('#steps').textContent);
+const aimed=()=>get('#aim').getAttribute('aria-pressed')==='true';
+function point(type,x,y){
+ const f=get('#field'),b=f.getBoundingClientRect();
+ f.dispatchEvent(new PointerEvent('pointer'+type,{pointerId:42,isPrimary:true,pointerType:'touch',button:0,
+  clientX:b.x+(x+.5)*b.width/9,clientY:b.y+(y+.5)*b.height/12,bubbles:true,cancelable:true}));
+}
+function tap(x,y){point('down',x,y);point('up',x,y)}
+async function test(all){
+ out.textContent='';
+ for(const b of document.querySelectorAll('button'))b.disabled=true;
+ try{
+  const routes=await (await fetch('./results.json?test='+Date.now())).json();
+  if(!get('#sound').matches('[aria-pressed=false]'))click('#sound');
+  if(get('dialog').open)click('#buttons button');
+  click('#retry');await select(2);
+  let walked='';page().addEventListener('roundup-step',e=>walked+=e.detail);
+  check(get('#status').textContent.includes('switch')&&get('#focus').children.length,'first lesson');
+  tap(1,0);await until(()=>steps()===6,4500);
+  check(walked==='UUUUUU','destination '+walked);log('Destination · full six-cell walk');
+  click('#retry');tap(1,0);await until(()=>steps()===2);tap(1,6);await pause(810);
+  check(steps()===2,'interrupt');log('Interrupt · stopped on cell two');
+  click('#retry');point('down',1,4);await until(()=>steps()===3,4000);point('up',1,4);await pause(650);
+  check(steps()===3,'hold');log('Hold · continued past finger, stopped on release');
+  click('#retry');point('down',6,6);await pause(460);point('up',6,6);
+  check(!steps()&&!aimed()&&get('#status').textContent.includes('switch'),'inspect');
+  tap(1,6);tap(1,6);check(!aimed(),'dog entered aim');
+  click('#aim');check(aimed(),'button did not aim');tap(1,6);check(!aimed()&&!steps(),'cancel');
+  log('Inspect, Aim button and dog cancel passed');
+  click('#retry');walked='';
+  for(let j=0;j<20;j++){tap(j%2?1:2,6);check(!aimed(),'accidental aim')}
+  check(get('#paws').children.length&&get('#status').textContent.includes('Queued'),'missing paw queue');
+  await until(()=>steps()===20,6000);await pause(230);
+  check(walked==='RL'.repeat(10)&&!aimed(),'tap order '+walked);log('20 / 20 taps in order · zero accidental Aim');
+  click('#retry');walked='';tap(2,6);tap(5,6);
+  await until(()=>steps()===4,3500);check(walked==='RRRR','queued destination');
+  log('Queued multi-cell destination passed');
+  click('#retry');walked='';point('down',1,6);point('move',1,4);point('up',1,4);await pause(550);
+  check(walked==='U','single swipe');
+  point('down',1,5);point('move',1,4);await until(()=>steps()===4,3000);point('up',1,4);await pause(550);
+  check(walked==='UUUU','held swipe');log('Swipe and swipe-hold passed');
+  click('#retry');click('#aim');tap(2,6);await burst('UZDU');
+  await until(()=>steps()===3);await pause(310);check(steps()===3,'shot queue');
+  log('Shot, walk and undo queue passed');
+  await select(0);walked='';const fast='DRUL'.repeat(10);
+  await burst(fast);
+  await until(()=>steps()===40);await pause(260);
+  check(walked===fast,'move order '+walked);log('Arrows and WASD · 40 / 40 in order');
+  if(all)for(const [i,r] of routes.entries()){
+   await select(i);
+   walked='';let count=0;
+   for(const part of r.optimal.path.match(/[URDL]+|[urdl]/g)){
+    if(/[URDL]/.test(part))await burst(part);
+    else{
+     await until(()=>steps()===count);
+     click('#aim');await until(aimed);
+     const [x,y]=get('#actors').lastElementChild.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+     const d='urdl'.indexOf(part);
+     tap(x/100+[0,1,0,-1][d],y/100+[-1,0,1,0][d]);
+    }
+    count+=part.length;
+   }
+   await until(()=>get('dialog').open);
+   check(walked===r.optimal.path,'route differs '+walked);const final=get('#copy').textContent;
+   check(final.includes('in '+r.optimal.steps+' steps')&&get('#medals').textContent==='★★★',final);
+   check(get('#recap').toDataURL().length>3000,'recap');
+   log(r.level+' · '+r.name+' · '+r.optimal.steps+' steps ✓');
+   click('#buttons button');await pause(100);
+  }
+  click('#levels');await until(()=>get('#daily'));const title=get('#daily').textContent.split(' · ')[1];
+  click('#daily');check(get('#levels').textContent.startsWith('Daily'),'daily');
+  log('Daily selection and par loaded');
+  log('PASS')
+ }catch(err){log('FAIL '+err.message)}
+ finally{for(const b of document.querySelectorAll('button'))b.disabled=false}
+}
+document.querySelector('#run').onclick=()=>test(true);
+document.querySelector('#burst').onclick=()=>test(false);
+frame.src='./index.html?testing='+Date.now();
+</script></html>

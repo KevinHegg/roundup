@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roundup · The daily trail</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#41232b;--paper:#ffe5ae;--teal:#166964;--red:#bb4128;--edge:#713b23;--safe:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));--vh:calc(100svh - var(--safe))}
+body{margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);font:700 15px/1.24 system-ui,sans-serif;background:#bf5836;color:var(--ink);min-height:100svh;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+svg{display:block}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;display:flex;align-items:center;justify-content:center;gap:4px;padding:0;border-radius:11px;border:2px solid var(--ink);background:linear-gradient(#fff4cd,#ffd383);box-shadow:inset 0 2px #fff8,0 2px #9d552b,0 4px var(--ink);min-height:40px}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px var(--ink)}
+button:focus-visible{outline:3px solid #69f9e5;outline-offset:2px}
+button:disabled{opacity:.65;cursor:default}
+.primary,#levels,.selected{background:linear-gradient(#338d80,#17605e);color:#fff9dc;box-shadow:inset 0 2px #ffffff40,0 2px #0a4040,0 4px var(--ink)}
+main{width:min(98vw,620px,calc((var(--vh) - 207px)*.75));max-width:100%;min-width:min(270px,99vw);padding:5px 0 10px;display:grid;gap:8px}
+header,.stats,footer,#queue,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1,h2,h3{font-family:Rockwell,Georgia,'DejaVu Serif',serif;font-weight:1000;line-height:1;margin:0}
+h1{font-size:clamp(22px,6.3vw,34px);letter-spacing:-.055em;transform:rotate(-3deg);color:#ffebad;-webkit-text-stroke:3.5px var(--ink);paint-order:stroke fill;text-shadow:0 3px #b74a2c,0 5px var(--ink);padding:0 4px 5px;text-transform:uppercase}
+#levels{padding:1px 8px;font-size:13px;flex:1;line-height:1.1}
+#help,#sound{font-size:20px;width:42px;flex:none}
+.stats{font-size:12px;line-height:1;background:#492731;color:#fff1c6;padding:3px 9px;height:32px;border-radius:10px;font-variant-numeric:tabular-nums}
+.stats span{display:flex;align-items:center;gap:3px}
+.stats svg{width:24px}
+#board{background:#a4572b;padding:6px;border:3px solid var(--ink);border-radius:16px;box-shadow:inset 0 2px #fbae6a,0 2px #713b28,0 5px var(--ink),0 9px 18px #59273348;overflow:hidden;position:relative}
+#field{width:100%;aspect-ratio:3/4;background:#f7c77f;outline:2px solid var(--edge);border-radius:7px;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
+#queue{position:absolute;right:9px;top:8px;height:25px;line-height:1;pointer-events:none;padding:0 7px;background:var(--ink);color:#ffecb1;border-radius:7px;font-size:14px;letter-spacing:.06em}
+#status{font-size:12px;color:#fff5ca;background:#4b2830f7;border-radius:10px;padding:3px 9px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;line-height:1.16}
+footer button{height:44px;flex:1;font-size:13px}
+footer svg{width:21px}
+#aim{flex:1.42;background:linear-gradient(#f67747,#b83420);color:white;box-shadow:inset 0 2px #ffffff60,0 2px #892b21,0 4px var(--ink)}
+#aim svg{width:30px}
+#aim[aria-pressed=true]{background:var(--teal)}
+#aim:disabled{background:#773f32;color:#ffe4b6;opacity:.95}
+#sound svg{width:24px}
+dialog{width:min(420px,94vw);max-height:91svh;border:3px solid var(--ink);border-radius:19px;color:var(--ink);padding:21px;background:linear-gradient(120deg,#fff0c5,#ffdb94);box-shadow:inset 0 0 0 4px #ffe5ab,inset 0 0 0 6px #c9874f,0 6px var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#281427aa;backdrop-filter:blur(3px)}
+dialog p{font-weight:550;line-height:1.4}
+dialog h2{font-size:26px}
+dialog button{padding:7px 11px;flex:1}
+#towns{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:15px 0}
+#towns button{flex-direction:column;text-align:center;font-size:13px;gap:2px;line-height:1.1;min-height:57px}
+#towns small{font-size:11px}
+[hidden]{display:none!important}
+@keyframes wobble{0%,35%{transform:rotate(0)}10%{transform:rotate(-18deg)}22%{transform:rotate(13deg)}50%{transform:rotate(-6deg)}100%{transform:translateY(54px) rotate(35deg);opacity:0}}
+@keyframes shake{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+@keyframes squeeze{45%{transform:translateX(15px) rotate(9deg)}}
+@keyframes poof{50%{transform:translateY(-10px)}}
+@keyframes fade{0%,55%{opacity:1}100%{opacity:0}}
+@keyframes cheer{100%{transform:translateY(-58px);opacity:0}}
+@keyframes drop{from{transform:translateY(-195px) rotate(100deg)}to{opacity:0}}
+@keyframes toss{to{transform:translate(45px,-86px) rotate(-140deg);opacity:0}}
+@keyframes flee{to{transform:translateX(-900px)}}
+#actors .wobble,.ring,.poof,.squeeze,.stars,.flash,.drop,.cheer,.flight,.toss,.flee{transform-origin:center;transform-box:fill-box;animation:wobble .64s both}
+.ring{animation:shake .13s 4}.poof{animation:poof .25s}.squeeze{animation:squeeze .22s}.stars,.flash{animation:fade .55s both}.stars{paint-order:stroke;stroke:#623632;stroke-width:5px}.drop{animation:drop .29s both}.cheer{animation:cheer .6s both}.flight{animation:fade var(--flight,.35s) both}.toss{animation:toss .45s both}.flee{animation:flee .5s both}
+@media(min-width:600px) and (min-height:750px){
+ main{width:min(98vw,660px,calc((var(--vh) - 228px)*.75));gap:10px}
+ #levels,#status,.stats,footer button{font-size:15px}
+ #status{min-height:46px}
+}
+@media(max-height:720px),(max-width:365px){
+ main{gap:6px;padding:3px 0 8px;width:min(98vw,calc((var(--vh) - 189px)*.75))}
+ #board{padding:4px;border-width:2px}
+ .stats{height:28px;font-size:11px;padding:2px 5px;gap:3px}
+ .stats svg{width:20px}
+ #levels{font-size:12px;padding:2px 4px}
+ h1{font-size:20px}
+ #status{font-size:11px;min-height:43px;padding:2px 4px}
+ footer button{height:40px;font-size:12px}
+ footer svg{display:none}
+ #sound svg,#aim svg{display:block;width:21px}
+ #help,#sound{width:38px}
+}
+@media(orientation:landscape) and (max-height:720px) and (min-width:515px){
+ main{width:min(97%,calc(var(--vh)*.75 + 385px));min-width:0;grid-template-columns:minmax(0,1fr) minmax(235px,43%);grid-template-rows:auto auto auto auto;gap:10px 14px;align-items:center;justify-content:center;padding:5px 0 10px}
+ #board{grid-row:1/5;grid-column:1;width:min(100%,calc((var(--vh) - 13px)*.75));justify-self:end}
+ header{align-self:end;display:grid;grid-template-columns:1fr 42px}
+ h1{font-size:29px;grid-column:1/-1;text-align:center;margin-bottom:10px}
+ .stats{align-self:start;flex-wrap:wrap;height:auto;justify-content:space-around;min-height:38px;padding:7px}
+ #status{font-size:13px;min-height:55px}
+ footer{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-self:start}
+ footer button,#sound{width:100%;height:42px}
+}
+@media(orientation:landscape) and (max-height:360px){h1{display:none}main{gap:8px}#status{font-size:12px}}
+#paws,#actors,#focus,#tiles{pointer-events:none}
+#field{touch-action:none}
+#paws{opacity:.48}
+#focus{animation:glow 1.15s infinite ease-in-out}
+@keyframes glow{0%,100%{opacity:.38}50%{opacity:1}}
+.stats .tally{flex-direction:column;gap:1px;line-height:1}
+.tally small{font-size:.82em;color:#ffd37c;font-weight:750}
+#status{cursor:default;touch-action:manipulation}
+#status.teaching{background:#144f52;cursor:pointer;color:#fff5d9}
+#status.teaching:after{content:'›';font-size:20px;margin-left:9px}
+#daily{width:100%;margin:12px 0 6px;padding:9px;display:flex;flex-wrap:wrap}
+#daily small{font-size:12px}
+#towns{margin:10px 0}
+#towns button{min-height:48px;padding:6px 2px}
+#towns small{font-size:10px}
+#recap{display:block;max-width:100%;max-height:40svh;margin:12px auto;border-radius:12px}
+#buttons{flex-wrap:wrap}
+#buttons button{font-size:14px}
+#medals{color:#ac481b;font-size:28px;letter-spacing:.12em}
+#shareNote{font-size:12px}
+@media(max-width:355px){#levels{font-size:11px}.stats{font-size:10px}#buttons button{font-size:12px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){#focus{animation:none}}
+</style>
+</head>
+<body>
+<!-- SCENE -->
+<main>
+<header><h1>Roundup</h1><button id="levels" aria-label="Choose town"></button><button id="help" aria-label="How to play">?</button></header>
+<div class="stats"><span id="home"></span><span id="flock"></span><span class="tally"><b id="steps"></b><small id="stepPar"></small></span><span class="tally"><b id="trips"></b><small id="tripPar"></small></span></div>
+<div id="board"><svg id="field" role="img" aria-label="Roundup town. Tap a clear row or column, or swipe." viewBox="0 0 900 1200">
+<g id="tiles"></g><g id="paws"></g><g id="actors"></g><g id="focus"></g></svg></div>
+<div id="status" role="status"></div>
+<footer><button id="undo" aria-label="Undo"></button><button id="retry" aria-label="Restart"></button><button id="aim" aria-label="Aim dart"></button><button id="sound" aria-label="Toggle sound"></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><h2 id="title"></h2><div id="copy"></div><div class="line" id="buttons"></div></dialog>
+<script>
+/* BUNDLE */
+</script>
+</body>
+</html>
