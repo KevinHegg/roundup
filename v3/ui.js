@@ -98,7 +98,7 @@ function finish(){
   '<b>'+l.starts.length+' sheep home in '+s.t+' steps on '+s.trips+(s.trips===1?' trip.':' trips.')+'</b>'+
   '<div>Par '+par.steps+' steps · '+par.trips+' trip'+(improved?' · New best!':'')+'</div>'+
   '<canvas id="recap" width="1200" height="1040" aria-label="Route and score"></canvas><div id="shareNote">'+
-  (stars<3?'For three stars, finish in under '+par.steps+' steps on one trip.':'Three stars earned!')+'</div>',
+  (stars<3?'★★★ · Under '+par.steps+' steps in one trip.':'Three stars earned!')+'</div>',
   [['Replay',()=>start(n,daily)],['Share',()=>share(),true],[last?'Towns':'Next town',last?()=>{start(n);menu()}:()=>start(n+1)]]);
  share=makeRecap();
 }

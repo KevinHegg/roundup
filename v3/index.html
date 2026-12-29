@@ -103,7 +103,7 @@ dialog button{padding:7px 11px;flex:1}
 #buttons{flex-wrap:wrap}
 #buttons button{font-size:14px}
 #medals{color:#ac481b;font-size:28px;letter-spacing:.12em}
-#shareNote{font-size:12px}
+#shareNote{font-size:12px;margin:10px 0 13px;line-height:1.35}
 @media(max-width:355px){#levels{font-size:11px}.stats{font-size:10px}#buttons button{font-size:12px;padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){#focus{animation:none}}
 </style>
@@ -1073,7 +1073,7 @@ function finish(){
   '<b>'+l.starts.length+' sheep home in '+s.t+' steps on '+s.trips+(s.trips===1?' trip.':' trips.')+'</b>'+
   '<div>Par '+par.steps+' steps · '+par.trips+' trip'+(improved?' · New best!':'')+'</div>'+
   '<canvas id="recap" width="1200" height="1040" aria-label="Route and score"></canvas><div id="shareNote">'+
-  (stars<3?'For three stars, finish in under '+par.steps+' steps on one trip.':'Three stars earned!')+'</div>',
+  (stars<3?'★★★ · Under '+par.steps+' steps in one trip.':'Three stars earned!')+'</div>',
   [['Replay',()=>start(n,daily)],['Share',()=>share(),true],[last?'Towns':'Next town',last?()=>{start(n);menu()}:()=>start(n+1)]]);
  share=makeRecap();
 }
