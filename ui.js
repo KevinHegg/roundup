@@ -37,8 +37,9 @@ function message(t=''){
  clearTimeout(noticeTimer);$('#notice').hidden=!t;$('#notice').textContent=t;
  if(t)noticeTimer=setTimeout(()=>message(),1850);
 }
+let pointer=null;
 function start(i){
- version++;n=i;l=levels[i];s=initial(l);historyStack=[];busy=false;end=null;armed=false;aim=-1;
+ version++;pointer=null;n=i;l=levels[i];s=initial(l);historyStack=[];busy=false;end=null;armed=false;aim=-1;
  modal.close();message();render();
 }
 function undo(){
@@ -54,7 +55,7 @@ function renderHud(){
  $('#flock').innerHTML=svg(sheep())+s.tail.length+'/'+(s.loose.length+s.tail.length);
  $('#steps').textContent=historyStack.length;
  $('#darts').innerHTML=Array.from({length:l.darts},(_,i)=>svg(i<s.darts?dart:'<g opacity=".19">'+dart+'</g>')).join('')||'–';
- $('#darts').setAttribute('aria-label',s.darts+' darts remaining');
+ $('#darts').setAttribute('aria-label',s.darts+(s.darts===1?' dart remaining':' darts remaining'));
  $('#gun').hidden=!l.darts;$('#guide').hidden=!!l.darts;
  $('#aim').disabled=!s.darts||busy||!!end;
  $('#aim').innerHTML=armed?'Cancel':svg(dart)+(l.darts?(s.darts?'Aim':'Out of darts'):'Darts from L3');
@@ -177,7 +178,7 @@ function finish(){
 modal.oncancel=e=>{if(end)e.preventDefault()};
 $('#help').onclick=()=>{
  if(end||busy)return;
- show('How to play','<p>Walk onto every sheep and reach the striped corral. Tap an arrow, swipe the board or use the arrow keys. Each sheep follows one step behind. You can enter the last sheep’s cell as it leaves.</p><p><b>From level 3</b> · Tap Aim, choose a direction, then Fire. The dog stays put while the flock advances and bunches up. The first thing in the way takes the hit. A sheep just blinks.</p><p>Switches and plates toggle the latch. A dog, sheep or barrel on the plate holds the gate open. Roll barrels one cell to cover mud or gaps.</p><p>A bonk reverses the coyote. The rail bell shifts the train one beat in the marked direction. Keep the whole flock off the rails when the train arrives.</p><p><b>Keys</b> · A to aim or cancel, Space to fire, Z to undo, R to restart.</p>',[['Got it',()=>{}]]);
+ show('How to play','<p>Walk onto every sheep and reach the striped corral. Tap an arrow, swipe the board or use the arrow keys. Each sheep follows one step behind. You can enter the last sheep’s cell as it leaves.</p><p><b>From level 3</b> · Tap Aim, choose a direction, then Fire. The dog stays put while the flock advances and bunches up. The dart stops at the first obstacle or target. A sheep just blinks.</p><p>Switches and plates toggle the latch. A dog, sheep or barrel on the plate holds the gate open. Roll barrels one cell to cover mud or gaps.</p><p>A bonk reverses the coyote. The rail bell shifts the train one beat in the marked direction. Keep the whole flock off the rails when the train arrives.</p><p><b>Keys</b> · A to aim or cancel, Space to fire, Z to undo, R to restart.</p>',[['Got it',()=>{}]]);
 };
 $('#undo').onclick=undo;$('#retry').onclick=()=>start(n);$('#aim').onclick=aimMode;$('#fire').onclick=fire;
 document.addEventListener('keydown',e=>{
@@ -188,11 +189,14 @@ document.addEventListener('keydown',e=>{
  if(k==='z')undo();else if(k==='r')start(n);else if(k==='a'||(k==='escape'&&armed))aimMode();
  else if(k===' '&&armed){e.preventDefault();fire()}
 });
-let pointer;
-field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);pointer=[e.clientX,e.clientY]};
-field.onpointercancel=()=>pointer=null;
+field.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||busy||end)return;
+ field.setPointerCapture(e.pointerId);
+ pointer=[e.clientX,e.clientY,e.pointerId];
+};
+field.onpointercancel=field.onlostpointercapture=e=>{if(pointer?.[2]===e.pointerId)pointer=null};
 field.onpointerup=e=>{
- if(!pointer)return;
+ if(!pointer||pointer[2]!==e.pointerId)return;
  const b=field.getBoundingClientRect();
  let dx=e.clientX-pointer[0],dy=e.clientY-pointer[1];pointer=null;
  if(Math.hypot(dx,dy)<13){
