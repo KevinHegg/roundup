@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Roundup · browser playtest</title>
+<style>body{background:#24212e;color:#fff;font:15px system-ui;display:flex;gap:20px}iframe{border:0;width:390px;height:844px}pre{font:14px monospace}</style>
+<iframe title="Test game"></iframe>
+<article><h2>Live browser checks</h2><p>Rapid key bursts at 12 ms intervals. Each route runs through the actual input queue.</p>
+<button id="run">Run every town</button> <button id="burst">Input test</button>
+<pre></pre></article>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('pre');
+const pause=t=>new Promise(r=>setTimeout(r,t));
+const log=t=>out.textContent+=t+'\n';
+const check=(v,reason)=>{if(!v)throw Error(reason)};
+const page=()=>frame.contentDocument;
+const get=q=>page().querySelector(q);
+const click=q=>get(q).click();
+async function until(fn,ms=22000){
+ const start=performance.now();
+ while(!fn()){if(performance.now()-start>ms)throw Error('timeout at '+get('#levels')?.textContent+' '+get('#steps')?.textContent+' '+get('#status')?.textContent);await pause(40)}
+}
+async function burst(moves){
+ for(const c of moves){
+  const key={U:'ArrowUp',R:'d',D:'ArrowDown',L:'a',Z:'z',' ':' '}[c];
+  for(const type of ['keydown','keyup'])page().dispatchEvent(new KeyboardEvent(type,{key,bubbles:true,cancelable:true}));
+  await pause(12);
+ }
+}
+async function select(i){
+ click('#levels');await until(()=>get('#towns'));click('#towns button:nth-child('+(i+1)+')');click('#retry');await pause(60)
+}
+async function test(all){
+ out.textContent='';
+ for(const b of document.querySelectorAll('button'))b.disabled=true;
+ try{
+  const routes=await (await fetch('./results.json?test='+Date.now())).json();
+  if(!get('#sound').matches('[aria-pressed=false]'))click('#sound');
+  const initial=page().defaultView.localStorage.getItem('roundup-v2');
+  await select(0);
+  const fast='DRUL'.repeat(10);
+  await burst(fast);
+  check(get('#status').textContent.includes('Queued'),'missing buffer');
+  await until(()=>get('#steps').textContent==='40 steps');await pause(260);
+  log('Rapid walk · 40 / 40 steps');
+  await select(2);
+  await burst(' RUZDU');
+  await until(()=>get('#steps').textContent==='3 steps');await pause(420);
+  check(get('#steps').textContent==='3 steps','shot queue');
+  log('Shot, walk and undo queue passed');
+  if(all)for(const [i,r] of routes.entries()){
+   await select(i);
+   const seq=r.optimal.path.replace(/[urdl]/g,c=>' '+c.toUpperCase());
+   await burst(seq);
+   await until(()=>get('dialog').open);
+   const final=get('#copy').textContent;
+   check(final.includes('in '+r.optimal.steps+' steps'),final);
+   log((i+1)+' · '+r.name+' · '+r.optimal.steps+' steps ✓');
+   click('#buttons button');await pause(100);
+  }
+  if(initial===null)page().defaultView.localStorage.removeItem('roundup-v2');else page().defaultView.localStorage.setItem('roundup-v2',initial);
+  log('PASS')
+ }catch(err){log('FAIL '+err.message)}
+ finally{for(const b of document.querySelectorAll('button'))b.disabled=false}
+}
+document.querySelector('#run').onclick=()=>test(true);
+document.querySelector('#burst').onclick=()=>test(false);
+frame.src='./index.html?testing='+Date.now();
+</script></html>
