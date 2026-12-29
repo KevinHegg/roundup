@@ -2,17 +2,18 @@ const $=q=>document.querySelector(q), field=$('#field'),actors=$('#actors'),moda
 const svg=a=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+a+'</svg>';
 let n,l,s,aiming=false,historyList=[],best={},message='',messageId,version=0;
 const arrows=['↑','→','↓','←'],names=['north','east','south','west'];
+const testMode=new URLSearchParams(location.search).has('testing');
 const scores='roundup-v2';
-try{best=JSON.parse(localStorage.getItem(scores))||{};muted=localStorage.getItem(scores+'-mute')==='yes'}catch{}
+if(!testMode)try{best=JSON.parse(localStorage.getItem(scores))||{};muted=localStorage.getItem(scores+'-mute')==='yes'}catch{}
 const turnIcon=path('M43 22L15 42L43 63M17 42H59Q94 42 81 71Q73 84 51 83','none',ink,10);
 $('#undo').innerHTML=svg(turnIcon)+'Undo';
 $('#retry').innerHTML=svg(path('M28 38H5V13M9 36Q21 0 59 12A39 39 0 1 1 15 70','none',ink,10))+'Restart';
-$('#sand').innerHTML=Array.from({length:108},(_,i)=>sand(i)).join('');
+$('#tiles').innerHTML=Array.from({length:108},(_,i)=>sand(i)).join('');
 function soundIcon(){
  $('#sound').innerHTML=svg(path('M10 35H30L56 13V87L30 65H10Z',ink)+path(muted?'M69 36L92 64M69 64L92 36':'M67 31Q86 50 67 69M78 16Q110 50 78 84','none',ink,8));
  $('#sound').setAttribute('aria-pressed',String(!muted));
 }
-$('#sound').onclick=()=>{stopAuto();muted=!muted;if(master)master.gain.value=muted?0:.62;unlock();soundIcon();fx(512,384,.14);try{localStorage.setItem(scores+'-mute',muted?'yes':'no')}catch{}};
+$('#sound').onclick=()=>{stopAuto();muted=!muted;if(master)master.gain.value=muted?0:.62;unlock();soundIcon();fx(512,384,.14);if(!testMode)try{localStorage.setItem(scores+'-mute',muted?'yes':'no')}catch{}};
 soundIcon();
 function feedbackLine(){
  const storm=stormInfo(l,s),slide=rockInfo(l,s);
@@ -33,10 +34,10 @@ function feedbackLine(){
 }
 function status(){
  const pending=queue.map(c=>c.d!=null?arrows[c.d]:c.type==='aim'?'◎':c.p!=null?'•':'↶').join(' ');
- let text=aiming?'Tap one of the three lanes to fire. Tap the dog to cancel.':
+ let text=aiming&&!message?'Tap one of the three lanes to fire. Tap the dog to cancel.':
   message||feedbackLine();
  if(pending)text='Queued '+queue.length+'   '+pending.slice(0,21)+(queue.length>11?' …':'');
- else if(auto&&!aiming&&!message)text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap to stop')+' · '+text;
+ else if(auto&&!aiming&&!message)text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
  const bar=$('#status');if(bar.textContent!==text)bar.textContent=text;
 }
 function notice(t='',ms=1600){
@@ -47,7 +48,7 @@ function hud(){
  $('#levels').textContent=(n+1)+' · '+l.name+' ▾';
  $('#home').innerHTML=svg(pen)+'Home '+countBits(s.home)+'/'+l.starts.length;
  $('#flock').innerHTML=svg(sheep())+'Trail '+s.ids.length;
- $('#steps').textContent=s.t+' steps';$('#trips').textContent=s.trips+(s.trips===1?' trip':' trips');
+ $('#steps').textContent=s.t+(s.t===1?' step':' steps');$('#trips').textContent=s.trips+(s.trips===1?' trip':' trips');
  $('#undo').disabled=!historyList.length&&!busy;
  $('#aim').setAttribute('aria-pressed',String(aiming));
  $('#aim').setAttribute('aria-label',aiming?'Cancel aim':'Aim dart');
@@ -77,7 +78,7 @@ function help(){
 }
 function finish(){
  const score=1000-s.t-5*(s.trips-1),improved=!best[n]||score>best[n].score;
- if(improved){best[n]={steps:s.t,trips:s.trips,score};try{localStorage.setItem(scores,JSON.stringify(best))}catch{}}
+ if(improved){best[n]={steps:s.t,trips:s.trips,score};if(!testMode)try{localStorage.setItem(scores,JSON.stringify(best))}catch{}}
  show(n===9?'Last gate closed!':'All tucked in!','<p>'+l.starts.length+' sheep home in '+s.t+' steps on '+s.trips+(s.trips===1?' trip.':' trips.')+'</p><p><b>'+score+' points</b> · '+(improved?'New best!':'Best '+best[n].score)+'</p>',[['Replay',()=>start(n)],[n===9?'Towns':'Next town',n===9?menu:()=>start(n+1)]]);
 }
 modal.oncancel=e=>{if(won(l,s)){e.preventDefault();start(n)}};
@@ -137,7 +138,7 @@ function pump(){
    if(s.darts){aiming=!aiming;notice();draw();hud()}else notice('No darts left');
    continue;
   }
-  if(aiming&&c.d===(s.face+2)%4){notice('No backward shots.');continue}
+  if(aiming&&c.d===(s.face+2)%4){notice('No backward shots. Tap a marked lane.');continue}
   if(!aiming&&c.goal!=null&&!queue.length){
    // Check straight-line geometry only. Moving hazards still tick normally.
    let wall=false;
@@ -165,7 +166,8 @@ function commit({s:next,e}){
  const old=s,token=version;historyList.push(old);s=next;
  if(auto?.goal===s.dog||e.deposit?.length||e.back.length||e.startle||s.draw||e.tangle||won(l,s))stopAuto();
  draw(old,e);hud();feedback(l,old,s,e);
- if(e.back.length)notice('Startled! '+e.back.length+(e.back.length===1?' sheep ran back.':' sheep ran back.'),1450);
+ if(testMode)document.dispatchEvent(new CustomEvent('roundup-step',{detail:letters[e.a]}));
+ if(e.back.length)notice('Startled! '+e.back.length+' sheep ran back.',1450);
  else if(e.deposit?.length)notice(e.deposit.length+' delivered · '+(l.starts.length-countBits(s.home))+' left');
  else if(e.hit?.kind==='barrel'&&old.barrel===s.barrel)notice('The barrel needs an empty square.');
  else if(old.barrel!==s.barrel)notice(covered(l,s)?'Mud covered. Walk across the boards.':'Barrel rolled one square.');

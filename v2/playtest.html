@@ -33,13 +33,14 @@ async function test(all){
  try{
   const routes=await (await fetch('./results.json?test='+Date.now())).json();
   if(!get('#sound').matches('[aria-pressed=false]'))click('#sound');
-  const initial=page().defaultView.localStorage.getItem('roundup-v2');
+  
   await select(0);
+  let walked='';page().addEventListener('roundup-step',e=>walked+=e.detail);
   const fast='DRUL'.repeat(10);
   await burst(fast);
   check(get('#status').textContent.includes('Queued'),'missing buffer');
   await until(()=>get('#steps').textContent==='40 steps');await pause(260);
-  log('Rapid walk · 40 / 40 steps');
+  check(walked===fast,'move order '+walked);log('Rapid walk · 40 / 40 steps in exact order');
   await select(2);
   await burst(' RUZDU');
   await until(()=>get('#steps').textContent==='3 steps');await pause(420);
@@ -47,15 +48,15 @@ async function test(all){
   log('Shot, walk and undo queue passed');
   if(all)for(const [i,r] of routes.entries()){
    await select(i);
-   const seq=r.optimal.path.replace(/[urdl]/g,c=>' '+c.toUpperCase());
+   walked='';const seq=r.optimal.path.replace(/[urdl]/g,c=>' '+c.toUpperCase());
    await burst(seq);
    await until(()=>get('dialog').open);
-   const final=get('#copy').textContent;
+   check(walked===r.optimal.path,'route differs '+walked);const final=get('#copy').textContent;
    check(final.includes('in '+r.optimal.steps+' steps'),final);
    log((i+1)+' · '+r.name+' · '+r.optimal.steps+' steps ✓');
    click('#buttons button');await pause(100);
   }
-  if(initial===null)page().defaultView.localStorage.removeItem('roundup-v2');else page().defaultView.localStorage.setItem('roundup-v2',initial);
+  
   log('PASS')
  }catch(err){log('FAIL '+err.message)}
  finally{for(const b of document.querySelectorAll('button'))b.disabled=false}

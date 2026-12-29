@@ -56,12 +56,12 @@ dialog button{padding:7px 11px;flex:1}
 #actors .wobble,.ring,.poof,.squeeze,.stars,.flash,.drop,.cheer,.flight,.toss,.flee{transform-origin:center;transform-box:fill-box;animation:wobble .64s both}
 .ring{animation:shake .13s 4}.poof{animation:poof .25s}.squeeze{animation:squeeze .22s}.stars,.flash{animation:fade .55s both}.stars{paint-order:stroke;stroke:#623632;stroke-width:5px}.drop{animation:drop .29s both}.cheer{animation:cheer .6s both}.flight{animation:fade .35s both}.toss{animation:toss .45s both}.flee{animation:flee .5s both}
 @media(min-width:600px) and (min-height:750px){
- main{width:min(98vw,660px,calc((var(--vh) - 200px)*.75));gap:10px}
+ main{width:min(98vw,660px,calc((var(--vh) - 218px)*.75));gap:10px}
  #levels,#status,.stats,footer button{font-size:15px}
  #status{min-height:41px}
 }
 @media(max-height:720px),(max-width:365px){
- main{gap:6px;padding:3px 0 8px;width:min(98vw,calc((var(--vh) - 149px)*.75))}
+ main{gap:6px;padding:3px 0 8px;width:min(98vw,calc((var(--vh) - 164px)*.75))}
  #board{padding:4px;border-width:2px}
  .stats{height:28px;font-size:11px;padding:2px 5px;gap:3px}
  .stats svg{width:20px}
@@ -92,7 +92,7 @@ dialog button{padding:7px 11px;flex:1}
 <header><h1>Roundup</h1><button id="levels" aria-label="Choose town"></button><button id="help" aria-label="How to play">?</button></header>
 <div class="stats"><span id="home"></span><span id="flock"></span><span id="steps"></span><span id="trips"></span></div>
 <div id="board"><svg id="field" role="img" aria-label="Roundup town. Tap a clear row or column, or swipe." viewBox="0 0 900 1200">
-<g id="sand"></g><g id="actors"></g></svg></div>
+<g id="tiles"></g><g id="actors"></g></svg></div>
 <div id="status" role="status"></div>
 <footer><button id="undo" aria-label="Undo"></button><button id="retry" aria-label="Restart"></button><button id="aim" aria-label="Aim dart"></button><button id="sound" aria-label="Toggle sound"></button></footer>
 </main>

@@ -110,7 +110,7 @@ function draw(prev=s,e={}){
  }
  if(s.wolf>=0)a+=slideCell(s.wolf,prev.wolf,coyote().replaceAll('#e28642','#8792ae').replaceAll('#db763b','#52667d').replaceAll('#b45735','#454568')+badge(18,19,2-s.t%2));
  if(s.weed>=0)a+=slideCell(s.weed,prev.weed,shrink(weed,.78)+badge(83,79,s.rest||2-s.t%2,s.rest?turq:wood),true);
- const blink=p=>e.hit?.p===p&&e.hit.kind==='sheep';
+ const blink=p=>e.hit?.kind==='sheep'&&e.hit.p===p;
  l.starts.forEach((p,i)=>{
   if(!loose(s,i))return;
   const back=e.back?.find(x=>x.id===i);
