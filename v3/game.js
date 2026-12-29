@@ -40,7 +40,7 @@ function block(l,s,d){
  if(p<0)return 'Town boundary';
  if(p===s.barrel&&!covered(l,s))return rollTo(l,s,d)<0?'Barrel needs an empty square':'';
  if(mud(l,s,p)&&p!==s.barrel)return 'Mud blocks the lane';
- if(solid(l,s,p))return l.map[p]==='G'?'Gate shut · brass plate opens it':l.map[p]==='M'?'The gunslinger blocks this lane':'Lane blocked';
+ if(solid(l,s,p))return l.map[p]==='G'?(l.plate<0?'Gate shut · shoot the switch':'Gate shut · weight on brass opens it'):l.map[p]==='M'?'The gunslinger blocks this lane':'Lane blocked';
  return '';
 }
 function ray(l,s,d){

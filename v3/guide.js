@@ -16,19 +16,19 @@ const lessons={
  bell:'Rail bell · Shoot it to advance the train one beat.',
  coyote:'Coyote · Guard your tail. A dart reverses its patrol.',
  wolf:'Wolf · It hunts every other step. Dart it to chase it off.',
- weed:'Tumbleweed · Dart it for a five-step pause.',
+ weed:'Tumbleweed · Tangles sheep for two steps. Dart to pause.',
  stuck:'Tangled · Walk two steps to free this sheep.',
  gun:'Gunslinger · Cross his gaze and he fires next step.',
  hat:'Hat · Shoot it to open his lane for four steps.',
  sight:'Sight line · His dart sends the first sheep back.',
- valve:'Valve · Shoot it to dry all mud for six steps.',
+ valve:'Valve · Shoot it to dry the mud for 6 steps.',
  storm:'Lightning · Move sheep off the shadow before zero.',
  wet:'Rain · The wet square becomes mud at the strike.',
- chute:'Rockslide · A rock on brass holds the gate open.',
+ chute:'Rockslide · The numbered rock can hold brass down.',
  rock:'Boulder · Go around it. It stays where it lands.',
  crossing:'Covered mud · Cross on the barrel from any side.',
  patrol:'Patrol · Time your crossing for the last sheep.',
- bounce:'Bounce · Numbers show the next three rolls.',
+ bounce:'Rolls · Three dots trace the bounce. Dart to pause for five.',
  hunt:'Wolf track · The dot shows its next step.',
  boards:'Dry crossing · Get through before the timer runs out.'
 };
@@ -63,6 +63,10 @@ function elements(p){
  return items;
 }
 function description(key){
+ if(key==='stray'&&!n&&!s.t)return 'Sheep · Tap the one straight above you to lead it.';
+ if(key==='barrel'&&!l.darts)return 'Barrel · Push it onto mud to make a path.';
+ if(key==='gate'&&l.rocks)return 'Striped gate · Let the rock land on brass to open it.';
+ if(key==='boards')return 'Dry crossing · Walk through within '+s.dry+' steps.';
  if(key==='mud'&&l.valve!=null)return 'Mud · Shoot the water tower for six dry steps.';
  if(key==='mud'&&l.barrel<0)return 'Mud · Skirt the puddle. You cannot step in it.';
  if(key==='gate'&&l.plate<0)return 'Gate · Shoot the red switch to open this shortcut.';
@@ -81,7 +85,7 @@ function teach(){
  const cells=new Map();
  for(let p=0;p<W*H;p++)for(const kind of elements(p))if(!seen.has(kind)&&!cells.has(kind))cells.set(kind,p);
  const first=[['stray','home','dog'],['barrel','mud'],['switch','plate','gate'],['rail','bell'],['coyote','patrol'],['wolf','hunt'],['weed','bounce'],['gun','hat','sight'],['valve','storm','wet'],['chute','plate'],['chute','coyote','plate']][n];
- const kind=[...first,...priority].find(k=>cells.has(k));
+ const kind=['storm','wet','stuck','boards',...first,...priority].find(k=>cells.has(k));
  if(kind)pointOut({kind,p:cells.get(kind)});
 }
 function dismiss(){

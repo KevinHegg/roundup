@@ -44,7 +44,7 @@ async function test(all){
   if(get('dialog').open)click('#buttons button');
   click('#retry');await select(2);
   let walked='';page().addEventListener('roundup-step',e=>walked+=e.detail);
-  check(get('#status').textContent.includes('switch')&&get('#focus').children.length,'first lesson');
+  check(get('#focus').children.length,'first lesson');
   tap(1,0);await until(()=>steps()===6,4500);
   check(walked==='UUUUUU','destination '+walked);log('Destination · full six-cell walk');
   click('#retry');tap(1,0);await until(()=>steps()===2);tap(1,6);await pause(810);
@@ -75,6 +75,9 @@ async function test(all){
   await burst(fast);
   await until(()=>steps()===40);await pause(260);
   check(walked===fast,'move order '+walked);log('Arrows and WASD · 40 / 40 in order');
+  click('#retry');tap(1,1);await until(()=>steps()===8,4800);
+  check(get('#flock').textContent.includes('Trail 1'),'first destination');
+  log('First town · one tap collected a sheep eight cells away');
   if(all)for(const [i,r] of routes.entries()){
    await select(i);
    walked='';let count=0;
@@ -96,9 +99,18 @@ async function test(all){
    log(r.level+' · '+r.name+' · '+r.optimal.steps+' steps ✓');
    click('#buttons button');await pause(100);
   }
-  click('#levels');await until(()=>get('#daily'));const title=get('#daily').textContent.split(' · ')[1];
-  click('#daily');check(get('#levels').textContent.startsWith('Daily'),'daily');
-  log('Daily selection and par loaded');
+  click('#levels');await until(()=>get('#daily'));
+  const dailyText=get('#daily').textContent;
+  click('#daily');check(get('#levels').textContent.startsWith('Daily')&&dailyText.includes(get('#stepPar').textContent),'daily');
+  const dayName=get('#levels').textContent;
+  click('#levels');await until(()=>get('#daily'));click('#daily');
+  check(dayName===get('#levels').textContent,'seed mismatch');log('Daily selection and par match on repeat');
+  if(all){
+   const day=routes.find(r=>dayName.includes(r.name));
+   await burst(day.noShot.path);await until(()=>get('dialog').open);
+   check(get('#recap')&&get('#copy').textContent.includes('in '+day.noShot.steps+' steps'),'daily recap');
+   log('Daily complete · route image rendered');
+  }
   log('PASS')
  }catch(err){log('FAIL '+err.message)}
  finally{for(const b of document.querySelectorAll('button'))b.disabled=false}

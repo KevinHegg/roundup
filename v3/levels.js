@@ -20,7 +20,7 @@ town('First roundup','Tap along a clear lane. Tap again to stop. Hold an object 
 'H.#...#..',
 '..###..#.',
 '....S....',
-'.#..#..H.',
+'#...#..H.',
 '.D..#....',
 '...#..#..',
 '.H......#'],{face:1}),

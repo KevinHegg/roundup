@@ -15,6 +15,7 @@ function soundIcon(){
 }
 $('#sound').onclick=()=>{stopAuto();muted=!muted;if(master)master.gain.value=muted?0:.62;unlock();soundIcon();fx(512,384,.14);if(!testMode)try{localStorage.setItem(scores+'-mute',muted?'yes':'no')}catch{}};
 soundIcon();
+function looseSheep(){return l.starts.some((_,i)=>loose(s,i))}
 function feedbackLine(){
  const storm=stormInfo(l,s),slide=rockInfo(l,s);
  if(s.draw)return 'Draw! A rubber dart flies along the dots next step.';
@@ -29,19 +30,19 @@ function feedbackLine(){
  if(s.ids.length&&!l.starts.some((_,i)=>loose(s,i)))return 'Enter the corral from any side to deliver.';
  if(!s.t)return l.tip;
  if(s.dog===l.home&&!s.ids.length)return 'These sheep stay home. Head out for the others.';
- if(n===0)return l.tip;
+ if(n>=4&&s.ids.length>=2&&looseSheep())return 'One trip saves steps. Deliver now to shorten the exposed tail.';
  return l.tip;
 }
 let daily='';
 function status(){
  const hazard=s.draw||stormInfo(l,s)?.in<=2||rockInfo(l,s)?.in<=2;
  let text=feedbackLine(),card=false;
- if(lesson&&(!hazard||lesson.manual||["storm","wet","chute"].includes(lesson.kind))&&!aiming&&!auto&&!queue.length&&!message){
+ if(lesson&&(lesson.manual||!hazard&&!s.hat&&(!s.dry||lesson.kind==='boards')&&!s.rest||["storm","wet","chute"].includes(lesson.kind))&&!aiming&&!auto&&!queue.length&&!message){
   text=description(lesson.kind);card=true;
  }else if(aiming)text=message||'Tap a marked lane to fire or tap the dog to cancel.';
  else if(queue.length)text='Queued '+queue.length+'   '+queue.slice(0,10).map(c=>c.type==='undo'?'↶':c.shot?'◎':arrows[c.d]||'•').join(' ');
  else if(auto&&!hazard)text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap anywhere to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
- else if(message&&!hazard)text=message;
+ else if(message&&(!hazard||message.startsWith('Startled')))text=message;
  const bar=$('#status');bar.className=card?'teaching':'';
  if(bar.textContent!==text)bar.textContent=text;
  $('#focus').style.display=card?'':'none';
@@ -92,7 +93,7 @@ function finish(){
  if(improved){best[key]={steps:s.t,trips:s.trips,stars};if(!testMode)try{localStorage.setItem(scores,JSON.stringify(best))}catch{}}
  const last=n===levels.length-1||daily;
  let share;
- show(daily?'Daily trail complete':last?'All towns home!':'All tucked in!',
+ show(daily?'Daily trail complete':last?'Last gate closed!':'All tucked in!',
   '<div id="medals">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>'+
   '<b>'+l.starts.length+' sheep home in '+s.t+' steps on '+s.trips+(s.trips===1?' trip.':' trips.')+'</b>'+
   '<div>Par '+par.steps+' steps · '+par.trips+' trip'+(improved?' · New best!':'')+'</div>'+

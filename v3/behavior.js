@@ -34,3 +34,19 @@ set(9,{dog:66});step('l');assert.equal(s.dry,6);assert(!mud(l,s,58));
 set(9,{dog:40,ids:[0],tail:[41],stuck:[0],t:7});let e=step('L');assert.equal(e.back[0].why,'storm');assert(mud(l,s,39));
 set(11,{t:19,fallen:1});step('L');assert(rock(l,s,40));assert(isOpen(l,s));
 console.log('Behavior checks passed');
+set(4,{dog:29});step('R');assert.equal(s.dog,30);
+set(9,{dog:66});step('L');assert.equal(s.dog,65);
+set(8,{dog:60});assert.equal(turn(l,s,0),null);
+set(8,{dog:59});step('r');assert(isOpen(l,s));
+set(8,{dog:65});step('u');step('U');step('U');assert.equal(s.muddy,1);
+set(10,{t:11});step('L');assert(isOpen(l,s));assert(rock(l,s,42));
+const {dailyIndex,starsFor}=new Function(fs.readFileSync('levels.js','utf8')+';return {dailyIndex,starsFor}')();
+const choice=dailyIndex('2026-12-29');
+assert.equal(dailyIndex('2026-12-29'),choice);assert(choice>=0&&choice<levels.length);
+for(let par of require('./results.json').map(r=>r.par)){
+ assert.equal(starsFor({t:par.steps-1,trips:1},par),3);
+ assert.equal(starsFor({t:par.steps,trips:1},par),2);
+ assert.equal(starsFor({t:par.steps-1,trips:2},par),2);
+ assert.equal(starsFor({t:par.steps+1,trips:1},par),1);
+}
+console.log('Walkable controls, competing targets, canyon, daily and star tiers passed');

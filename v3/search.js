@@ -72,12 +72,18 @@ function solve(l,{start=initial(l),ignoreTailHits=false,order,onlyHit=null,solo=
  while(heap.data.length){
   let {s,path,k,index,g}=heap.pop();
   if(best.get(k)!==g)continue;
-  if(won(l,s)&&onlyHit&&s.darts===l.darts)continue;
+  if(won(l,s)&&onlyHit&&!index)continue;
   if(won(l,s))return {steps:g,trips:s.trips,path,nodes};
   if(++nodes>limit)return {limit,nodes};
   for(let a=0;a<(noDarts||!s.darts?4:8);a++){
    const r=turn(l,s,a,ignoreTailHits);if(!r||onlyHit&&r.e.hit&&r.e.hit.kind!==onlyHit||oneTrip&&r.s.trips&&!won(l,r.s)||order&&(r.e.back.length||r.e.tangle||r.e.startle))continue;
    let j=index;
+   if(onlyHit&&r.s.darts<l.darts){
+    if(onlyHit==='barrel'&&r.s.dog===r.s.barrel&&covered(l,r.s)||
+       onlyHit==='switch'&&r.s.dog===l.gate&&r.s.latch||
+       onlyHit==='hat'&&r.s.dog===l.gun&&s.hat)j=1;
+   }
+   if(onlyHit==='barrel'&&r.e.hit&&!covered(l,r.s))continue;
    if(order&&r.e.collect!=null){
     const id=r.e.collect;
     if(order.indexOf(id)>=index){

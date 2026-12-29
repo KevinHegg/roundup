@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const code=['levels','game','search'].map(x=>fs.readFileSync(x+'.js','utf8')).join('\n');
-const {townNumber,levels,turn,initial,solve,replay,permutations,dist,grid,solid,rollTo,mud,ray,card,weedPath,wolfStep,isOpen}=
- new Function(code+';return {townNumber,levels,turn,initial,solve,replay,permutations,dist,grid,solid,rollTo,mud,ray,card,weedPath,wolfStep,isOpen}')();
+const {townNumber,levels,turn,letters,initial,solve,replay,permutations,dist,grid,solid,rollTo,mud,ray,card,weedPath,wolfStep,isOpen}=
+ new Function(code+';return {townNumber,levels,turn,letters,initial,solve,replay,permutations,dist,grid,solid,rollTo,mud,ray,card,weedPath,wolfStep,isOpen}')();
 function terrainChecks(l){
  // Conservatively remove all projected blocks and the gate. Check the
  // remaining floor for every barrel placement, even pushes from nowhere.
@@ -43,7 +43,21 @@ for(const [i,l] of levels.entries()){
    if(solo)assert.ok(report.deposits.every(x=>x===1));
    return r.path;
   };
-  paths.push({order:order.join(''),batch:test(false),separate:test(true)});
+  // Also aim for these sheep without accounting for follower hits. Replay
+  // until the first actual loss or tangle, then solve from that exact state.
+  const careless=solve(l,{order,noDarts:true,ignoreTailHits:true,prefer:2});
+  assert(careless.path);
+  let state=initial(l),prefix='',hazard='';
+  for(const c of careless.path){
+   const r=turn(l,state,letters.indexOf(c));assert(r);
+   prefix+=c;state=r.s;
+   hazard=r.e.back[0]?.why||(r.e.tangle?'tumbleweed':'');
+   if(hazard)break;
+  }
+  const rescue=solve(l,{start:state,noDarts:true,prefer:2,limit:140000});
+  assert(rescue.path!=null);replay(l,prefix+rescue.path);
+  paths.push({order:order.join(''),batch:test(false),separate:test(true),
+    recovery:hazard?{hazard,prefix,finish:rescue.path}:null});
  }
  const worst=paths.reduce((a,b)=>a.batch.length>b.batch.length?a:b);
  const par={steps:single.steps+(i<4?4:i<7?3:2),trips:single.trips};

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Roundup · Ten towns</title>
+<title>Roundup · The daily trail</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#41232b;--paper:#ffe5ae;--teal:#166964;--red:#bb4128;--edge:#713b23;--safe:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));--vh:calc(100svh - var(--safe))}
@@ -46,8 +46,8 @@ dialog button{padding:7px 11px;flex:1}
 [hidden]{display:none!important}
 @keyframes wobble{0%,35%{transform:rotate(0)}10%{transform:rotate(-18deg)}22%{transform:rotate(13deg)}50%{transform:rotate(-6deg)}100%{transform:translateY(54px) rotate(35deg);opacity:0}}
 @keyframes shake{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
-@keyframes squeeze{45%{transform:translateX(21px) scale(.58,1.08)}}
-@keyframes poof{50%{transform:scale(1.3)}}
+@keyframes squeeze{45%{transform:translateX(15px) rotate(9deg)}}
+@keyframes poof{50%{transform:translateY(-10px)}}
 @keyframes fade{0%,55%{opacity:1}100%{opacity:0}}
 @keyframes cheer{100%{transform:translateY(-58px);opacity:0}}
 @keyframes drop{from{transform:translateY(-195px) rotate(100deg)}to{opacity:0}}
@@ -84,6 +84,28 @@ dialog button{padding:7px 11px;flex:1}
  footer button,#sound{width:100%;height:42px}
 }
 @media(orientation:landscape) and (max-height:360px){h1{display:none}main{gap:8px}#status{font-size:12px}}
+#paws,#actors,#focus,#tiles{pointer-events:none}
+#field{touch-action:none}
+#paws{opacity:.48}
+#focus{animation:glow 1.15s infinite ease-in-out}
+@keyframes glow{0%,100%{opacity:.38}50%{opacity:1}}
+.stats .tally{flex-direction:column;gap:1px;line-height:1}
+.tally small{font-size:.82em;color:#ffd37c;font-weight:750}
+#status{cursor:default;touch-action:manipulation}
+#status.teaching{background:#144f52;cursor:pointer;color:#fff5d9}
+#status.teaching:after{content:'›';font-size:20px;margin-left:9px}
+#daily{width:100%;margin:12px 0 6px;padding:9px;display:flex;flex-wrap:wrap}
+#daily small{font-size:12px}
+#towns{margin:10px 0}
+#towns button{min-height:48px;padding:6px 2px}
+#towns small{font-size:10px}
+#recap{display:block;max-width:100%;max-height:40svh;margin:12px auto;border-radius:12px}
+#buttons{flex-wrap:wrap}
+#buttons button{font-size:14px}
+#medals{color:#ac481b;font-size:28px;letter-spacing:.12em}
+#shareNote{font-size:12px}
+@media(max-width:355px){#levels{font-size:11px}.stats{font-size:10px}#buttons button{font-size:12px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){#focus{animation:none}}
 </style>
 </head>
 <body>
@@ -108,9 +130,9 @@ dialog button{padding:7px 11px;flex:1}
 
 <main>
 <header><h1>Roundup</h1><button id="levels" aria-label="Choose town"></button><button id="help" aria-label="How to play">?</button></header>
-<div class="stats"><span id="home"></span><span id="flock"></span><span id="steps"></span><span id="trips"></span></div>
+<div class="stats"><span id="home"></span><span id="flock"></span><span class="tally"><b id="steps"></b><small id="stepPar"></small></span><span class="tally"><b id="trips"></b><small id="tripPar"></small></span></div>
 <div id="board"><svg id="field" role="img" aria-label="Roundup town. Tap a clear row or column, or swipe." viewBox="0 0 900 1200">
-<g id="tiles"></g><g id="actors"></g></svg></div>
+<g id="tiles"></g><g id="actors"></g><g id="paws"></g><g id="focus"></g></svg></div>
 <div id="status" role="status"></div>
 <footer><button id="undo" aria-label="Undo"></button><button id="retry" aria-label="Restart"></button><button id="aim" aria-label="Aim dart"></button><button id="sound" aria-label="Toggle sound"></button></footer>
 </main>
@@ -129,7 +151,7 @@ function town(name,tip,darts,rows,opts={}){
  return l;
 }
 const levels=[
-town('First roundup','Walk onto sheep, then tap down the lane to the corral. Every delivery stays.',0,[
+town('First roundup','Tap along a clear lane. Tap again to stop. Hold an object to learn about it.',0,[
 '..H...H..',
 '.S..#..C.',
 '..#.#.#..',
@@ -138,7 +160,7 @@ town('First roundup','Walk onto sheep, then tap down the lane to the corral. Eve
 'H.#...#..',
 '..###..#.',
 '....S....',
-'.#..#..H.',
+'#...#..H.',
 '.D..#....',
 '...#..#..',
 '.H......#'],{face:1}),
@@ -181,7 +203,7 @@ town('Barrel Junction','Push or dart the barrel. Watch the rail clock for the la
 '..#.|..H.',
 '..D.|.S..',
 'H...|...#'],{period:8,phase:2,shift:1}),
-town('Coyote Bend','Watch the dotted patrol. A bonk reverses it. A startled sheep runs back to its start.',1,[
+town('Coyote Bend','A long line crosses the patrol. Reverse it or bank a smaller flock.',1,[
 '.H.....H.',
 '...#C#...',
 '.S.....S.',
@@ -193,21 +215,21 @@ town('Coyote Bend','Watch the dotted patrol. A bonk reverses it. A startled shee
 '.#.#.#.S.',
 '...#.#...',
 '.D...!..H',
-'..H......'],{patrol:[46,47,48,49,50,51,52,61,70,69,68,67,66,65,64,55],offset:5}),
-town('Timber Hollow','The wolf steps toward a sheep every other beat. A dart sends it running. Drop a sign across mud.',1,[
+'..H......'],{patrol:[46,47,48,49,50,51,52,61,70,69,68,67,66,65,64,55],offset:0}),
+town('Timber Hollow','Bank strays before the wolf closes in, or spend your dart to keep the flock together.',1,[
 '..H...H..',
 '.S..#..C.',
 '.#..#.#..',
 '....#....',
 '..H.#.S.#',
 '.S..~....',
-'..#.%..H.',
+'..#.#..H.',
 '....#....',
 '.#..#.##.',
 '...D#.S..',
-'.B.....#.',
-'...#.....'],{wolf:23,bridge:49,face:0}),
-town('Tumbleweed Row','Three dots trace the bounce. Tangled sheep stick for two steps. One dart stops the roll for five.',2,[
+'.H.....#.',
+'...#.....'],{wolf:23,face:0}),
+town('Tumbleweed Row','A long tail can tangle. Pause the weed or roll the barrel for a shorter crossing.',1,[
 '.H.....H.',
 '...#.#...',
 '.S..#..S.',
@@ -220,20 +242,20 @@ town('Tumbleweed Row','Three dots trace the bounce. Tangled sheep stick for two 
 '..#...#..',
 '..H.D.H..',
 '.........'],{weed:49,drift:1}),
-town('High Noon','Cross his gaze and he fires next beat. A hat shot clears his post for four steps.',1,[
+town('High Noon','One dart for a hat, switch or barrel. His shot catches the first sheep in sight.',1,[
 '..H...#..',
 '.S..#..C.',
 '..#..#.#.',
 '....#....',
 '.#...#.S.',
-'.###M###.',
-'..#...#..',
-'..S......',
+'.#~#M#G#.',
+'..O...!..',
+'.S.......',
 '.#....#S.',
 '....H...H',
 '.D.......',
 '..#......'],{gun:49,gaze:2}),
-town('Cloudburst','Two beats of thunder warn of lightning. Wet ground turns to mud. Shoot the valve for six dry steps.',2,[
+town('Cloudburst','The storm scatters followers. Take the long way or dry a shortcut for six steps.',1,[
 '.#...H...',
 '...S.#.C.',
 'H.#....#.',
@@ -245,21 +267,49 @@ town('Cloudburst','Two beats of thunder warn of lightning. Wet ground turns to m
 '...#.#...',
 '.#....#..',
 '....D..H.',
-'H...#....'],{storm:8,strikes:[54,11,34],rain:[39,68,24],valve:58,dryFor:6}),
-town('Rattlesnake Pass','Count down the chutes. A rock can hold brass for good. Watch the patrol on the way back.',2,[
+'H...#....'],{storm:8,strikes:[40,11,34],rain:[39,68,24],valve:58,dryFor:6}),
+town('Brass Canyon','Watch where the rock lands. Weight on the plate keeps the gate open.',1,[
+'...H.C.H.',
+'.........',
+'###.#G###',
+'....#....',
+'.S..#.=S.',
+'..#...#..',
+'..H.#.H..',
+'.........',
+'.##...##.',
+'.S..D..S.',
+'..#...#..',
+'H.......H'],{rockEvery:12,rocks:[42,48]}),
+town('Rattlesnake Pass','Let a rock hold the plate or shoot it early. Watch the patrol until the last sheep clears.',1,[
 '..H.C.H..',
 '.......#.',
 '####G###.',
-'.S.....S.',
+'.........',
 '..#.=.#..',
-'.#.....#.',
-'.....#...',
+'.........',
+'.S...#.S.',
 'H...~...H',
-'.#..%..#.',
+'.#..#..#.',
 '.S.....S.',
 '....D....',
-'..H...H..'],{rockEvery:10,rocks:[48,40,60],bridge:67,patrol:[82,83,84,85,86,87,88,97,96,95,94,93,92,91],offset:3})
+'..H...H..'],{rockEvery:10,rocks:[57,40,60],patrol:[28,29,30,31,32,33,34,43,52,51,50,49,48,47,46,37],offset:5})
 ];
+const townNumber=i=>i<9?String(i+1):i===9?'9½':'10';
+function dailyIndex(day){
+ // Each local calendar date uses the same town on every device.
+ let seed=17;
+ for(const c of day)seed=(Math.imul(seed,31)+c.charCodeAt(0))>>>0;
+ seed=Math.imul(seed^(seed>>>16),0x45d9f3b);
+ return ((seed^(seed>>>16))>>>0)%levels.length;
+}
+function starsFor(run,par){
+ if(run.t<par.steps&&run.trips<=par.trips)return 3;
+ return run.t<=par.steps?2:1;
+}
+
+// Generated by verify.js
+const pars=[{"steps":30,"trips":1},{"steps":31,"trips":1},{"steps":32,"trips":1},{"steps":36,"trips":1},{"steps":32,"trips":1},{"steps":40,"trips":1},{"steps":35,"trips":1},{"steps":40,"trips":1},{"steps":29,"trips":1},{"steps":34,"trips":1},{"steps":35,"trips":1}];
 
 // A turn is a pure function of town, state and one cardinal action.
 // Commands 0..3 walk clockwise from north. Commands 4..7 shoot.
@@ -270,8 +320,8 @@ const neighbor=(p,d)=>grid[p][d];
 const dist=(a,b)=>Math.abs(a%W-b%W)+Math.abs((a/W|0)-(b/W|0));
 const countBits=mask=>{let n=0;while(mask){mask&=mask-1;n++}return n};
 function initial(l){
- return {dog:l.dog,face:l.face,t:0,trips:0,home:0,ids:[],tail:[],stuck:[],darts:l.darts,barrel:l.barrel,
- latch:false,phase:l.phase||0,pos:l.offset||0,dir:1,bridge:false,dry:0,weed:l.weed??-1,drift:l.drift??0,
+ return {dog:l.dog,face:l.face,t:0,muddy:0,trips:0,home:0,ids:[],tail:[],stuck:[],darts:l.darts,barrel:l.barrel,
+ latch:false,phase:l.phase||0,pos:l.offset||0,dir:1,dry:0,weed:l.weed??-1,drift:l.drift??0,
  rest:0,hat:0,draw:false,wolf:l.wolf??-1,rain:0,fallen:0};
 }
 const won=(l,s)=>s.home===l.all;
@@ -283,18 +333,18 @@ function isOpen(l,s){
  return s.latch||(p>=0&&(s.dog===p||s.tail.includes(p)||s.barrel===p||rock(l,s,p)));
 }
 function mud(l,s,p){
- return (l.map[p]==='~'&&!(s.bridge&&p===l.bridge)&&!(p===l.valve&&s.dry))||
+ return (l.map[p]==='~'&&!(p===l.valve&&s.dry))||
   (l.rain&&l.rain.indexOf(p)>=0&&l.rain.indexOf(p)<s.rain&& !s.dry);
 }
 function solid(l,s,p){
  const v=l.map[p];
- return p<0||'#H!BTV'.includes(v)||v==='%'&&!s.bridge||v==='M'&&!s.hat||v==='G'&&!isOpen(l,s)||rock(l,s,p);
+ return p<0||'#H'.includes(v)||v==='M'&&!s.hat||v==='G'&&!isOpen(l,s)||rock(l,s,p);
 }
 const covered=(l,s)=>s.barrel>=0&&l.map[s.barrel]==='~';
 function rollTo(l,s,d){
  if(covered(l,s))return -1;
  const p=neighbor(s.barrel,d);
- if(p<0||!'.=~'.includes(l.map[p])||s.dog===p||s.tail.includes(p)||l.starts.includes(p)||
+ if(p<0||!'.=~'.includes(l.map[p])||s.dog===p||s.tail.includes(p)||l.starts.includes(p)||l.rocks?.includes(p)||
     l.patrol.includes(p)||s.wolf===p||s.weed===p||rock(l,s,p))return -1;
  return p;
 }
@@ -303,7 +353,7 @@ function block(l,s,d){
  if(p<0)return 'Town boundary';
  if(p===s.barrel&&!covered(l,s))return rollTo(l,s,d)<0?'Barrel needs an empty square':'';
  if(mud(l,s,p)&&p!==s.barrel)return 'Mud blocks the lane';
- if(solid(l,s,p))return l.map[p]==='G'?'Gate shut · brass plate opens it':l.map[p]==='M'?'The gunslinger blocks this lane':'Lane blocked';
+ if(solid(l,s,p))return l.map[p]==='G'?(l.plate<0?'Gate shut · shoot the switch':'Gate shut · weight on brass opens it'):l.map[p]==='M'?'The gunslinger blocks this lane':'Lane blocked';
  return '';
 }
 function ray(l,s,d){
@@ -313,7 +363,7 @@ function ray(l,s,d){
   const v=l.map[p],id=strayAt(l,s,p);
   const kind=p===s.wolf?'wolf':p===s.weed?'weed':p===l.patrol[s.pos]?'coyote':
     s.tail.includes(p)||id>=0?'sheep':p===s.barrel&&!covered(l,s)?'barrel':
-    v==='M'&&!s.hat?'hat':v==='%'&&!s.bridge?'sign':v==='V'?'valve':
+    v==='M'&&!s.hat?'hat':v==='V'?'valve':
     v==='!'?'switch':v==='='&&!rock(l,s,p)?'plate':v==='T'?'rail bell':v==='B'?'bell':
     solid(l,s,p)?'wall':null;
   if(kind)return {d,p,cells,kind};
@@ -383,11 +433,12 @@ function turn(l,old,a,ignoreTailHits=false){
    case 'wolf':s.wolf=-1;break;
    case 'weed':s.rest=5;break;
    case 'hat':s.hat=4;break;
-   case 'sign':s.bridge=true;break;
+
    case 'valve':s.dry=l.dryFor;break;
   }
  }else{
   s.dog=neighbor(from,d);s.face=d;
+  if(l.map[s.dog]==='~'||l.rain?.slice(0,s.rain).includes(s.dog))s.muddy++;
   if(s.dog===s.barrel&&!covered(l,old))s.barrel=rollTo(l,old,d);
   e.squeeze=old.tail.includes(s.dog);
  }
@@ -520,7 +571,7 @@ function fence(seed){
 }
 const cactus=shade+path('M40 85V65Q9 67 12 37Q19 26 26 37V46Q26 50 40 50V19Q51 4 62 19V57Q76 57 76 47V35Q84 23 91 35V49Q92 72 62 72V85Z','#579453','#36583b',4)+path('M48 23V79M20 39V44M83 36V46','none','#a4c961',5)+path('M41 15L34 6L48 8L56 1L58 14Z','#f4563f',wood,3)+oval(31,84,13,6,'#d88e56',wood,3);
 const shop=shade+rect(9,21,82,64,3,'#b75035',wood,4)+rect(16,6,68,32,3,'#db8143',wood,4)+label(50,27,16,'STORE')+rect(33,51,34,34,1,wood)+path('M3 49L12 33H88L97 49Z',cream,wood,4)+path('M17 36H30L26 48H11Z M43 36H57V48H43Z M70 36H83L89 48H74Z','#e15039','none')+rect(14,57,12,16,1,'#88c3be',wood)+rect(73,57,12,16,1,'#88c3be',wood);
-const pen=rect(4,12,92,80,11,'#89b985','#3e6353',4)+rect(11,20,78,64,8,'#459287')+post+group('translate(68 0)',post)+rect(3,4,94,30,4,turq,ink,4)+label(50,25,17,'CORRAL')+path('M18 38V49M18 63V74M86 38V49M86 63V74','none',cream,9)+path('M30 61L50 44L70 61H59V76H41V61Z',cream,'none');
+const pen=rect(4,12,92,80,11,'#89b985','#3e6353',4)+rect(11,20,78,64,8,'#459287')+post+group('translate(68 0)',post)+rect(3,4,94,30,4,turq,ink,4)+label(50,25,17,'CORRAL')+path('M18 38V49M18 63V74M86 38V49M86 63V74','none',cream,9)+oval(50,58,17,17,cream)+oval(50,58,10,10,turq);
 const train=rect(14,0,72,98,10,'#344454',ink,4)+rect(20,7,60,43,6,'#bb5138',ink,4)+rect(27,15,46,23,3,'#89babc',ink,4)+oval(50,63,14,14,gold,ink,4)+path('M14 82H86L93 97H7Z','#ce5b3b',ink,4)+path('M24 87H76','none',cream,5);
 const track=rect(0,0,100,100,0,'#b8815b')+[0,33,66].map(y=>rect(4,y,92,19,2,'#834527',wood,3)).join('')+[19,69].map(x=>rect(x,0,12,100,0,'#99adad',ink,3)+rect(x+2,0,3,100,0,cream)).join('');
 const plate=oval(50,64,43,24,'#c17a31',wood,5)+oval(50,55,43,24,gold,wood,4)+oval(50,55,31,15,'#ffdd76','#ad622a',3)+path('M50 44L63 55L50 66L37 55Z',wood,'none');
@@ -550,7 +601,6 @@ const move=(x,y,s)=>group('translate('+x+' '+y+')',s);
 const stamp=(i,s)=>move(xy(i)[0]-50,xy(i)[1]-50,s);
 const spin=(d,s)=>group('rotate('+d*90+' 50 50)',s);
 const shrink=(s,f)=>group('translate('+(50-f*50)+' '+(50-f*50)+') scale('+f+')',s);
-const sign=shade+path('M15 85V10H84V85','none',wood,9)+path('M26 12V25M74 12V25','none',ink,4)+rect(8,25,84,41,6,'#b34d2c',wood,4)+label(50,52,20,'INN')+path('M41 69L50 80L59 69','none',wood,5);
 const plank=[0,1,2,3].map(i=>rect(7,7+i*22,86,20,3,'#b97136',wood,3)+oval(17,16+i*22,3,3,ink)+oval(83,16+i*22,3,3,ink)).join('');
 const valve=shade+path('M19 87L37 33H62L81 87M29 65L72 83M71 65L30 83','none',wood,6)+rect(15,21,70,39,4,'#4caca7',ink,4)+path('M10 23L50 4L90 23Z','#b44631')+rect(14,43,72,9,1,'#227678',ink,3)+oval(50,60,17,17,cream,ink,4)+path('M40 50L60 70M60 50L40 70','none','#da4225',6)+oval(50,60,5,5,ink);
 const stone=shade+path('M12 63L21 30L51 14L78 27L90 61L71 84L32 86Z','#806171',ink,5)+path('M21 54L26 33L51 19L72 29L55 38L39 58Z','#c39d89','none')+path('M35 79L64 63L78 44L83 59L68 78Z','#614859','none');
@@ -567,9 +617,19 @@ const warningMark=oval(50,58,44,25,'#51426466','#58435b',3)+path('M53 8H79L56 36
 function dogSprite(face){
  let body=dog(l.darts);
  if(face===3)body=group('translate(100 0) scale(-1 1)',body);
- if(face===0)body+=path('M29 34L22 14L44 23Q54 17 67 21L80 10L83 43Q86 63 60 65L39 58Z','#443c49',ink,3)+path('M39 55Q56 62 65 58L64 65L44 63Z',cream,'none')+path('M48 84Q43 71 52 65Q65 62 65 78L54 86Z',cream,ink,3);
- if(face===2)body+=path('M53 57Q60 76 67 59Z','#ff8674',ink,2);
- return shrink(body,.9)+spin(face,path('M33 6L50 -6L67 6L50 2Z',cream,ink,4));
+ if(face===0||face===2){
+  // Front and rear views share ears, body, bandana and holster.
+  body=shade+path('M27 48L30 87H43L50 72L57 87H71L74 47Z','#433d48')+
+   path('M30 81V89H43V82M58 82V89H71V81',cream,ink,3)+
+   path('M24 43L50 71L77 43V61L50 77L24 61Z','#ed4932')+
+   path('M22 41L17 11Q17 2 38 19Q51 15 62 19Q84 1 83 12L78 41Q85 63 50 62Q14 63 22 41Z','#433d48');
+  if(face===0)body+=path('M44 62L47 37L54 38L59 62M47 83Q34 58 56 53Q69 69 51 84Z',cream,ink,3);
+  else body+=path('M26 40Q26 66 50 64Q76 66 74 40L57 44L55 20H45L43 44Z',cream,'none')+
+   oval(35,35,4,5,ink)+oval(65,35,4,5,ink)+oval(35,33,1.6,2,'white')+oval(65,33,1.6,2,'white')+
+   oval(50,47,9,6,ink)+path('M43 58Q50 77 57 58Z','#ff8674',ink,2);
+  if(l.darts)body+=holster;
+ }
+ return body+spin(face,path('M33 7L50 -3L67 7','none',ink,10)+path('M33 7L50 -3L67 7','none',cream,5));
 }
 function slideCell(p,q,body,rotate=false){
  if(p===q||q==null||q<0)return stamp(p,body);
@@ -583,14 +643,14 @@ function sand(i){
  if(seed%7===0)a+=path('M15 83L11 75M21 83L25 70M27 83L34 78','none','#ce954c',3);
  return stamp(i,a);
 }
+const basePad=rect(4,5,92,90,20,'#ffdfa1','#b37a43',3);
 function ground(i){
  let c=l.map[i];
  if(rock(l,s,i))return stone+(i===l.plate?badge(78,78,'◆',wood):'');
- if(i===l.bridge&&s.bridge)return plank;
  if(mud(l,s,i))return terrain({map:{[i]:'~'}},s,i);
  if(c==='~')return path('M12 73Q30 44 50 57T87 48','none','#b58657',4);
- if(c==='%')return s.bridge?'':sign;
- if(c==='V')return valve+(s.dry?badge(82,76,s.dry,turq):'');
+ if(c==='V')return basePad+shrink(valve,.88)+(s.dry?badge(82,76,s.dry,turq):'');
+ if('!BT'.includes(c))return basePad+shrink(terrain(l,s,i),.83);
  if(c==='M')return marshal(s)+(s.hat?badge(20,20,s.hat):'');
  if(c==='|'){
   let a=track;
@@ -667,10 +727,13 @@ function draw(prev=s,e={}){
  for(let j=cells.length-1;j>=0;j--){
   const p=cells[j],id=s.ids[j-1],old=j?prev.tail[prev.ids.indexOf(id)]:prev.dog,k=cells.filter(x=>x===p).length,
   index=cells.slice(0,j).filter(x=>x===p).length;
-  let body=j?shrink(sheep(blink(old)),.91)+path('M37 71L50 83L64 71Z','#3dac9f',ink,2):dogSprite(s.face);
+  let body=j?sheep(blink(old))+path('M37 71L50 83L64 71Z','#3dac9f',ink,2):dogSprite(s.face);
   if(j&&s.stuck[j-1])body+=path('M12 47L84 65L40 30L68 83','none',wood,5)+badge(75,21,s.stuck[j-1]);
-  if(k>1)body=group('translate('+(index?39:0)+' '+(index?36:0)+') scale(.64)',body);
-  if(k>2&&!index)body+=badge(81,19,k);
+  if(k>1){
+   const offset=26*(index/(k-1)-.5);
+   body=move(offset,offset,body);
+  }
+  if(k>1&&!index)body+=badge(79,20,k);
   if(j&&e.squeeze)body=group('',body,'squeeze');
   if(id===e.collect&&j)body=group('',body,'poof');
   if(!j&&e.startle)body+=stars;
@@ -683,7 +746,6 @@ function draw(prev=s,e={}){
  if(e.shot!=null)a+=projectile(l.gun,e.shot,l.gaze,260);
  if(e.hit?.kind==='wolf')a+=stamp(e.hit.p,group('',coyote().replaceAll('#e28642','#8792ae'),'flee'));
  if(e.hit?.kind==='hat')a+=stamp(l.gun,group('',cowboyHat,'toss'));
- if(e.hit?.kind==='sign')a+=slideCell(l.bridge,e.hit.p,group('',sign,'flash'));
  if(e.hit?.kind==='valve')a+=trailDots([e.hit.p,l.valve],'#46d0ee');
  if(aiming)a+=lanes();
  actors.innerHTML=a;
@@ -752,13 +814,172 @@ function feedback(l,old,s,e){
  if(e.back.length)baa(e.back[0].id,.14,.12);
 }
 
+// The tutorial and inspect gesture share the same descriptions.
+const lessons={
+ stray:'Sheep · Walk onto one to lead it home.',
+ home:'Corral · Enter from any side to bank your flock.',
+ dog:'Dog · Tap along a lane. Hold open ground to trot.',
+ flock:'Followers · Double back through them to squeeze past.',
+ fence:'Fence · Walk around it. It stops darts too.',
+ cactus:'Cactus · Go around it. It blocks darts.',
+ shop:'Store · Walk around it. Darts stick to the wall.',
+ barrel:'Barrel · Push or dart it onto mud to make a path.',
+ mud:'Mud · Go around it or roll a barrel over it.',
+ plate:'Brass plate · A sheep here keeps the gate open.',
+ switch:'Latch switch · Shoot it to toggle the gate.',
+ gate:'Striped gate · Open it before you step through.',
+ rail:'Train · Get the last sheep off the rails before zero.',
+ bell:'Rail bell · Shoot it to advance the train one beat.',
+ coyote:'Coyote · Guard your tail. A dart reverses its patrol.',
+ wolf:'Wolf · It hunts every other step. Dart it to chase it off.',
+ weed:'Tumbleweed · Tangles sheep for two steps. Dart to pause.',
+ stuck:'Tangled · Walk two steps to free this sheep.',
+ gun:'Gunslinger · Cross his gaze and he fires next step.',
+ hat:'Hat · Shoot it to open his lane for four steps.',
+ sight:'Sight line · His dart sends the first sheep back.',
+ valve:'Valve · Shoot it to dry the mud for 6 steps.',
+ storm:'Lightning · Move sheep off the shadow before zero.',
+ wet:'Rain · The wet square becomes mud at the strike.',
+ chute:'Rockslide · The numbered rock can hold brass down.',
+ rock:'Boulder · Go around it. It stays where it lands.',
+ crossing:'Covered mud · Cross on the barrel from any side.',
+ patrol:'Patrol · Time your crossing for the last sheep.',
+ bounce:'Rolls · Three dots trace the bounce. Dart to pause for five.',
+ hunt:'Wolf track · The dot shows its next step.',
+ boards:'Dry crossing · Get through before the timer runs out.'
+};
+const priority=['stray','home','dog','barrel','mud','switch','plate','gate','rail','bell','coyote','wolf','weed','gun','hat','sight','valve','storm','wet','chute','flock','stuck','crossing','rock','fence','shop','cactus','patrol','bounce','hunt','boards'];
+let seen=new Set(),lesson=null;
+function elements(p){
+ const v=l.map[p],items=[];
+ const add=k=>{if(k&&!items.includes(k))items.push(k)};
+ if(p===s.dog)add('dog');
+ if(p===l.patrol[s.pos])add('coyote');
+ if(p===s.wolf)add('wolf');
+ if(p===s.weed)add('weed');
+ if(strayAt(l,s,p)>=0)add('stray');
+ if(s.tail.includes(p))add(s.stuck[s.tail.indexOf(p)]?'stuck':'flock');
+ if(p===s.barrel)add(covered(l,s)?'crossing':'barrel');
+ const storm=stormInfo(l,s);
+ if(storm?.in<=2){
+  if(p===storm.p)add('storm');
+  if(p===storm.rain)add('wet');
+ }
+ if(rockInfo(l,s)?.p===p)add('chute');
+ if(rock(l,s,p))add('rock');
+ if(p===l.gun){add('gun');if(!s.hat)add('hat')}
+ if(mud(l,s,p)&&p!==s.barrel)add('mud');
+ if(!mud(l,s,p)&&(v==='~'||l.rain?.slice(0,s.rain).includes(p)))add('boards');
+ if(v==='#')add(l.rocks&&p%3===1?'rock':p%4===2?'cactus':'fence');
+ add(({C:'home',H:'shop','!':'switch','=':'plate',G:'gate','|':'rail',T:'bell',B:'bell',V:'valve'})[v]);
+ if(l.patrol.includes(p))add('patrol');
+ if(sight(l,s).includes(p))add('sight');
+ if(s.weed>=0&&weedPath(l,s).some(w=>w.p===p))add('bounce');
+ if(s.wolf>=0&&wolfStep(l,s)===p)add('hunt');
+ return items;
+}
+function description(key){
+ if(key==='stray'&&!n&&!s.t)return 'Sheep · Tap the one straight above you to lead it.';
+ if(key==='barrel'&&!l.darts)return 'Barrel · Push it onto mud to make a path.';
+ if(key==='gate'&&l.rocks)return 'Striped gate · Let the rock land on brass to open it.';
+ if(key==='boards')return 'Dry crossing · Walk through within '+s.dry+' steps.';
+ if(key==='mud'&&l.valve!=null)return 'Mud · Shoot the water tower for six dry steps.';
+ if(key==='mud'&&l.barrel<0)return 'Mud · Skirt the puddle. You cannot step in it.';
+ if(key==='gate'&&l.plate<0)return 'Gate · Shoot the red switch to open this shortcut.';
+ if(key==='plate'&&l.rocks)return 'Brass plate · A falling rock holds this gate open.';
+ if(key==='gun'&&s.hat)return 'Hat down · Cross his square while he bends down.';
+ if(key==='switch'&&s.latch)return 'Switch on · Shoot again to release the latch.';
+ if(key==='dog'&&l.darts)return 'Dog · Aim fires ahead or sideways, never behind.';
+ return lessons[key];
+}
+function pointOut(card){
+ lesson=card;
+ $('#focus').innerHTML=card?stamp(card.p,rect(3,3,94,94,18,'none',ink,9)+rect(3,3,94,94,18,'none','#fff4b4',5)):'';
+}
+function teach(){
+ pointOut(null);
+ const cells=new Map();
+ for(let p=0;p<W*H;p++)for(const kind of elements(p))if(!seen.has(kind)&&!cells.has(kind))cells.set(kind,p);
+ const first=[['stray','home','dog'],['barrel','mud'],['switch','plate','gate'],['rail','bell'],['coyote','patrol'],['wolf','hunt'],['weed','bounce'],['gun','hat','sight'],['valve','storm','wet'],['chute','plate'],['chute','coyote','plate']][n];
+ const kind=['storm','wet','stuck','boards',...first,...priority].find(k=>cells.has(k));
+ if(kind)pointOut({kind,p:cells.get(kind)});
+}
+function dismiss(){
+ if(!lesson)return;
+ seen.add(lesson.kind);
+ if(!testMode)try{localStorage.setItem(scores+'-seen',JSON.stringify([...seen]))}catch{}
+ pointOut(null);
+}
+function inspect(p){
+ const list=elements(p);if(!list.length)return false;
+ const j=lesson?.manual&&lesson.p===p?(list.indexOf(lesson.kind)+1)%list.length:0;
+ dismiss();pointOut({p,kind:list[j],manual:true});notice();return true;
+}
+function nextLesson(){
+ if(!lesson)return;
+ const manual=lesson.manual;dismiss();if(!manual)teach();
+ status();
+}
+
+// A share card is composed locally. Nothing is sent without a player action.
+const dateKey=()=>{
+ const now=new Date();
+ return [now.getFullYear(),now.getMonth()+1,now.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+};
+function makeRecap(){
+ const canvas=$('#recap'),ctx=canvas.getContext('2d'),par=pars[n];
+ const trace=[...historyList,s],left=54,top=137,unit=29;
+ const x=p=>left+(p%9)*unit,y=p=>top+Math.floor(p/9)*unit;
+ function dot(p,color,r){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(p),y(p),r,0,2*Math.PI);ctx.fill();
+ }
+ function textAt(t,u,v,size,color='#422531'){
+  ctx.font='bold '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(t,u,v);
+ }
+ ctx.scale(2,2);ctx.fillStyle='#ffedc5';ctx.fillRect(0,0,600,520);
+ ctx.fillStyle='#154f50';ctx.fillRect(0,0,600,95);
+ textAt('ROUNDUP    /    '+(daily?'DAILY   '+daily:'TOWN   '+townNumber(n)),28,32,18,'#ffe299');
+ textAt(l.name,28,72,32,'#fff8d6');
+ for(let i=0;i<108;i++){
+  ctx.fillStyle='#H'.includes(l.map[i])?'#ae815e':'#f5cd86';
+  ctx.fillRect(x(i)-13,y(i)-13,26,26);
+ }
+ let trip=0;
+ for(let i=1;i<trace.length;i++){
+  const a=trace[i-1],b=trace[i];
+  if(a.darts>b.darts){dot(a.dog,'#ac3825',7);continue}
+  ctx.strokeStyle=['#14675e','#aa4629','#684f98','#26618e'][trip%4];ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x(a.dog),y(a.dog));ctx.lineTo(x(b.dog),y(b.dog));ctx.stroke();
+  if(b.trips>a.trips)trip++;
+ }
+ for(const p of [...l.starts,l.dog,l.home]){dot(p,'#442a30',10);dot(p,'#fffbe5',7)}
+ for(const [p,t] of [[l.dog,'D'],[l.home,'C']]){dot(p,'#442a30',12);textAt(t,x(p)-6,y(p)+6,16,'#fff3c4')}
+ textAt('★'.repeat(starsFor(s,par))+'☆'.repeat(3-starsFor(s,par)),335,165,38,'#b24b1d');
+ textAt(s.t+' steps',335,227,32);textAt('Par '+par.steps,335,257,21);
+ textAt(s.trips+(s.trips===1?' trip':' trips'),335,314,32);textAt('Par '+par.trips,335,344,21);
+ textAt('Muddy crossings',335,400,20);textAt(String(s.muddy),335,439,33);
+ textAt('D  Start     C  Corral     ○  Sheep     •  Dart',34,498,16);
+ let file;
+ canvas.toBlob(b=>{if(b)file=new File([b],'roundup-'+(daily||townNumber(n))+'.png',{type:'image/png'})});
+ return async()=>{
+  const note=$('#shareNote');
+  if(file&&navigator.canShare?.({files:[file]})){
+   try{await navigator.share({title:'Roundup',files:[file]});return}
+   catch(e){if(e.name==='AbortError')return}
+  }
+  const link=document.createElement('a');
+  link.href=canvas.toDataURL('image/png');link.download=file?.name||'roundup.png';
+  link.click();note.textContent='Route image ready to save.';
+ };
+}
+
 const $=q=>document.querySelector(q), field=$('#field'),actors=$('#actors'),modal=$('#modal');
 const svg=a=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+a+'</svg>';
 let n,l,s,aiming=false,historyList=[],best={},message='',messageId,version=0;
 const arrows=['↑','→','↓','←'],names=['north','east','south','west'];
 const testMode=new URLSearchParams(location.search).has('testing');
-const scores='roundup-v2';
-if(!testMode)try{best=JSON.parse(localStorage.getItem(scores))||{};muted=localStorage.getItem(scores+'-mute')==='yes'}catch{}
+const scores='roundup-v3';
+if(!testMode)try{seen=new Set(JSON.parse(localStorage.getItem(scores+"-seen"))||[]);best=JSON.parse(localStorage.getItem(scores))||{};muted=localStorage.getItem(scores+'-mute')==='yes'}catch{}
 const turnIcon=path('M43 22L15 42L43 63M17 42H59Q94 42 81 71Q73 84 51 83','none',ink,10);
 $('#undo').innerHTML=svg(turnIcon)+'Undo';
 $('#retry').innerHTML=svg(path('M28 38H5V13M9 36Q21 0 59 12A39 39 0 1 1 15 70','none',ink,10))+'Restart';
@@ -769,6 +990,7 @@ function soundIcon(){
 }
 $('#sound').onclick=()=>{stopAuto();muted=!muted;if(master)master.gain.value=muted?0:.62;unlock();soundIcon();fx(512,384,.14);if(!testMode)try{localStorage.setItem(scores+'-mute',muted?'yes':'no')}catch{}};
 soundIcon();
+function looseSheep(){return l.starts.some((_,i)=>loose(s,i))}
 function feedbackLine(){
  const storm=stormInfo(l,s),slide=rockInfo(l,s);
  if(s.draw)return 'Draw! A rubber dart flies along the dots next step.';
@@ -780,216 +1002,321 @@ function feedbackLine(){
  if(s.rest)return 'Tumbleweed paused for '+s.rest+' more steps.';
  if(l.period>1)return 'Train '+(s.phase?'in '+(l.period-s.phase):'now')+' · Bell '+(l.shift>0?'+1':'−1')+' beat · Clear the rails with the whole flock.';
  if(slide)return 'Rock in '+slide.in+' · The number marks its landing.';
- if(s.ids.length&&!l.starts.some((_,i)=>loose(s,i)))return 'Bring the whole line home. Step onto the striped corral to deliver.';
+ if(s.ids.length&&!l.starts.some((_,i)=>loose(s,i)))return 'Enter the corral from any side to deliver.';
  if(!s.t)return l.tip;
  if(s.dog===l.home&&!s.ids.length)return 'These sheep stay home. Head out for the others.';
- if(n===0)return 'Tap along a clear lane. Tap again to stop. Swipe and hold to keep going.';
+ if(n>=4&&s.ids.length>=2&&looseSheep())return 'One trip saves steps. Deliver now to shorten the exposed tail.';
  return l.tip;
 }
+let daily='';
 function status(){
- const pending=queue.map(c=>c.d!=null?arrows[c.d]:c.type==='aim'?'◎':c.p!=null?'•':'↶').join(' ');
- let text=aiming&&!message?'Tap one of the three lanes to fire. Tap the dog to cancel.':
-  message||feedbackLine();
- if(pending)text='Queued '+queue.length+'   '+pending.slice(0,21)+(queue.length>11?' …':'');
- else if(auto&&!aiming&&!message&&!s.draw&&!(stormInfo(l,s)?.in<=2||rockInfo(l,s)?.in<=2))text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
- const bar=$('#status');if(bar.textContent!==text)bar.textContent=text;
+ const hazard=s.draw||stormInfo(l,s)?.in<=2||rockInfo(l,s)?.in<=2;
+ let text=feedbackLine(),card=false;
+ if(lesson&&(lesson.manual||!hazard&&!s.hat&&(!s.dry||lesson.kind==='boards')&&!s.rest||["storm","wet","chute"].includes(lesson.kind))&&!aiming&&!auto&&!queue.length&&!message){
+  text=description(lesson.kind);card=true;
+ }else if(aiming)text=message||'Tap a marked lane to fire or tap the dog to cancel.';
+ else if(queue.length)text='Queued '+queue.length+'   '+queue.slice(0,10).map(c=>c.type==='undo'?'↶':c.shot?'◎':arrows[c.d]||'•').join(' ');
+ else if(auto&&!hazard)text=arrows[auto.d]+' '+(auto.hold?'Release to stop':'Tap anywhere to stop')+(l.period>1?' · Train '+(s.phase?'in '+(l.period-s.phase):'now'):'');
+ else if(message&&(!hazard||message.startsWith('Startled')))text=message;
+ const bar=$('#status');bar.className=card?'teaching':'';
+ if(bar.textContent!==text)bar.textContent=text;
+ $('#focus').style.display=card?'':'none';
+ if(card)lesson.shown=true;
 }
 function notice(t='',ms=1600){
  clearTimeout(messageId);message=t;status();
  if(t)messageId=setTimeout(()=>{message='';status()},ms);
 }
 function hud(){
- $('#levels').textContent=(n+1)+' · '+l.name+' ▾';
+ $('#levels').textContent=(daily?'Daily':townNumber(n))+' · '+l.name+' ▾';
  $('#home').innerHTML=svg(pen)+'Home '+countBits(s.home)+'/'+l.starts.length;
  $('#flock').innerHTML=svg(sheep())+'Trail '+s.ids.length;
  $('#steps').textContent=s.t+(s.t===1?' step':' steps');$('#trips').textContent=s.trips+(s.trips===1?' trip':' trips');
+ $('#stepPar').textContent='Par '+pars[n].steps;$('#tripPar').textContent='Par '+pars[n].trips;
  $('#undo').disabled=!historyList.length&&!busy;
  $('#aim').setAttribute('aria-pressed',String(aiming));
  $('#aim').setAttribute('aria-label',aiming?'Cancel aim':'Aim dart');
  $('#aim').innerHTML=aiming?'Cancel':(s.darts?Array(s.darts).fill(svg(dart)).join('')+' Aim':l.darts?'No darts':'Darts · L3');
- $('#aim').disabled=!s.darts&&!busy;
- status();
+ $('#aim').disabled=!s.darts||!!flying;
+ status();showPaws();
 }
 function show(title,html,buttons){
- stopAuto();
- $('#title').textContent=title;$('#copy').innerHTML=html;$('#buttons').replaceChildren();
- for(const [txt,fn] of buttons){
-  const b=document.createElement('button');b.textContent=txt;b.onclick=()=>{modal.close();fn?.()};$('#buttons').append(b);
+ stopAuto();$('#title').textContent=title;$('#copy').innerHTML=html;$('#buttons').replaceChildren();
+ for(const [txt,fn,stay] of buttons){
+  const b=document.createElement('button');b.textContent=txt;
+  b.onclick=()=>{if(!stay)modal.close();fn?.()};$('#buttons').append(b);
  }
  $('#buttons').lastChild.className='primary';
  if(!modal.open)modal.showModal();
 }
 function menu(){
- show('Choose a town','<div id="towns"></div>',[['Back']]);
+ const day=dateKey(),index=dailyIndex(day);
+ show('Choose a town','<button id="daily">Daily trail · '+levels[index].name+'<small>'+day+' · Par '+pars[index].steps+' / '+pars[index].trips+(best[day]?' · '+'★'.repeat(best[day].stars):'')+'</small></button><div id="towns"></div>',[['Back']]);
+ $('#daily').onclick=()=>start(index,day);
  levels.forEach((t,i)=>{
-  const b=document.createElement('button');b.className=n===i?'selected':'';
-  b.innerHTML=(i+1)+' · '+t.name+'<small>'+(best[i]?'★ '+best[i].steps+' steps · '+best[i].trips+' trips':'—')+'</small>';
-  b.onclick=()=>{modal.close();if(n!==i)start(i)};$('#towns').append(b);
+  const b=document.createElement('button');b.className=n===i&&!daily?'selected':'';
+  b.innerHTML=townNumber(i)+' · '+t.name+'<small>'+(best[i]?'★'.repeat(best[i].stars)+' '+best[i].steps+' steps':'Par '+pars[i].steps+' steps')+'</small>';
+  b.onclick=()=>{if(n!==i||daily)start(i);else modal.close()};$('#towns').append(b);
  });
 }
 function help(){
- show(l.name,'<p><b>'+l.tip+'</b></p><p>Step onto a sheep to collect it. Step onto the corral to deliver your followers. Tied-up sheep need two steps to get free. You can walk through your own flock.</p><p>Tap along a row or column to walk. Tap again to stop. Swipe once for one step, or keep your finger down after a swipe to trot. Use the arrow keys or WASD on a keyboard.</p><p>Tap <b>Aim</b>, then tap ahead or to either side. The chevron shows where the dog faces. One shot costs one step. Space toggles aim, Z undoes and R restarts.</p><p>A barrel rolls one square when pushed or shot. It settles in mud. Shoot a switch or brass plate to toggle a gate. A sheep, dog, rock or barrel can hold a plate down.</p><p>Trains and predators send startled sheep back to their starting spots. A coyote reverses when bonked. A wolf runs away. The gunslinger fires one turn after you enter his sight line. The first sheep in that lane runs back.</p><p>Your score starts at 1,000. Each step costs one point and each extra delivery costs five.</p>',[['Got it']]);
+ show(l.name,'<p><b>'+l.tip+'</b></p><p>Tap in a straight lane to walk. Tap again to stop. Hold open ground in the lane to trot. Swipe once for one step or hold a swipe to keep going. Arrow keys and WASD work too.</p><p>Hold an object to inspect it. Tap its banner to dismiss. Step on a sheep to pick it up. Enter the corral from any side to bank all free followers. Double back through the flock anytime.</p><p>Tap Aim, then tap a marked lane to shoot. The dog faces its last move. Tap the dog to cancel. Z undoes and R restarts.</p><p>★ Finish the town.<br>★★ Match or beat step par.<br>★★★ Beat step par within trip par.</p><p>Muddy crossings count steps onto covered or temporarily dry mud. Choose Daily trail from the town menu to play today’s town and share a route image.</p>',[['Got it']]);
 }
 function finish(){
- const score=1000-s.t-5*(s.trips-1),improved=!best[n]||score>best[n].score;
- if(improved){best[n]={steps:s.t,trips:s.trips,score};if(!testMode)try{localStorage.setItem(scores,JSON.stringify(best))}catch{}}
- show(n===9?'Last gate closed!':'All tucked in!','<p>'+l.starts.length+' sheep home in '+s.t+' steps on '+s.trips+(s.trips===1?' trip.':' trips.')+'</p><p><b>'+score+' points</b> · '+(improved?'New best!':'Best '+best[n].score)+'</p>',[['Replay',()=>start(n)],[n===9?'Towns':'Next town',n===9?menu:()=>start(n+1)]]);
+ const par=pars[n],stars=starsFor(s,par),key=daily||n,record=best[key];
+ const improved=!record||stars>record.stars||stars===record.stars&&s.t+5*s.trips<record.steps+5*record.trips;
+ if(improved){best[key]={steps:s.t,trips:s.trips,stars};if(!testMode)try{localStorage.setItem(scores,JSON.stringify(best))}catch{}}
+ const last=n===levels.length-1||daily;
+ let share;
+ show(daily?'Daily trail complete':last?'Last gate closed!':'All tucked in!',
+  '<div id="medals">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>'+
+  '<b>'+l.starts.length+' sheep home in '+s.t+' steps on '+s.trips+(s.trips===1?' trip.':' trips.')+'</b>'+
+  '<div>Par '+par.steps+' steps · '+par.trips+' trip'+(improved?' · New best!':'')+'</div>'+
+  '<canvas id="recap" width="1200" height="1040" aria-label="Route and score"></canvas><div id="shareNote">'+
+  (stars<3?'For three stars, finish in under '+par.steps+' steps on one trip.':'Three stars earned!')+'</div>',
+  [['Replay',()=>start(n,daily)],['Share',()=>share(),true],[last?'Towns':'Next town',last?()=>{start(n);menu()}:()=>start(n+1)]]);
+ share=makeRecap();
 }
-modal.oncancel=e=>{if(won(l,s)){e.preventDefault();start(n)}};
+modal.oncancel=e=>{if(won(l,s)){e.preventDefault();start(n,daily)}};
+
+// Single steps and absolute destinations stay in the FIFO. Automatic
+// advances never enter it. A stop cancels only the active continuation.
 const queue=[];
-let busy=false,auto=null,autoTimer,ptr=null,heldKey=null,clockTimer;
-function stopAuto(){auto=null;clearTimeout(autoTimer);heldKey=null;if(s)status()}
-function resetInput(){
- version++;queue.length=0;busy=false;ptr=null;clearTimeout(clockTimer);stopAuto();aiming=false;
+let busy=false,auto=null,autoTimer,ptr=null,heldKey=null,clockTimer,flying=null;
+const paw=oval(50,59,17,13,ink)+[[-18,-5],[-7,-16],[7,-16],[18,-5]].map(([x,y])=>oval(50+x,48+y,5,7,ink)).join('');
+function direction(from,to){
+ if(from===to||to==null||to<0)return null;
+ if(from%W===to%W)return to>from?2:0;
+ if(Math.floor(from/W)===Math.floor(to/W))return to>from?1:3;
+ return null;
 }
-function start(i){
- resetInput();modal.close();n=i;l=levels[i];s=initial(l);historyList=[];
- notice();hud();draw();
+function showPaws(){
+ let p=s.dog,a='',count=0;
+ const marks=new Set();
+ for(const cmd of auto&&!auto.hold?[auto,...queue]:queue){
+  if(cmd.type||cmd.shot)continue;
+  let d=cmd.d??direction(p,cmd.goal);
+  if(d==null)continue;
+  const length=cmd.goal==null?1:dist(p,cmd.goal);
+  for(let i=0;i<length;i++){
+   const q=neighbor(p,d);if(q<0||'#H'.includes(l.map[q]))break;
+   p=q;
+   if(!marks.has(p)){marks.add(p);a+=stamp(p,spin(d,paw))}
+  }
+  if(++count>=100)break;
+ }
+ $('#paws').innerHTML=a;
+}
+function stopAuto(){
+ auto=null;clearTimeout(autoTimer);heldKey=null;
+ if(s){showPaws();status()}
+}
+function resetInput(){
+ version++;queue.length=0;busy=false;ptr=null;flying=null;
+ clearTimeout(clockTimer);stopAuto();aiming=false;
+}
+function start(i,day=''){
+ resetInput();modal.close();n=i;daily=day;l=levels[i];s=initial(l);historyList=[];
+ teach();notice();hud();draw();
 }
 function undo(){
  if(!historyList.length)return;
- s=historyList.pop();aiming=false;notice();hud();draw();fx(330,160,.1);
+ s=historyList.pop();aiming=false;pointOut(null);notice();hud();draw();fx(330,160,.1);
 }
-function enqueue(c){
- unlock();stopAuto();
+function enqueue(cmd){
  if(won(l,s)||modal.open)return;
- queue.push(c);status();pump();
-}
-function route(p){
- if(p===s.dog)return {type:'aim'};
- const delta=p-s.dog;
- if(p%W!==s.dog%W&&(p/W|0)!==(s.dog/W|0))return null;
- return {d:Math.abs(delta)>=W?(delta>0?2:0):delta>0?1:3,goal:p};
+ unlock();stopAuto();
+ if(aiming){aiming=false;draw()}
+ queue.push(cmd);hud();pump();
 }
 function schedule(){
  clearTimeout(autoTimer);
- if(!auto||busy||queue.length||modal.open)return;
+ if(!auto||busy||modal.open)return;
  const run=auto;
- // The next cell is never buffered. A pointer-down or release during
- // this interval cancels it, including the step after a warning.
  const warning=s.draw||stormInfo(l,s)?.in<=2||rockInfo(l,s)?.in<=2||l.period>1&&s.phase>=l.period-2;
  autoTimer=setTimeout(()=>{
   if(auto!==run||busy||modal.open)return;
-  queue.push({d:run.d,automatic:true});pump();
- },warning?560:run.hold?125:230);
+  if(!perform(run.d)){stopAuto();pump()}
+ },warning?475:run.hold?97:136);
+}
+function perform(a){
+ const r=turn(l,s,a);
+ if(!r){notice(a>=4?'Shot unavailable':block(l,s,a),950);return false}
+ busy=true;notice();
+ if(lesson?.shown)dismiss();else pointOut(null);
+ const token=version;
+ if(r.e.hit){
+  const h=r.e.hit,ms=105+Math.max(1,h.cells.length)*44;
+  flying=r;hud();draw();thwip();actors.insertAdjacentHTML('beforeend',projectile(s.dog,h.p,h.d,ms));animateNow();
+  clockTimer=setTimeout(()=>{if(token===version){flying=null;commit(r)}},ms);
+ }else commit(r);
+ return true;
 }
 function pump(){
  if(busy||modal.open)return;
+ if(auto){schedule();return}
  while(queue.length){
-  let c=queue.shift();
+  const c=queue.shift();
   if(c.type==='undo'){undo();continue}
   if(c.type==='help'||c.type==='menu'){(c.type==='help'?help:menu)();return}
-  if(c.p!=null){
-   if(aiming){
-    const [x,y]=xy(s.dog),dx=c.x-x,dy=c.y-y;
-    if(Math.hypot(dx,dy)<34)c={type:'aim'};
-    else if(Math.min(Math.abs(dx),Math.abs(dy))>50){notice('Tap a marked lane.');continue}
-    else c={d:Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):dy>0?2:0};
-   }else c=route(c.p);
-   if(!c){notice('Tap in the dog’s row or column.');continue}
-  }
   if(c.type==='aim'){
-   if(s.darts){aiming=!aiming;notice();draw();hud()}else notice('No darts left');
+   if(c.target!=null){
+    const lane=direction(s.dog,c.target);
+    if(c.target===s.dog)continue;
+    if(lane!=null&&lane!==(s.face+2)%4&&ray(l,s,lane).cells.includes(c.target)){
+     if(perform(lane+4))return;
+     continue;
+    }
+   }
+   if(s.darts){aiming=true;notice();draw();hud()}else notice('No darts left');
    continue;
   }
-  if(aiming&&c.d===(s.face+2)%4){notice('No backward shots. Tap a marked lane.');continue}
-  if(!aiming&&c.goal!=null&&!queue.length){
-   // Check straight-line geometry only. Moving hazards still tick normally.
-   let wall=false;
-   for(let p=neighbor(s.dog,c.d);p>=0;p=neighbor(p,c.d)){
-    if('#H!BTV'.includes(l.map[p])){wall=true;break}
-    if(p===c.goal)break;
-   }
-   if(wall){notice('Choose a clear lane.');continue}
-   auto={d:c.d,goal:c.goal};
+  const d=c.d??direction(s.dog,c.goal);
+  if(d==null){
+   if(c.goal!==s.dog)notice('Tap in the dog’s row or column.');
+   continue;
   }
-  const a=c.d+(aiming?4:0),r=turn(l,s,a);
-  if(!r){stopAuto();notice(block(l,s,c.d)||'No darts left');continue}
-  busy=true;aiming=false;notice();
-  const token=version;
-  if(r.e.hit){
-   const h=r.e.hit,ms=105+Math.max(1,h.cells.length)*44;
-   hud();draw();thwip();actors.insertAdjacentHTML('beforeend',projectile(s.dog,h.p,h.d,ms));animateNow();
-   clockTimer=setTimeout(()=>{if(token===version)commit(r)},ms);
-  }else commit(r);
-  return;
+  if(c.goal!=null&&dist(s.dog,c.goal)>1){
+   let p=s.dog;
+   while(p!==c.goal){
+    p=neighbor(p,d);
+    if(p<0||'#H'.includes(l.map[p]))break;
+   }
+   if(p!==c.goal||'#H'.includes(l.map[p])){notice('Choose a clear lane.');continue}
+   auto={d,goal:c.goal};
+  }
+  if(c.hold&&c.hold.active&&!queue.length)auto={d,hold:c.hold};
+  if(aiming)cancelAim();
+  if(perform(d+(c.shot?4:0))){
+   // Repeating can only start after the initiating step has taken its
+   // own turn in the queue, even if it waited behind a long burst.
+   const token=c.repeat;
+   if(token)setTimeout(()=>{
+    if(!token.active||token!==ptr&&token!==heldKey||modal.open||aiming||won(l,s)||queue.length)return;
+    auto={d,hold:token};status();schedule();
+   },245);
+   return;
+  }
+  stopAuto();
  }
- status();schedule();
+ if(!message&&!aiming&&!lesson)teach();
+ hud();
 }
 function commit({s:next,e}){
  const old=s,token=version;historyList.push(old);s=next;
- if(auto?.goal===s.dog||!auto?.hold&&(e.back.length||e.startle||s.draw||e.tangle)||won(l,s))stopAuto();
+ if(auto&&(auto.goal===s.dog||!auto.hold&&direction(s.dog,auto.goal)!==auto.d||won(l,s)))stopAuto();
  draw(old,e);hud();feedback(l,old,s,e);
  if(testMode)document.dispatchEvent(new CustomEvent('roundup-step',{detail:letters[e.a]}));
  if(e.back.length)notice('Startled! '+e.back.length+' sheep ran back.',1450);
  else if(e.deposit?.length)notice(e.deposit.length+' delivered · '+(l.starts.length-countBits(s.home))+' left');
  else if(e.hit?.kind==='barrel'&&old.barrel===s.barrel)notice('The barrel needs an empty square.');
  else if(old.barrel!==s.barrel)notice(covered(l,s)?'Mud covered. Walk across the boards.':'Barrel rolled one square.');
- else if(e.squeeze&&e.collect==null&&!auto&&!s.draw)notice('The flock squeezes past.',600);
- const duration=e.hit?265:165;
+ const duration=e.hit?245:160;
  clockTimer=setTimeout(()=>{
   if(token!==version)return;
   busy=false;
   if(e.hit?.kind==='sheep')draw();
   if(won(l,s)){queue.length=0;finish();return}
-  hud();pump();
+  pump();
  },duration);
 }
 modal.addEventListener('close',()=>{if(!modal.open)pump()});
 $('#levels').onclick=()=>enqueue({type:'menu'});
 $('#help').onclick=()=>enqueue({type:'help'});
 $('#undo').onclick=()=>enqueue({type:'undo'});
-$('#retry').onclick=()=>start(n);
-$('#aim').onclick=()=>enqueue({type:'aim'});
+$('#retry').onclick=()=>start(n,daily);
+$('#status').onclick=()=>{if($('#status').className==='teaching')nextLesson()};
+function cancelAim(){
+ aiming=false;notice();draw();hud();
+}
+$('#aim').onclick=()=>{
+ if(aiming){cancelAim();return}
+ if(!queue.length&&!flying&&s.darts&&!won(l,s)){
+  unlock();stopAuto();aiming=true;notice();draw();hud();return;
+ }
+ const pending=queue.findIndex(c=>c.type==='aim');
+ if(pending>=0){queue.splice(pending,1);hud();return}
+ enqueue({type:'aim'});
+};
+function release(token){
+ if(!token)return;
+ token.active=false;
+ if(auto?.hold===token){stopAuto();pump()}
+}
+function stepAndRepeat(d,token){
+ enqueue({d,repeat:token});
+}
 const keys={arrowup:0,w:0,arrowright:1,d:1,arrowdown:2,s:2,arrowleft:3,a:3};
 document.addEventListener('keydown',e=>{
  if(modal.open||e.metaKey||e.ctrlKey||e.altKey)return;
  const k=e.key.toLowerCase();
- if(!(k in keys)&&![' ','escape','z','r'].includes(k))return;
+ if(!(k in keys)&&!['escape','z','r'].includes(k))return;
  e.preventDefault();if(e.repeat)return;
  if(k==='z')enqueue({type:'undo'});
- else if(k==='r')start(n);
- else if(k===' '||k==='escape'&&aiming)enqueue({type:'aim'});
- else if(k==='escape')stopAuto();
+ else if(k==='r')start(n,daily);
+ else if(k==='escape'){stopAuto();cancelAim()}
  else{
-  const firing=aiming;
-  enqueue({d:keys[k]});heldKey=k;
-  if(!firing)setTimeout(()=>{if(heldKey===k&&!modal.open&&!aiming&&!won(l,s)){auto={d:keys[k],hold:true};schedule()}},240);
+  const token={k,active:true};stepAndRepeat(keys[k],token);heldKey=token;
  }
 });
-document.addEventListener('keyup',e=>{if(heldKey===e.key.toLowerCase())stopAuto()});
+document.addEventListener('keyup',e=>{
+ if(heldKey?.k===e.key.toLowerCase()){release(heldKey);heldKey=null}
+});
+function cellAt(e){
+ const b=field.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)*W/b.width),y=Math.floor((e.clientY-b.top)*H/b.height);
+ return x<0||x>=W||y<0||y>=H?-1:atCell(x,y);
+}
+document.addEventListener('pointerdown',e=>{
+ if(auto&&!field.contains(e.target)){stopAuto();pump()}
+},true);
+field.oncontextmenu=e=>e.preventDefault();
 field.onpointerdown=e=>{
- if(e.button!==0||!e.isPrimary||modal.open)return;
+ if(e.button!==0||modal.open||ptr)return;
  unlock();
  const stopped=!!auto;
- if(stopped){stopAuto();notice('Stopped',420)}
- field.setPointerCapture(e.pointerId);
- ptr={stopped,x:e.clientX,y:e.clientY,id:e.pointerId};
+ if(stopped){stopAuto();notice('Stopped',450);pump()}
+ if(field.hasPointerCapture?.(e.pointerId)===false&&e.isTrusted)field.setPointerCapture(e.pointerId);
+ const p=cellAt(e),ref=ptr={stopped,x:e.clientX,y:e.clientY,id:e.pointerId,p,active:true};
+ if(p<0||stopped)return;
+ setTimeout(()=>{
+  if(ptr!==ref||ref.moved||modal.open||won(l,s)||aiming)return;
+  const d=direction(s.dog,p);
+  if(inspect(p)){ref.inspected=true;return}
+  if(d!=null){ref.held=true;enqueue({d,hold:ref})}
+ },320);
 };
 function swipeDir(e,p){
  const dx=e.clientX-p.x,dy=e.clientY-p.y;
  return Math.max(Math.abs(dx),Math.abs(dy))<13?null:Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):dy>0?2:0;
 }
 field.onpointermove=e=>{
- const ref=ptr;if(!ref||e.pointerId!==ref.id||ref.moved)return;
+ const ref=ptr;if(!ref||e.pointerId!==ref.id||ref.moved||ref.held||ref.inspected)return;
  const d=swipeDir(e,ref);if(d==null)return;
- ref.moved=true;
- const firing=aiming;enqueue({d});
- if(!firing)setTimeout(()=>{if(ptr===ref&&!modal.open&&!aiming&&!won(l,s)){auto={d,hold:true};schedule();status()}},230);
+ ref.moved=true;stepAndRepeat(d,ref);
 };
 field.onpointerup=e=>{
  if(!ptr||e.pointerId!==ptr.id)return;
- const p=ptr;ptr=null;
- if(p.moved){if(auto?.hold)stopAuto();return}
- const d=swipeDir(e,p);
+ const ref=ptr;ptr=null;release(ref);
+ if(ref.moved||ref.held||ref.inspected||ref.stopped)return;
+ const d=swipeDir(e,ref);
  if(d!=null){enqueue({d});return}
- if(p.stopped)return;
- const b=field.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*900,y=(e.clientY-b.top)/b.height*1200;
- if(x>=0&&y>=0&&x<900&&y<1200)enqueue({p:atCell(x/100|0,y/100|0),x,y});
+ const p=ref.p;if(p<0)return;
+ const pending=queue.find(c=>c.type==='aim'&&c.target==null);
+ if(pending){pending.target=p;status();return}
+ if(aiming){
+  if(p===s.dog){cancelAim();return}
+  const lane=direction(s.dog,p);
+  if(lane==null||lane===(s.face+2)%4||!ray(l,s,lane).cells.includes(p)){notice('Tap a marked lane.');return}
+  enqueue({d:lane,shot:true});return;
+ }
+ enqueue({goal:p});
 };
-field.onpointercancel=field.onlostpointercapture=e=>{if(ptr?.id===e.pointerId){ptr=null;stopAuto()}};
-window.addEventListener('blur',()=>{ptr=null;stopAuto()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){ptr=null;stopAuto()}});
+field.onpointercancel=field.onlostpointercapture=e=>{
+ if(ptr?.id===e.pointerId){release(ptr);ptr=null}
+};
+function pauseInput(){release(ptr);ptr=null;stopAuto()}
+window.addEventListener('blur',pauseInput);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseInput()});
 start(0);
 
 </script>

@@ -79,6 +79,14 @@ function pump(){
   if(c.type==='undo'){undo();continue}
   if(c.type==='help'||c.type==='menu'){(c.type==='help'?help:menu)();return}
   if(c.type==='aim'){
+   if(c.target!=null){
+    const lane=direction(s.dog,c.target);
+    if(c.target===s.dog)continue;
+    if(lane!=null&&lane!==(s.face+2)%4&&ray(l,s,lane).cells.includes(c.target)){
+     if(perform(lane+4))return;
+     continue;
+    }
+   }
    if(s.darts){aiming=true;notice();draw();hud()}else notice('No darts left');
    continue;
   }
@@ -96,9 +104,18 @@ function pump(){
    if(p!==c.goal||'#H'.includes(l.map[p])){notice('Choose a clear lane.');continue}
    auto={d,goal:c.goal};
   }
-  if(c.hold&&c.hold.active)auto={d,hold:c.hold};
+  if(c.hold&&c.hold.active&&!queue.length)auto={d,hold:c.hold};
   if(aiming)cancelAim();
-  if(perform(d+(c.shot?4:0)))return;
+  if(perform(d+(c.shot?4:0))){
+   // Repeating can only start after the initiating step has taken its
+   // own turn in the queue, even if it waited behind a long burst.
+   const token=c.repeat;
+   if(token)setTimeout(()=>{
+    if(!token.active||token!==ptr&&token!==heldKey||modal.open||aiming||won(l,s)||queue.length)return;
+    auto={d,hold:token};status();schedule();
+   },245);
+   return;
+  }
   stopAuto();
  }
  if(!message&&!aiming&&!lesson)teach();
@@ -133,6 +150,9 @@ function cancelAim(){
 }
 $('#aim').onclick=()=>{
  if(aiming){cancelAim();return}
+ if(!queue.length&&!flying&&s.darts&&!won(l,s)){
+  unlock();stopAuto();aiming=true;notice();draw();hud();return;
+ }
  const pending=queue.findIndex(c=>c.type==='aim');
  if(pending>=0){queue.splice(pending,1);hud();return}
  enqueue({type:'aim'});
@@ -143,11 +163,7 @@ function release(token){
  if(auto?.hold===token){stopAuto();pump()}
 }
 function stepAndRepeat(d,token){
- enqueue({d});
- setTimeout(()=>{
-  if(!token.active||token!==ptr&&token!==heldKey||modal.open||aiming||won(l,s))return;
-  auto={d,hold:token};status();schedule();
- },245);
+ enqueue({d,repeat:token});
 }
 const keys={arrowup:0,w:0,arrowright:1,d:1,arrowdown:2,s:2,arrowleft:3,a:3};
 document.addEventListener('keydown',e=>{
@@ -204,6 +220,8 @@ field.onpointerup=e=>{
  const d=swipeDir(e,ref);
  if(d!=null){enqueue({d});return}
  const p=ref.p;if(p<0)return;
+ const pending=queue.find(c=>c.type==='aim'&&c.target==null);
+ if(pending){pending.target=p;status();return}
  if(aiming){
   if(p===s.dog){cancelAim();return}
   const lane=direction(s.dog,p);
